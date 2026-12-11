@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-11T09:57:44.227Z",
+  "generatedAt": "2026-12-11T22:38:25.626Z",
   "rates": {
     "usa": {
       "fixed30": {
@@ -46,13 +46,13 @@
         "cadence": "daily"
       },
       "fedEffective": {
-        "rate": 3.89,
-        "formatted": "3.89%",
+        "rate": 4.14,
+        "formatted": "4.14%",
         "unit": "%",
         "instrument": "Effective Federal Funds Rate",
         "source": "Federal Reserve Board H.15 via FRED",
         "sourceUrl": "https://fred.stlouisfed.org/series/DFF",
-        "effectiveDate": "2026-12-09",
+        "effectiveDate": "2026-12-10",
         "lastVerified": "2026-12-11",
         "status": "live",
         "isLive": true,
@@ -76,13 +76,13 @@
     },
     "canada": {
       "boc": {
-        "rate": 2.5,
-        "formatted": "2.50%",
+        "rate": 2.75,
+        "formatted": "2.75%",
         "unit": "%",
         "instrument": "Policy Interest Rate (Overnight)",
         "source": "Bank of Canada Valet API",
         "sourceUrl": "https://www.bankofcanada.ca/valet/observations/V39079/json",
-        "effectiveDate": "2026-12-09",
+        "effectiveDate": "2026-12-10",
         "lastVerified": "2026-12-11",
         "status": "live",
         "isLive": true,
