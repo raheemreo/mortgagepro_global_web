@@ -85,3 +85,13 @@ test('file-only tools resolve on missing clean paths and preserve HEAD and query
     assert.equal(response.status,200);
   }
 });
+test('release HEAD reports the running version without changing robots instructions',async()=>{
+  const bound={CF_VERSION_METADATA:{id:'worker-version'}};
+  const head=await serve('/robots.txt?release=expected',bound,{method:'HEAD'});
+  assert.equal(head.headers.get('x-mpg-version'),'worker-version');
+  assert.equal(head.headers.get('cache-control'),'no-store');
+  assert.equal(head.body,null);
+  const robots=await serve('/robots.txt',bound);
+  assert.equal(robots.headers.has('x-mpg-version'),false);
+  assert.equal((await robots.text()).trim(),fs.readFileSync(__dirname+'/../robots.txt','utf8').trim());
+});

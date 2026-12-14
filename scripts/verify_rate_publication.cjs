@@ -66,10 +66,10 @@ async function verifyControls(fetcher = fetch) {
   ], fetcher);
 }
 
-async function verifyRouting(fetcher = fetch) {
+async function verifyRouting(fetcher = fetch, redirectOrigin = origin) {
   await checkRoutes([
     ['/blog/index.html?ref=release', 'text/html', (_, headers) => {
-      if (headers.get('location') !== origin + '/blog/?ref=release') throw Error('Blog redirect lost canonical or query');
+      if (headers.get('location') !== redirectOrigin + '/blog/?ref=release') throw Error('Blog redirect lost canonical or query');
     }, 301],
     ['/missing-publication-check', 'text/html', (body, headers) => {
       if (!body.includes('Find a calculator') || headers.get('x-robots-tag') !== 'noindex') throw Error('Expected release 404 page');
@@ -90,7 +90,7 @@ async function verifyPages(fetcher = fetch) {
           /\b(noindex|none)\b/i.test(headers.get('x-robots-tag') || '')) throw Error('Check H1, canonical and indexing directives');
     }]], fetcher);
   }
-  console.log('Checked ' + urls.length + ' public sitemap routes.');
+  console.log('Checked ' + urls.length + ' sitemap routes.');
 }
 
 async function main() {

@@ -46,3 +46,30 @@ test('release probe checks every local sitemap document and rejects noindex and 
   await assert.rejects(verifyPages(async url => new Response('<meta name="robots" content="noindex">'+page(url))), /indexing/);
   await assert.rejects(verifyPages(async url => new Response(page(url).replace(/rel="canonical"/g,'rel="other"'))), /canonical/);
 });
+
+const {buildVersion,checkVersion,deployedAsset}=require('../scripts/check_worker_release.cjs');
+const releaseId='12345678-abcd-1234-bcde-abcdef123456';
+const primary={id:5,head_sha:'commit',name:'Workers Builds: mortgagepro-global',
+  app:{slug:'cloudflare-workers-and-pages',id:85455},status:'completed',conclusion:'success',
+  output:{summary:'Build ID: example\nVersion ID: '+releaseId+'\n'}};
+test('verification requires the exact Cloudflare app, worker and commit',()=>{
+  assert.equal(buildVersion([primary],'commit'),releaseId);
+  for(const other of [{head_sha:'old'},{name:'Workers Builds: mortgageproglobal'},{app:{id:1}},{status:'queued'}]){
+    assert.equal(buildVersion([{...primary,...other}],'commit'),null);
+  }
+  assert.throws(()=>buildVersion([primary,{...primary,id:6,conclusion:'failure'}],'commit'),/failure/);
+  assert.throws(()=>buildVersion([{...primary,output:{summary:primary.output.summary+'Preview URL: example'}}],'commit'),/preview/);
+  assert.throws(()=>buildVersion([{...primary,output:{}}],'commit'),/version/);
+});
+test('deployment version must match and probe errors stay failures',async()=>{
+  const reply=(id,status=200)=>async (url,options)=>{
+    assert.equal(options.method,'HEAD');
+    assert.equal(options.redirect,'manual');
+    assert.equal(options.headers,undefined);
+    return new Response(null,{status,headers:{'x-mpg-version':id}});
+  };
+  await checkVersion(releaseId,reply(releaseId));
+  await assert.rejects(checkVersion(releaseId,reply('stale')),/does not match/);
+  await assert.rejects(checkVersion(releaseId,reply(releaseId,403)),/403/);
+  assert.throws(()=>deployedAsset('https://example.net/'),/origin/);
+});
