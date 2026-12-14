@@ -1,0 +1,37 @@
+name: Verify public website delivery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '_worker.js'
+      - 'wrangler.toml'
+      - '.assetsignore'
+      - '_headers'
+      - 'robots.txt'
+      - 'ads.txt'
+      - 'sitemap.xml'
+      - 'scripts/verify_rate_publication.cjs'
+      - '.github/workflows/verify-publication.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-public-website
+  cancel-in-progress: true
+
+jobs:
+  public-delivery:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Confirm production delivery after Cloudflare promotion
+        run: node scripts/verify_rate_publication.cjs --check-routing

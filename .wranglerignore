@@ -17,3 +17,11 @@ package-lock.json
 
 lib/
 tests/
+
+audit/
+.github/
+.wrangler/
+.htaccess
+netlify.toml
+vercel.json
+node_modules/
