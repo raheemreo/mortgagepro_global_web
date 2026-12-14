@@ -21,3 +21,11 @@ tests/
 
 # Wrangler-generated build files must not be public assets.
 .wrangler/
+
+# Internal reports, CI and configuration are never public website files.
+audit/
+.github/
+.htaccess
+netlify.toml
+vercel.json
+node_modules/

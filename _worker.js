@@ -42,23 +42,34 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // 1. Canonical hostname: www → non-www (301, no loop possible)
-    if (url.hostname === "www.mortgageproglobal.com" || (url.hostname === "mortgageproglobal.com" && url.protocol !== "https:")) {
-      const canonical = new URL(request.url);
-      canonical.hostname = "mortgageproglobal.com";
-      canonical.protocol = "https:";
-      return Response.redirect(canonical.toString(), 301);
-    }
-
     const { pathname } = url;
-    const toolPath = pathname.replace(/\.html$/, '').replace(/\/$/, '');
-    if (TOOL_REDIRECTS[toolPath]) {
-      const target = new URL(TOOL_REDIRECTS[toolPath], url);
-      target.search = url.search;
-      return Response.redirect(target.toString(), 301);
+    const read = request.method === 'GET' || request.method === 'HEAD';
+    const apex = 'mortgageproglobal.com';
+    const canonical = new URL(url);
+    if (url.hostname === 'www.' + apex || url.hostname === apex) {
+      canonical.hostname = apex;
+      canonical.protocol = 'https:';
     }
 
-    // 2. Direct Edge Handler: /robots.txt (Guaranteed 200 OK, instant response, full CORS)
+    // Combine host, scheme and known path changes without losing query parameters.
+    if (read) {
+      const clean = pathname.replace(/\/$/, '').replace(/\.html$/, '');
+      if (Object.prototype.hasOwnProperty.call(TOOL_REDIRECTS, clean)) {
+        canonical.pathname = TOOL_REDIRECTS[clean];
+      } else if (clean === '/blog' || clean === '/blog/index') {
+        canonical.pathname = '/blog/';
+      } else if (clean === '/index') {
+        canonical.pathname = '/';
+      }
+    }
+    if (canonical.href !== url.href) return Response.redirect(canonical.href, 301);
+
+    // Keep internal files private even if an upload accidentally includes them.
+    if (/^\/(?:audit|\.github|\.wrangler|tests|scripts|node_modules)(?:\/|$)/i.test(pathname)) {
+      return new Response(null, {status: 404, headers: {'X-Robots-Tag': 'noindex'}});
+    }
+
+    // 2. Direct Edge Handler: /robots.txt
     if (pathname === "/robots.txt") {
       if (request.method === "OPTIONS") {
         return new Response(null, {
@@ -88,7 +99,7 @@ Sitemap: https://mortgageproglobal.com/sitemap.xml
         status: 200,
         headers: {
           "Content-Type": "text/plain; charset=utf-8",
-          "Cache-Control": "public, max-age=86400, s-maxage=86400",
+          "Cache-Control": "public, max-age=3600, s-maxage=3600",
           "Access-Control-Allow-Origin": "*",
           "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
           "X-Content-Type-Options": "nosniff",
@@ -96,7 +107,7 @@ Sitemap: https://mortgageproglobal.com/sitemap.xml
       });
     }
 
-    // 3. Direct Edge Handler: /ads.txt (Guaranteed 200 OK, Google AdSense verification, full CORS)
+    // 3. Direct Edge Handler: /ads.txt
     if (pathname === "/ads.txt") {
       if (request.method === "OPTIONS") {
         return new Response(null, {
@@ -113,7 +124,7 @@ Sitemap: https://mortgageproglobal.com/sitemap.xml
         status: 200,
         headers: {
           "Content-Type": "text/plain; charset=utf-8",
-          "Cache-Control": "public, max-age=86400, s-maxage=86400",
+          "Cache-Control": "public, max-age=3600, s-maxage=3600",
           "Access-Control-Allow-Origin": "*",
           "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
           "X-Content-Type-Options": "nosniff",
@@ -244,41 +255,50 @@ Sitemap: https://mortgageproglobal.com/sitemap.xml
       return apiResponse;
     }
 
-    // 3. Pre-resolve extensionless clean URLs BEFORE touching env.ASSETS.
-    //    env.ASSETS returns a self-referencing 307 for extensionless paths,
-    //    causing ERR_TOO_MANY_REDIRECTS. We bypass that by fetching the
-    //    .html file directly with a clean request (no copied headers).
-    if (!pathname.includes(".") && pathname !== "/") {
-      const slug = pathname.replace(/^\/+|\/+$/g, "");
-
-      if (slug) {
-        try {
-          const htmlRes = await env.ASSETS.fetch(
-            new Request(new URL(`/${slug}.html`, url).toString())
-          );
-
-          if (htmlRes.status === 200 || htmlRes.status === 304) {
-            // Strip any Location header to prevent the browser from redirecting
-            const headers = new Headers(htmlRes.headers);
-            headers.delete("Location");
-            return new Response(htmlRes.body, {
-              status: 200,
-              statusText: "OK",
-              headers,
-            });
-          }
-        } catch (e) {
-          // Fall through to general asset handler
-        }
-      }
-    }
-
-    // 3. Everything else: static files (.css, .js, .txt, images, /index.html, etc.)
+    // Workers Static Assets handles clean pages and folder indexes in one lookup.
+    // Forward HEAD and conditional request headers unchanged.
     try {
-      const assetRes = await env.ASSETS.fetch(request);
-      return assetRes;
-    } catch (e) {
-      return new Response("Not Found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      let asset = await env.ASSETS.fetch(request);
+      // If a legacy binding redirects a clean URL to itself, never send that loop to clients.
+      const location = asset.headers.get('Location');
+      if (read && location && [301,302,307,308].includes(asset.status) &&
+          new URL(location, url).href === url.href) {
+        const fallback = new URL(url);
+        fallback.pathname += pathname.endsWith('/') ? 'index.html' : '.html';
+        asset = await env.ASSETS.fetch(new Request(fallback, request));
+        if (asset.status !== 200 && asset.status !== 304) throw Error('Unresolved asset redirect');
+      }
+      if (read && asset.status === 404 && (request.headers.get('Accept') || '').includes('text/html')) {
+        return new Response(request.method === 'HEAD' ? null : NOT_FOUND, {
+          status: 404,
+          headers: {'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex',
+                    'Cache-Control': 'no-store', 'Vary': 'Accept'}
+        });
+      }
+      if (read && (pathname === '/data/rates.json' || pathname === '/sitemap.xml' ||
+          pathname.startsWith('/components/') || pathname === '/js/rate-snapshot.js')) {
+        const response = new Response(asset.body, asset);
+        response.headers.set('Cache-Control', asset.ok || asset.status === 304
+          ? 'public, max-age=0, must-revalidate' : 'no-store');
+        return response;
+      }
+      return asset;
+    } catch {
+      // A binding failure is temporary. Do not teach crawlers to drop a valid URL.
+      return new Response(request.method === 'HEAD' ? null : 'Temporarily unavailable', {
+        status: 503, headers: {'Retry-After': '60', 'Cache-Control': 'no-store'}
+      });
     }
   },
 };
+
+const NOT_FOUND = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | MortgagePro Global</title>
+<style>body{margin:0;background:#f4f7fc;color:#102744;font:1.1rem/1.6 system-ui,sans-serif}
+main{max-width:36rem;margin:12vh auto;padding:1.5rem}h1{line-height:1.2}a{color:#154a91}
+nav{display:flex;flex-wrap:wrap;gap:1.2rem}a:focus-visible{outline:3px solid #996000}</style></head>
+<body><main><strong>MortgagePro Global · 404</strong><h1>We couldn’t find this page</h1>
+<p>Choose a market to start a new calculation, or browse our guides to understand your options.</p>
+<nav><a href="/">Find a calculator</a><a href="/blog/">Mortgage guides</a><a href="/contact">Report a broken link</a></nav>
+</main></body></html>`;
