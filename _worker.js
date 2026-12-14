@@ -81,6 +81,9 @@ export default {
           },
         });
       }
+      // Identify the running Worker on a non-cacheable HEAD probe without changing crawler rules.
+      const releaseProbe = request.method === 'HEAD' && url.searchParams.has('release');
+      const version = env.CF_VERSION_METADATA?.id;
       const robotsContent = `User-agent: *
 Allow: /
 Disallow: /Designs/
@@ -99,7 +102,8 @@ Sitemap: https://mortgageproglobal.com/sitemap.xml
         status: 200,
         headers: {
           "Content-Type": "text/plain; charset=utf-8",
-          "Cache-Control": "public, max-age=3600, s-maxage=3600",
+          "Cache-Control": releaseProbe ? "no-store" : "public, max-age=3600, s-maxage=3600",
+          ...(releaseProbe && version ? {"X-MPG-Version": version} : {}),
           "Access-Control-Allow-Origin": "*",
           "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
           "X-Content-Type-Options": "nosniff",

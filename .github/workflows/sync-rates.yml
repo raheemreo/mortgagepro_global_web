@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   sync-rates:
+    outputs:
+      published_sha: ${{ steps.snapshot.outputs.sha }}
     if: github.ref == 'refs/heads/main'
     timeout-minutes: 20
     runs-on: ubuntu-latest
@@ -44,6 +46,7 @@ jobs:
           python scripts/validate_publisher_release.py
 
       - name: Commit and Push if Changed
+        id: snapshot
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
@@ -56,6 +59,24 @@ jobs:
             git push origin main
           fi
 
-      # GITHUB_TOKEN pushes do not start another Actions workflow. Verify here.
-      - name: Confirm production rate publication
-        run: node scripts/verify_rate_publication.cjs
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  verify-snapshot:
+    needs: sync-rates
+    permissions:
+      contents: read
+      checks: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.sync-rates.outputs.published_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the exact published snapshot on the production Worker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/check_worker_release.cjs
