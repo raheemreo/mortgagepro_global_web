@@ -258,7 +258,21 @@ Sitemap: https://mortgageproglobal.com/sitemap.xml
     // Workers Static Assets handles clean pages and folder indexes in one lookup.
     // Forward HEAD and conditional request headers unchanged.
     try {
-      let asset = await env.ASSETS.fetch(request);
+      // A file-only asset store may reject clean /tools paths instead of resolving HTML.
+      const toolFile = read && /^\/tools\/[a-z]+\/[a-z0-9-]+$/.test(pathname);
+      let asset;
+      try {
+        asset = await env.ASSETS.fetch(request);
+      } catch (error) {
+        if (!toolFile) throw error;
+      }
+      if (toolFile && (!asset || asset.status === 404)) {
+        const file = new URL(url);
+        file.pathname += '.html';
+        const html = await env.ASSETS.fetch(new Request(file, request));
+        if (html.status === 200 || html.status === 304) asset = html;
+        if (!asset) throw Error('Asset binding unavailable');
+      }
       // If a legacy binding redirects a clean URL to itself, never send that loop to clients.
       const location = asset.headers.get('Location');
       if (read && location && [301,302,307,308].includes(asset.status) &&

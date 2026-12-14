@@ -74,3 +74,14 @@ test('a binding redirect back to the same clean route never loops', async () => 
     assert.equal(response.headers.get('location'),null);
   }
 });
+test('file-only tools resolve on missing clean paths and preserve HEAD and query', async () => {
+  for (const throws of [true,false]) {
+    const response = await serve('/tools/canada/mortgage?ref=1',{ASSETS:{fetch:async req=>{
+      assert.equal(req.method,'HEAD');
+      if (req.url === base+'/tools/canada/mortgage.html?ref=1') return new Response(null,{status:200});
+      if (throws) throw Error('File unavailable');
+      return new Response(null,{status:404});
+    }}},{method:'HEAD'});
+    assert.equal(response.status,200);
+  }
+});
