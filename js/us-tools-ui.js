@@ -45,7 +45,7 @@ form.addEventListener('submit',event=>{
  event.preventDefault();render();
  if(!summary.hidden)summary.focus();else{
   results.focus({preventScroll:true});
-  panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+  panel.scrollIntoView({behavior:'instant',block:'nearest'});
  }
 });
 const states=C.states,picker=host.querySelector('[data-state]');

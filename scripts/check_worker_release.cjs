@@ -50,6 +50,24 @@ function deployedAsset(url, options) {
   return fetch(target, options);
 }
 
+// These are immutable browser assets. Check the versioned URLs used by
+// calculator pages and guides, including their bodies, before signing off.
+async function verifyCalculatorAssets(fetcher=deployedAsset) {
+  for (const file of ['us-tools-ui','canada-tools-ui','country-tools-ui','us-blog-calculators','global-blog-calculators']) {
+    const asset = '/js/' + file + '.js';
+    const expected = fs.readFileSync(path.join(__dirname,'..',asset.slice(1)));
+    const hash = require('node:crypto').createHash('sha256').update(expected).digest('hex').slice(0,12);
+    const response = await fetcher(domain + asset + '?v=' + hash, {
+      cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(15000)
+    });
+    if (response.status !== 200 || response.headers.has('cf-mitigated') ||
+        !Buffer.from(await response.arrayBuffer()).equals(expected)) {
+      throw Error('Calculator script does not match release: ' + asset);
+    }
+  }
+  console.log('Verified five versioned calculator scripts.');
+}
+
 async function main() {
   const sha = execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
   const version = await waitForBuild(sha);
@@ -58,6 +76,7 @@ async function main() {
   const read = name => fs.readFileSync(path.resolve(__dirname,'..',name),'utf8');
   await verify(JSON.parse(read('data/rates.json')),read('js/rate-snapshot.js'),deployedAsset);
   await verifyControls(deployedAsset);
+  await verifyCalculatorAssets();
   await verifyRouting(deployedAsset,worker);
   await verifyPages(deployedAsset);
   await checkVersion(version);
@@ -65,4 +84,4 @@ async function main() {
   console.log('Public custom-domain access and Google indexing require independent checks.');
 }
 if (require.main === module) main().catch(err=>{console.error(err.message);process.exitCode=1;});
-module.exports = {buildVersion, checkVersion, deployedAsset};
+module.exports = {verifyCalculatorAssets,buildVersion, checkVersion, deployedAsset};

@@ -96,3 +96,18 @@ test('a challenged first document cannot pass through a later navigation or hide
   await assert.rejects(checkDocument(page,url),/heading/);
   assert.equal(page.listenerCount('response'),0);
 });
+
+test('versioned calculator assets are required and stale or challenged scripts fail',async()=>{
+  const {verifyCalculatorAssets}=require('../scripts/check_worker_release.cjs');
+  const seen=new Set();
+  await verifyCalculatorAssets(async url=>{
+    const u=new URL(url);
+    const body=require('node:fs').readFileSync(require('node:path').join(__dirname,'..',u.pathname.slice(1)));
+    assert.equal(u.searchParams.get('v'),crypto.createHash('sha256').update(body).digest('hex').slice(0,12));
+    seen.add(u.pathname);
+    return new Response(body);
+  });
+  assert.equal(seen.size,5);
+  await assert.rejects(verifyCalculatorAssets(async()=>new Response('stale')),/does not match/);
+  await assert.rejects(verifyCalculatorAssets(async()=>new Response('',{status:403,headers:{'cf-mitigated':'challenge'}})),/does not match/);
+});
