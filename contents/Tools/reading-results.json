@@ -125,7 +125,7 @@
   ],
   "usa/tax-deduction": [
     "Which deduction actually changes the comparison?",
-    "Compare total eligible itemized deductions with the alternative standard deduction. Only the excess drives this simplified incremental estimate. The example assumes a single filer using 2025 reference figures and qualifying debt. Replace the limits for your own filing year and circumstances."
+    "Start with the extra deduction above standard. If it is zero, the expenses you entered give you no advantage from itemizing in this model. To see how much mortgage interest changes the result, keep your first estimate for comparison. Set only the interest paid to zero and calculate again. The difference between the two estimated tax benefits isolates the effect of interest at your chosen rate. It can be smaller than the interest multiplied by that rate because some of the interest may only close the gap to the standard deduction."
   ],
   "usa/rental-yield": [
     "Can a fully occupied property still need cash each month?",
