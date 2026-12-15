@@ -11,6 +11,36 @@ const calculators={
 'india-home-loan-emi-calculator':['india','india','_indiaResultBlob'],
 'europe-mortgage-calculator':['eu','eu','_euResultBlob']};
 const docs=['about','authors/abdul-raheem','privacy-policy','cookie-policy','editorial-policy','corrections-policy','data-deletion-policy','methodology','contact','affiliate-disclosure','terms-and-conditions','disclaimer','data-sources','mortgage-faq'];
+const articles=fs.readdirSync(path.join(root,'blog')).filter(f=>f.endsWith('.html')&&f!=='index.html').map(f=>'blog/'+f.slice(0,-5));
+const samples={...require('./fixtures/us-blog-inputs.json'),...require('./fixtures/canada-blog-inputs.json'),...require('./fixtures/country-blog-inputs.json')};
+const alternatives=require('../contents/Tools/blog-comparisons.json');
+async function checkGuide(page,id,width){
+ const article=page.locator('article');
+ assert.equal(await article.count(),1,id);
+ assert.ok(await article.locator('a[href^="https://"]').count(),id+' missing sources');
+ const widget=article.locator('[data-global-calculator],[data-us-calculator]');
+ assert.equal(await widget.count(),samples[id]?1:0,id);
+ if(!samples[id]||width!==320)return;
+ const results=widget.locator('[data-results]');
+ async function scenario(fields){
+  for(const [key,value] of Object.entries(fields)){
+   const input=widget.locator('[name="'+key+'"]');
+   if(await input.evaluate(e=>e.tagName==='SELECT'))await input.selectOption(String(value));
+   else await input.fill(String(value));
+  }
+  const submit=widget.locator('button[type=submit]');
+  if(await submit.count())await submit.click();
+  await results.locator('dl').waitFor({timeout:5000});
+  const text=await results.innerText();
+  assert.doesNotMatch(text,/NaN|Infinity/,id);
+  return text;
+ }
+ const before=await scenario(samples[id]);
+ if(alternatives[id]){
+  const after=await scenario(alternatives[id]);
+  assert.notEqual(before,after,id+' alternative did not change');
+ }
+}
 (async()=>{
  const server=http.createServer((req,res)=>{let f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,base).pathname));if(!f.startsWith(root+'/')){res.writeHead(403).end();return;}if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){res.writeHead(404).end();return;}res.setHeader('Content-Type',f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.json')?'application/json':'text/html');fs.createReadStream(f).pipe(res);});await new Promise(r=>server.listen(8875,'127.0.0.1',r));
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});let count=0;
@@ -18,9 +48,10 @@ const docs=['about','authors/abdul-raheem','privacy-policy','cookie-policy','edi
  for(const width of [1280,390,320]){
   const context=await browser.newContext({viewport:{width,height:900},colorScheme:width===320?'dark':'light'});
   await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
-  for(const slug of [...Object.keys(calculators),...docs,'index','blog/index']){
-   const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'/'+slug+'.html',{waitUntil:'networkidle'});
+  for(const slug of [...Object.keys(calculators),...docs,'index','blog/index',...articles]){
+   const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'/'+slug+'.html',{waitUntil:articles.includes(slug)?'load':'networkidle'});
    assert.equal(await p.locator('h1').count(),1,slug+' H1');
+   if(articles.includes(slug))await checkGuide(p,slug.slice(5),width);
    if(calculators[slug]){
     const[id,field,cache]=calculators[slug];const form=p.locator('#'+id+'-calc-form');
     if(id==='canada'){for(const [k,v]of Object.entries({price:700000,down:10,rate:3.99,income:150000,tax:3000,heat:120}))await form.locator('#can-'+k).fill(String(v));}
