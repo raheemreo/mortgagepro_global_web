@@ -244,6 +244,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/global-blog-calculators.js?v=712bf186bf22" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 <link rel="stylesheet" href="/css/country-tools.css?v=427a948ffcf4">
 </head>
 
@@ -328,8 +330,9 @@
           <article class="article-container">
 <header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-12-15">December 15, 2026</time></span></div></header>
 <div class="article-content">
-<p>A £50,000 deposit does not describe a loan's risk position unless the property value is also known. Loan-to-value, or LTV, is principal divided by the value used for lending. A valuation below the agreed price can therefore change the result even when the cash deposit has not changed.</p>
-<p>The calculator reports the entered LTV and the principal reduction needed to reach a target percentage. The target is your planning assumption, not a rate band guaranteed by a lender.</p>
+<p>Loan-to-value compares the mortgage balance with the value accepted by the lender. A bigger cash deposit helps only to the extent that it reduces the amount borrowed against that value.</p>
+<h2>What to do after a down-valuation</h2>
+<p>Put the agreed price next to the valuation used in the mortgage offer. Multiply the accepted value by the lender’s published LTV ceiling as a decimal. Subtract that result from the proposed borrowing. A positive difference is the reduction in principal needed to reach that band.</p>
 <section class="us-calc" data-global-calculator="ltv" data-currency="GBP" data-compounding="monthly" aria-labelledby="global-calc-title">
 <h2 id="global-calc-title">Try the assumptions</h2>
 <p>Amounts are GBP. Enter your current figures, then press Calculate estimate. The tool does not establish approval.</p>
@@ -344,29 +347,18 @@
 <input id="global-target" name="target" type="number" required value="" min="0.01" max="100" step="any">
 </label>
 </div>
-<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
+<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
 <div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>
+<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>
 </section>
-<h2>Compare deposits against one property value</h2>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">£350,000 property</th><th scope="col">Principal before fees</th><th scope="col">LTV</th></tr></thead><tbody><tr><td>£17,500 deposit</td><td>£332,500</td><td>95%</td></tr><tr><td>£52,500 deposit</td><td>£297,500</td><td>85%</td></tr><tr><td>£87,500 deposit</td><td>£262,500</td><td>75%</td></tr><tr><td>£140,000 deposit</td><td>£210,000</td><td>60%</td></tr></tbody></table></div>
-<p>These rows are arithmetic, not current rate quotes. Lenders can price differently by LTV, but a lower percentage does not automatically guarantee the lowest total cost once product fees, credits and eligibility are included. <a href="https://www.moneyhelper.org.uk/en/homes/buying-a-home">MoneyHelper's mortgage overview</a> explains how product choices affect the comparison.</p>
-<h2>Check the lending valuation</h2>
-<p>If a £262,500 loan is assessed against £330,000 rather than £350,000, LTV rises from 75% to about 79.55%. To reach 75% of the lower valuation, principal would need to be no more than £247,500—a £15,000 reduction from that loan amount.</p>
+<p>The calculator reports the entered LTV and the principal reduction needed to reach a target percentage. The target is your planning assumption, not a rate band guaranteed by a lender.</p>
 <p>Fees added to principal can move the ratio too. Ask what valuation and loan amount the lender will use and whether a proposed overpayment changes product eligibility or incurs a charge.</p>
-<h2>Keep cash flexibility in view</h2>
+<h2>Is the next band worth the extra cash?</h2>
+<p>Ask for two written offers with the same repayment term. Compare the product fee, rate and outstanding balance when the deal ends. Check how much emergency cash would remain after paying the larger deposit. <a href="https://www.moneyhelper.org.uk/en/homes/buying-a-home">MoneyHelper’s mortgage guidance</a> explains the other costs of buying.</p>
 <p>Using savings to cross a published band can reduce a quoted rate, but compare the actual offers and preserve money for completion, tax, moving and repairs. Borrowing extra expensive debt to create a larger apparent deposit can worsen the affordability assessment.</p>
-<h3>Does LTV fall automatically if prices rise?</h3>
-<p>Only a valuation accepted under the lender's process can establish the value for a new product. A property website's estimate is not necessarily that valuation.</p>
-<h3>Is negative equity possible?</h3>
-<p>Yes. Entering a loan greater than the property value produces LTV above 100% and negative modeled equity. The tool reports that position; it does not imply a lender will refinance it or tell you to sell.</p>
-<h2>The valuation is £20,000 below the offer</h2>
-<p>A buyer has agreed to pay £350,000 and wants to borrow £262,500. The valuation comes back at £330,000. The seller has not agreed to reduce the price. What would it take to retain a 75% loan-to-value target?</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Illustrative inputs (GBP)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td><strong>Assessed property value</strong></td><td><strong>350,000</strong></td><td><strong>330,000</strong></td></tr><tr><td>Mortgage principal including financed fees</td><td>262,500</td><td>262,500</td></tr><tr><td>Target LTV / LVR (%)</td><td>75</td><td>75</td></tr></tbody></table></div>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Results (GBP)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>LTV / LVR</td><td>75.00%</td><td>79.55%</td></tr><tr><td>Equity at entered valuation</td><td>87,500.00</td><td>67,500.00</td></tr><tr><td>Principal reduction to target LTV</td><td>0.00</td><td>15,000.00</td></tr></tbody></table></div>
-<p>At the lower valuation, 75% supports £247,500 of debt. That leaves £15,000 more cash to find if the price stands. It is easy to mistake the reported equity for the cash deposit. Ask which value the lender will accept and whether another product is available before using money reserved for completion.</p>
-<p><a href="/tools/uk/ltv">Open the UK loan-to-value tool</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/uk/ltv">Open UK Loan-to-Value Calculator</a></li><li><a href="/blog/uk-remortgage-tool">UK Remortgage Costs: Compare Fees, ERC and the Same Remaining Term</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 

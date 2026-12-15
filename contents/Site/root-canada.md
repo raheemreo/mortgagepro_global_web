@@ -6,7 +6,7 @@
 
 Use the property price, cash deposit, rate and remaining amortization. A financed mortgage-insurance premium increases the balance on which interest is charged. Taxes, heating, condo costs and closing cash are outside the principal-and-interest payment.
 
-This fixed-rate illustration converts a nominal semiannual rate to monthly periods. On CAD 520,000 at an assumed 3.99% over 25 years, principal and interest are CAD 2,732.49 monthly. The input is a scenario, not a current bank offer. Variable-rate and daily-interest contracts may use different conventions.
+Check the compounding clause before entering the fixed rate on your commitment. This calculation converts a nominal rate compounded twice yearly into a monthly rate. If the agreement specifies another convention, check it in the [compounding calculator](/tools/canada/compounding). The term on the same page tells you when pricing can change, while amortization determines how long you spread repayment.
 
 ## Insurance and 30-year eligibility
 

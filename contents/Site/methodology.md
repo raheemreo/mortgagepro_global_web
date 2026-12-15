@@ -45,3 +45,9 @@ Affordability and debt-ratio tools use entered assumptions. They do not verify c
 The public repository contains numerical regression fixtures and browser checks for the models they cover. Automated checks help identify regressions; they do not constitute a complete legal, accessibility or professional financial certification of the website.
 
 Use the linked primary sources, the relevant article's limitations and the lender's written disclosure when comparing results. Report a reproducible issue through the [corrections policy](/corrections-policy).
+
+## Reconcile two results
+
+On a tool with **Keep for comparison**, calculate once using your first set of documents. Keep the result and enter the figures from your second offer. The table identifies changed inputs and displays the results as rounded on screen. An unchanged displayed amount can hide a smaller difference. Check the currency, rate convention and payment frequency before drawing a conclusion.
+
+The comparison lasts only in the open page. Clear comparison removes the kept result. Reset also clears the form back to its initial state. You never need to enter a name, account number or document image. If a result differs from the lender’s disclosure, [report the discrepancy](/corrections-policy) with the page address and a description of the difference.

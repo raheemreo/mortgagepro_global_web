@@ -236,6 +236,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/global-blog-calculators.js?v=712bf186bf22" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 <link rel="stylesheet" href="/css/canada-calculators.css?v=7c2f7f6c9e9c">
 </head>
 <body>
@@ -317,7 +319,9 @@
 <header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-12-15">December 15, 2026</time></span></div></header>
 <div class="article-content">
 <p>A useful first estimate starts with your monthly commitments, not a headline purchase price. Tax, heat and condo costs can use the same income allowance that you intended for the mortgage. Other debts can make the total-debt allowance the tighter constraint.</p>
-<p>This tool models an <strong>uninsured purchase with at least 20% down</strong>. It does not silently leave mortgage insurance out of an insured-loan estimate. For a smaller deposit, calculate the premium first and ask the lender to assess the financed balance.</p>
+<p>This calculator models an <strong>uninsured purchase with at least 20% down</strong>. It does not silently leave mortgage insurance out of an insured-loan estimate. For a smaller deposit, calculate the premium first and ask the lender to assess the financed balance.</p>
+<h2>Find the expense that limits the budget</h2>
+<p>Prepare two monthly totals. One covers housing obligations. The other adds recurring debt payments. The smaller remaining allowance determines how much of the budget is available for principal and interest. A car repayment can constrain the second calculation even when the property costs fit the first.</p>
 <section class="us-calc" data-global-calculator="ca-budget" data-currency="CAD" data-compounding="semiannual" aria-labelledby="global-calc-title">
 <h2 id="global-calc-title">Try the assumptions</h2>
 <p>Amounts are CAD. Enter your current figures, then press Calculate estimate. The tool does not establish approval.</p>
@@ -347,28 +351,19 @@
 <input id="global-condo" name="condo" type="number" required value="0" min="0" max="100000000" step="any">
 </label>
 </div>
-<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
+<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
 <div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>
+<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>
 </section>
-<h2>Follow the constraints separately</h2>
-<p>The payment allowance is the smaller of 39% of monthly gross income and 44% minus other monthly debts. The tool deducts annual tax divided by 12, monthly heat and half the condo fee. These are CMHC reference ratios used as planning settings here, not universal OSFI approval limits; see <a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/calculating-gds-tds">CMHC's ratio method</a>.</p>
-<p>A CAD 150,000 annual income with no other debt, CAD 3,600 annual tax, CAD 100 monthly heat and no condo fee leaves CAD 4,475 for a qualifying mortgage payment under those assumptions. The tool solves principal using semiannual compounding and the higher of 5.25% or the entered rate plus two percentage points.</p>
-<p>The result also respects a separate price limit of five times the entered cash deposit, keeping the modeled LTV at or below 80%. If deposit is CAD 175,000, that separate constraint is CAD 875,000. A loan supported by the monthly allowance does not override the deposit constraint.</p>
-<h2>Qualification and comfort are different</h2>
+<p>The payment allowance is the smaller of 39% of monthly gross income and 44% minus other monthly debts. The tool deducts annual tax divided by 12, monthly heat and half the condo fee. These are CMHC reference ratios used as planning settings here, not universal OSFI approval limits. See <a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/calculating-gds-tds">CMHC's ratio method</a>.</p>
 <p><a href="https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages">OSFI's qualifying-rate page</a> describes the uninsured framework. A lender can use different income and expense treatment, additional floors and eligibility rules. This page does not reproduce a complete underwriting system.</p>
+<h2>Do the cash and income checks separately</h2>
+<p>Use the municipal tax bill and the latest heating record for the property. For a condo, put the full fee in the household budget even where the lending calculation counts only a portion. Compare cash needed for completion with savings left after the deposit.</p>
 <p>Set aside closing costs and emergency savings before entering the deposit. Childcare, utilities and savings goals can make the modeled payment uncomfortable even when ratios look manageable.</p>
-<h3>What is excluded?</h3>
-<p>Insurance premiums, site rent, assistance-program debt, rate changes and lender-specific income assessment. Add such obligations separately with the lender. The figure is not a preapproval or an instruction to spend up to it.</p>
-<h3>Where should a low-deposit buyer start?</h3>
-<p>Use the <a href="/blog/cmhc-insurance-canada-guide">CMHC guide</a>, then the <a href="/blog/canada-gds-tds-calculator">GDS/TDS tool</a> with the applicable qualifying payment including financed premium.</p>
-<h2>What would a vehicle lease do to the search budget?</h2>
-<p>Two households have the same income and deposit. One signs a vehicle lease before making an offer. The lease costs CAD 1,100 a month. Would that reduce the maximum housing payment by the full CAD 1,100?</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Illustrative inputs (CAD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Annual gross qualifying income (CAD)</td><td>150,000</td><td>150,000</td></tr><tr><td><strong>Other monthly debts (CAD)</strong></td><td><strong>0</strong></td><td><strong>1,100</strong></td></tr><tr><td>Cash down payment excluding closing reserve (CAD)</td><td>175,000</td><td>175,000</td></tr><tr><td>Annual rate (%)</td><td>3.99</td><td>3.99</td></tr><tr><td>Remaining repayment years</td><td>25</td><td>25</td></tr><tr><td>Annual property tax (CAD)</td><td>3,600</td><td>3,600</td></tr><tr><td>Monthly heating (CAD)</td><td>100</td><td>100</td></tr><tr><td>Full monthly condo fee (CAD)</td><td>0</td><td>0</td></tr></tbody></table></div>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Results (CAD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Payment allowance after entered housing costs</td><td>4,475.00</td><td>4,000.00</td></tr><tr><td>Loan supported by payment allowance</td><td>700,080.36</td><td>625,770.16</td></tr><tr><td>Price within both allowance and 20% deposit assumption</td><td>875,000.00</td><td>800,770.16</td></tr></tbody></table></div>
-<p>The first CAD 625 fits in the gap between the two ratio allowances in this model. The remaining CAD 475 cuts the mortgage payment allowance. The actual household still has to find the full CAD 1,100 every month. Before raising an offer, take the proposed housing payment, add the lease and check it against take-home pay.</p>
-<p><a href="/tools/canada/affordability">Open the Canada affordability tool</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<p>Use the <a href="/blog/cmhc-insurance-canada-guide">CMHC guide</a>, then the <a href="/blog/canada-gds-tds-calculator">GDS/TDS</a> with the applicable qualifying payment including financed premium.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/canada/affordability">Open Canada Home Affordability</a></li><li><a href="/blog/canada-gds-tds-calculator">Canada GDS and TDS: Include Heat, Condo Fees and the Right Payment</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 </div><!-- .main-content -->

@@ -236,6 +236,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/global-blog-calculators.js?v=712bf186bf22" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 <link rel="stylesheet" href="/css/country-tools.css?v=427a948ffcf4">
 <link rel="stylesheet" href="/css/tool-cards.css?v=fb8536599a1d">
 </head>
@@ -318,7 +320,8 @@
 <header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-12-15">December 15, 2026</time></span></div></header>
 <div class="article-content">
 <p>An Australian home-loan repayment depends on the lender's contract rate, not the Reserve Bank cash rate by itself. A variable rate can change, and an initial fixed period can end before the loan is paid off. Treat one repayment estimate as a scenario rather than a lifetime promise.</p>
-<p>For AUD 650,000 with AUD 130,000 deposited, principal is AUD 520,000. At an <strong>assumed 6.19%</strong> over 25 years, a monthly principal-and-interest model gives <strong>AUD 3,411.02</strong>. This rate is illustrative, not an available lender offer.</p>
+<h2>Which rate goes into the calculation?</h2>
+<p>The <a href="https://www.rba.gov.au/statistics/cash-rate/">RBA cash rate history</a> records 4.85% from 4 November 2026 and no change on 9 December. A variable home loan can have its own effective date. Use the annual borrowing rate and date in the lender’s notice. The comparison rate includes selected costs and serves a different purpose.</p>
 <section class="us-calc" data-global-calculator="payment" data-currency="AUD" data-compounding="monthly" aria-labelledby="global-calc-title">
 <h2 id="global-calc-title">Try the assumptions</h2>
 <p>Amounts are AUD. Enter your current figures, then press Calculate estimate. The tool does not establish approval.</p>
@@ -333,28 +336,18 @@
 <input id="global-years" name="years" type="number" required value="25" min="1" max="40" step="1">
 </label>
 </div>
-<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
+<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
 <div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>
+<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>
 </section>
-<h2>Use the contract's repayment convention</h2>
-<p>The widget uses a monthly rate of annual percentage / 1200 with 300 equal payment periods. Many Australian loans accrue interest daily; actual debit dates, month lengths, offsets, fees and product rules can change statement amounts. The monthly formula is useful for comparison, but calling it the exact daily-interest system would be wrong.</p>
 <p>Use <a href="https://moneysmart.gov.au/home-loans/mortgage-calculator">ASIC Moneysmart's mortgage calculator</a> as another planning reference and compare the result with the lender's written repayment schedule.</p>
-<h2>Test a rate change without calling it a prediction</h2>
-<p>Keep principal and remaining term the same and change the rate field to see sensitivity. A lender need not change its retail rate by exactly the change in the RBA cash rate. A quarter-point sensitivity is a hypothetical scenario, not a forecast of the next debit.</p>
-<p>If a fixed period has already elapsed, start a repricing comparison from the remaining balance and remaining term. Reusing the original loan for both sides can overstate the payment needed later.</p>
-<h2>Build the ownership budget separately</h2>
-<p>The displayed P&amp;I excludes council rates, insurance, strata costs, maintenance and establishment charges. A capitalized LMI premium increases principal; a deposit percentage does not by itself give the final financed balance.</p>
+<h2>Why the first debit can be different</h2>
+<p>Count the days from settlement to the first debit. A short initial period or extra days before the first scheduled payment can change the interest charged. Compare the next complete statement period before changing the term or rate to force a match.</p>
+<p>The displayed P&amp;I excludes council rates, insurance, strata costs, maintenance and establishment charges. A capitalized LMI premium increases principal. A deposit percentage does not by itself give the final financed balance.</p>
 <p>The <a href="/blog/australia-lmi-calculator">LMI guide</a>, <a href="/blog/australia-offset-account-calculator">offset guide</a> and <a href="/blog/australia-affordability-calculator">affordability sensitivity</a> cover different parts of that decision. None is a lender approval.</p>
-<h3>Is fixing always safer or cheaper?</h3>
-<p>A fix provides rate certainty for its agreed period but can restrict extra repayments and carry break costs. Variable products have different flexibility and repricing risk. Compare the contract features and expected holding period rather than assuming a universal best option.</p>
-<h2>Can the household keep saving after a rate rise?</h2>
-<p>A borrower puts AUD 400 into a repairs account each month. Test the same opening loan with a one percentage point increase. Does the extra mortgage payment use up the whole transfer?</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Illustrative inputs (AUD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Starting principal</td><td>520,000</td><td>520,000</td></tr><tr><td><strong>Annual rate (%)</strong></td><td><strong>6.19</strong></td><td><strong>7.19</strong></td></tr><tr><td>Remaining repayment years</td><td>25</td><td>25</td></tr></tbody></table></div>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Results (AUD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Monthly principal and interest</td><td>3,411.02</td><td>3,738.52</td></tr></tbody></table></div>
-<p>Subtract the monthly increase from AUD 400. That is what would remain for repairs if everything else stayed level. If the lender debits fortnightly, compare the annual commitment with 26 pay packets rather than simply halving the monthly total. Keep council rates and insurance on their own lines so an annual bill does not consume the apparent surplus.</p>
-<p><a href="/tools/australia/mortgage">Open the Australia mortgage tool</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/australia/mortgage">Open Australian Mortgage Calculator</a></li><li><a href="/blog/australia-amortization-calculator">Australia Fortnightly Repayments: Count the Extra Annual Payment</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 </div><!-- .main-content -->

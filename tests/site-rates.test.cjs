@@ -23,12 +23,13 @@ test('select newest valid dated observation regardless of response order',()=>{
  assert.equal(latestObservation([{d:'2026-10-21',v:'0'}],o=>o.v,o=>o.d,now).v,'0');
  const item={rate:6.19,effectiveDate:'2026-10-21',lastVerified:'2026-10-24'};assert.equal(applyObservation(item,'6.09','2026-09-23',now),false);assert.equal(item.rate,6.19);
 });
-test('homepage illustration uses the exact US model and explicitly labels the assumption',()=>{
- const example=require('../data/homepage-example.json'),r=require('../js/us-tools-models').calculate('mortgage',example).values;
+test('dated PMMS observation shows a reproducible spread and source',()=>{
+ const survey=require('../data/homepage-example.json');
  const html=fs.readFileSync(__dirname+'/../index.html','utf8');
- const currency=x=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(x);
- for(const[key,value]of[['payment',r.pi],['interest',r.interest]])assert.ok(html.includes('data-home-example="'+key+'">'+currency(value)+'<'));
- assert.ok(Math.abs(r.interest-472844.5017319715)<.0001);assert.match(html,/fixed assumption/);
+ assert.deepEqual(survey,{observed:'2026-12-10',source:'https://www.freddiemac.com/pmms',fixed30:7.23,fixed15:6.51});
+ assert.ok(html.includes('href="'+survey.source+'"'));
+ for(const [k,v] of Object.entries({observed:'December 10, 2026',fixed30:'7.23%',fixed15:'6.51%',spread:'72 basis points'}))assert.ok(html.includes('data-survey="'+k+'">'+v+'<'));
+ assert.doesNotMatch(html,/data-home-example=/);
 });
 test('unverified historical benchmark records are not published as figures',()=>{for(const records of Object.values(snapshot.rates))for(const item of Object.values(records))assert.notEqual(item.kind,'historical');assert.equal(snapshot.rates.usa.fedEffective.sourceUrl,'https://fred.stlouisfed.org/series/DFF');});
 function worker(upstream,cache){const module={exports:{}};const context={module,Response,Request,URL,Headers,AbortController,setTimeout,clearTimeout,Date,caches:{default:cache||{match:async()=>null,put:async()=>{}}},fetch:upstream||(async()=>new Response('',{status:503}))};vm.runInNewContext(fs.readFileSync(__dirname+'/../_worker.js','utf8').replace('export default','module.exports ='),context);return module.exports;}

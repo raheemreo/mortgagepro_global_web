@@ -1,0 +1,26 @@
+.compare-results,.document-check {
+  margin-block:1.4rem;
+  padding:clamp(.95rem,3vw,1.55rem);
+  border:1px solid rgba(84,139,191,.38);
+  border-inline-start:4px solid #387aba;
+  border-radius:14px;
+  background:rgba(79,142,205,.065);
+  color:inherit;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.compare-results h2,.document-check h2{font-size:1.22rem;margin:0 0 .65rem;line-height:1.35}
+.compare-results p,.document-check p{margin:.65rem 0}
+.compare-results button{font:inherit;font-weight:650;color:white;background:#124e88;padding:.68rem 1rem;min-height:44px;border:1px solid #649fd6;border-radius:9px;cursor:pointer}
+.compare-results button:hover{background:#103e72}
+.compare-results [hidden]{display:none!important}
+.compare-results :focus-visible,.document-check a:focus-visible{outline:3px solid #d39721;outline-offset:3px}
+.compare-scroll{max-width:100%;overflow-x:auto}
+.compare-scroll table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.94rem}
+.compare-scroll caption{padding:.8rem 0;font-weight:600;text-align:left}
+.compare-scroll th,.compare-scroll td{padding:.6rem;border-bottom:1px solid rgba(100,145,180,.4);text-align:left;vertical-align:top}
+.compare-scroll td{text-align:right;white-space:normal;min-width:5.75rem}
+.document-check a{text-decoration:underline;text-underline-offset:3px}

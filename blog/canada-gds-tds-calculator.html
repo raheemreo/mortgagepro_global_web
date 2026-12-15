@@ -244,6 +244,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/global-blog-calculators.js?v=712bf186bf22" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 <link rel="stylesheet" href="/css/canada-calculators.css?v=7c2f7f6c9e9c">
 </head>
 
@@ -329,7 +331,9 @@
 <header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-12-15">December 15, 2026</time></span></div></header>
 <div class="article-content">
 <p>A mortgage statement does not contain every housing expense used in a debt-service ratio. Property tax, heating, a portion of condominium fees and applicable ground rent can matter even when paid to someone else.</p>
-<p>This tool takes a <strong>monthly qualifying mortgage payment</strong> as an input. If a stress test applies, enter the assessed payment rather than the lower contractual debit. If a premium is financed, the assessed principal needs to include it.</p>
+<p>This calculator takes a <strong>monthly qualifying mortgage payment</strong> as an input. If a stress test applies, enter the assessed payment rather than the lower contractual debit. If a premium is financed, the assessed principal needs to include it.</p>
+<h2>Why a condo has two different cost figures</h2>
+<p>On the mortgage application, separate the monthly common expense from any special assessment. Check whether heating is included in the condo fee before adding another allowance. On a personal budget use the entire amount payable, including costs excluded from the lender ratio.</p>
 <section class="us-calc" data-global-calculator="ca-ratios" data-currency="CAD" data-compounding="semiannual" aria-labelledby="global-calc-title">
 <h2 id="global-calc-title">Try the assumptions</h2>
 <p>Amounts are CAD. Enter your current figures, then press Calculate estimate. The tool does not establish approval.</p>
@@ -356,28 +360,19 @@
 <input id="global-debts" name="debts" type="number" required value="" min="0" max="100000000" step="any">
 </label>
 </div>
-<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
+<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
 <div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>
+<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>
 </section>
-<h2>Use a consistent monthly unit</h2>
-<p>Under the <a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/calculating-gds-tds">CMHC calculation method</a>, the housing side includes principal and interest, tax and heat. Applicable condo fees contribute 50%; applicable site or ground rent contributes 100%.</p>
-<p>For an illustrative CAD 520,000 loan at a 5.99% qualifying rate over 25 years with semiannual compounding, P&amp;I is <strong>CAD 3,323.90</strong>. Add CAD 220 tax, CAD 120 heat and half a CAD 300 condo fee: housing costs are <strong>CAD 3,813.90</strong>. With CAD 12,500 monthly qualifying income, GDS is <strong>30.51%</strong>. Add CAD 630 other monthly debt payments and TDS is <strong>35.55%</strong>.</p>
+<p>Under the <a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/calculating-gds-tds">CMHC calculation method</a>, the housing side includes principal and interest, tax and heat. Applicable condo fees contribute 50%. Applicable site or ground rent contributes 100%.</p>
 <p>CMHC's reference maximums are 39% GDS and 44% TDS for its applicable framework. These are not a universal OSFI rule that determines the outcome of every uninsured or provincially regulated loan. The calculator therefore reports arithmetic rather than an approval badge.</p>
-<h2>Ask how each obligation is treated</h2>
+<h2>Trace a difference between GDS and TDS</h2>
+<p>Subtract the housing-only numerator from the total debt numerator. Match the difference against the monthly obligations on the lender’s list. A repaid credit agreement can still appear on a credit report. Ask which balance date was used and what evidence the lender accepts to update it.</p>
 <p>A lender determines qualifying income, student-loan payments, credit commitments, joint-borrower liabilities and any permitted exclusions. Enter payment obligations here, not the sum of outstanding debt balances. Conversely, use debt balances in a loan-to-income calculation rather than mixing the two concepts.</p>
-<p>Your actual budget should include the full condo fee, utilities, maintenance and savings even when the underwriting ratio counts something differently. Half a fee being counted for GDS does not mean you owe only half.</p>
-<h3>Why is the entered mortgage payment higher than my quote?</h3>
-<p>The <a href="/blog/canada-stress-test-calculator">stress-test tool</a> compares a contract-rate scenario with the standard qualifying-rate formula. The qualifying payment is an assessment input, not the amount the lender automatically collects each month.</p>
-<h3>What if income is zero?</h3>
-<p>The ratio is undefined. Blank, zero-income or invalid entries clear the output. A previous result should never remain visible as if it applied to the changed inputs.</p>
-<h2>The condo with heat included</h2>
-<p>One building charges CAD 300 a month and another charges CAD 700. The second includes services you now pay for separately. Keep heat unchanged for this first pass to see exactly what the condo fee does to each ratio.</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Illustrative inputs (CAD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Monthly qualifying income (CAD)</td><td>12,500</td><td>12,500</td></tr><tr><td>Monthly qualifying mortgage payment incl. financed premium (CAD)</td><td>3,323.9</td><td>3,323.9</td></tr><tr><td>Monthly property tax (CAD)</td><td>220</td><td>220</td></tr><tr><td>Monthly heat (CAD)</td><td>120</td><td>120</td></tr><tr><td><strong>Full monthly condo fee (CAD)</strong></td><td><strong>300</strong></td><td><strong>700</strong></td></tr><tr><td>Monthly site / ground rent (CAD)</td><td>0</td><td>0</td></tr><tr><td>Other monthly debt payments (CAD)</td><td>630</td><td>630</td></tr></tbody></table></div>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Results (CAD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>GDS</td><td>30.51%</td><td>32.11%</td></tr><tr><td>TDS</td><td>35.55%</td><td>37.15%</td></tr><tr><td>Housing costs used in ratios</td><td>3,813.90</td><td>4,013.90</td></tr></tbody></table></div>
-<p>The CAD 400 increase adds CAD 200 to assessed housing costs at the half-fee setting. Both ratios rise by 1.60 percentage points. Your bank account sees the entire increase before any utility savings. Ask the lender how included heating is treated, and use the building’s actual fee statement when you work out your own monthly cash needs.</p>
-<p><a href="/tools/canada/gds-tds">Open the Canada GDS and TDS tool</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<p>The <a href="/blog/canada-stress-test-calculator">stress-test</a> compares a contract-rate scenario with the standard qualifying-rate formula. The qualifying payment is an assessment input, not the amount the lender automatically collects each month.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/canada/gds-tds">Open GDS / TDS Ratio Calculator</a></li><li><a href="/blog/canada-stress-test-calculator">Canada Mortgage Stress Test: Contract Rate Versus Qualifying Rate</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 

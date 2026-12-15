@@ -244,6 +244,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/global-blog-calculators.js?v=712bf186bf22" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 <link rel="stylesheet" href="/css/country-tools.css?v=427a948ffcf4">
 </head>
 
@@ -329,7 +331,8 @@
 <header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-12-15">December 15, 2026</time></span></div></header>
 <div class="article-content">
 <p>A cashback headline can distract from the cost of the loan itself. Start with the current balance and remaining term, then compare actual rates, fees, LMI if relevant and any written incentive conditions. A larger headline payment does not establish a better deal.</p>
-<p>The tool compares two constant-rate scenarios on the same principal and remaining term. Cashback, any cashback repayment and exit or break costs are separate inputs; a repayment condition is not assumed to exist on every offer.</p>
+<h2>Build the switching cost from the payout letter</h2>
+<p>Use the payout amount valid on the proposed settlement day. Check whether it already includes discharge or fixed-rate break costs before entering separate fees. A fee paid at settlement reduces cash immediately. A fee added to the loan increases the balance on which interest accrues.</p>
 <section class="us-calc" data-global-calculator="refinance" data-currency="AUD" data-compounding="monthly" aria-labelledby="global-calc-title">
 <h2 id="global-calc-title">Try the assumptions</h2>
 <p>Amounts are AUD. Enter your current figures, then press Calculate estimate. The tool does not establish approval.</p>
@@ -362,30 +365,18 @@
 <input id="global-horizon" name="horizon" type="number" required value="" min="1" max="480" step="1">
 </label>
 </div>
-<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
+<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
 <div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>
+<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>
 </section>
-<h2>Read whose money can be clawed back</h2>
 <p>A lender's cashback paid to a borrower may have conditions in the offer. A broker commission clawback is a different arrangement involving the broker's remuneration. Do not assume a broker's commission condition automatically makes the borrower repay the advertised cashback.</p>
 <p>Ask for the incentive's eligibility, payment date, minimum balance or holding conditions, and any repayment clause. Use the actual offer rather than a supposedly standard two-to-four-year borrower clawback.</p>
-<h2>Compare costs at the same horizon</h2>
-<p>Enter discharge, legal, establishment and relevant break costs. Deduct only cashback you qualify to retain, and include any known repayment obligation. The model calculates monthly payment difference and a simple payment-based break-even.</p>
-<p>Use both offers on the same remaining repayment term and keep every amount in AUD. The old and new rates remain assumptions. If there is no positive monthly saving, the tool does not invent a break-even time from savings.</p>
-<p>The result is cash-flow arithmetic, not a total economic return. Remaining balances can differ even on equal terms, and future variable rates can move. If fees are capitalized or the term is extended, ask for a fuller side-by-side loan illustration rather than forcing the transaction into this upfront-cash model.</p>
-<h2>Ask the current lender too</h2>
+<h2>Look past the first positive month</h2>
+<p>Compare the statements projected for the day you expect to sell or refinance. Add cash fees to scheduled payments and the unpaid balance on each side. Count a rebate once, and only after checking its payment date and retention terms. A longer loan can reduce the debit while leaving more owing on that date.</p>
 <p><a href="https://moneysmart.gov.au/home-loans/switching-home-loans">Moneysmart's switching guidance</a> recommends comparing the existing lender's offer, switching costs and possible LMI. A competitive retention offer may avoid some transaction costs, but is not guaranteed to be the cheapest choice.</p>
-<h3>Should I reset to 30 years to lower the payment?</h3>
-<p>Calculate the effect separately. A lower debit caused by repaying more slowly is not the same as a lower rate on the remaining term, and can increase lifetime interest.</p>
-<h3>Can the calculator quote a fixed-rate break cost?</h3>
-<p>No. Obtain a dated quote from the lender. A percentage guess is not a reliable substitute for the product's actual calculation.</p>
-<h2>Is it worth waiting for a fixed period to finish?</h2>
-<p>An initial switching estimate includes AUD 1,500 in fees. A written discharge quote adds AUD 3,200 to break the fixed loan now. Compare the same three-year holding period with and without that extra cost.</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Illustrative inputs (AUD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Starting principal</td><td>520,000</td><td>520,000</td></tr><tr><td>Existing annual rate assumption (%)</td><td>6.19</td><td>6.19</td></tr><tr><td>New annual rate assumption (%)</td><td>5.85</td><td>5.85</td></tr><tr><td>Remaining repayment years</td><td>25</td><td>25</td></tr><tr><td>Other upfront costs</td><td>1,500</td><td>1,500</td></tr><tr><td><strong>Known early-repayment / break charge</strong></td><td><strong>0</strong></td><td><strong>3,200</strong></td></tr><tr><td>New cashback you qualify to keep</td><td>0</td><td>0</td></tr><tr><td>Known borrower cashback repayment</td><td>0</td><td>0</td></tr><tr><td>Comparison horizon (whole months)</td><td>36</td><td>36</td></tr></tbody></table></div>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Results (AUD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Simple break-even</td><td>13.9 months</td><td>43.4 months</td></tr><tr><td>Old monthly payment</td><td>3,411.02</td><td>3,411.02</td></tr><tr><td>New monthly payment, same remaining term</td><td>3,302.85</td><td>3,302.85</td></tr><tr><td>Monthly payment difference</td><td>108.17</td><td>108.17</td></tr><tr><td>Net upfront cost</td><td>1,500.00</td><td>4,700.00</td></tr><tr><td>Simple cash-flow difference at chosen horizon</td><td>2,394.14</td><td>-805.86</td></tr></tbody></table></div>
-<p>The repayment saving survives in both cases. Recovering the full cost inside three years is a different question. Get a second quote close to the fixed expiry and check any cashback clawback. Waiting also means making more payments at the current rate, so a zero break cost today is only a comparison point.</p>
-<p><a href="/tools/australia/refinance">Open the Australia refinance tool</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/australia/refinance">Open Australian Refinance Comparison</a></li><li><a href="/blog/australia-offset-account-calculator">Australia Offset Accounts: Estimate Interest Reduction After Fees</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 

@@ -445,6 +445,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/global-blog-calculators.js?v=712bf186bf22" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 <link rel="stylesheet" href="/css/canada-calculators.css?v=7c2f7f6c9e9c">
 </head>
 <body>
@@ -527,6 +529,8 @@
 <div class="article-content">
 <p>Mortgage default insurance protects the lender, not the buyer's ability to keep making payments. A premium passed to you can be paid at closing or added to principal. Financing it means interest is charged on a larger balance.</p>
 <p>This calculator covers a traditional-down-payment, owner-occupied one- or two-unit purchase. It does not price every insurer, property type, non-traditional deposit or refinance.</p>
+<h2>Find the premium band before financing the charge</h2>
+<p>Take the base loan from the commitment and divide it by the accepted lending value. If the commitment already includes insurance, take the premium back out before calculating this ratio. The insurer’s confirmation should identify the premium separately.</p>
 <section class="us-calc" data-global-calculator="cmhc" data-currency="CAD" data-compounding="semiannual" aria-labelledby="global-calc-title">
 <h2 id="global-calc-title">Try the assumptions</h2>
 <p>Amounts are CAD. Enter your current figures, then press Calculate estimate. The tool does not establish approval.</p>
@@ -547,28 +551,20 @@
 <input id="global-taxRate" name="taxRate" type="number" required value="0" min="0" max="30" step="any">
 </label>
 </div>
-<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
+<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
 <div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>
+<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>
 </section>
-<h2>Apply the tier to the base loan</h2>
 <p>For the supported high-ratio scenario, CMHC's published purchase tiers are 2.80% above 80% through 85% LTV, 3.10% above 85% through 90%, and 4.00% above 90% through 95%. Amortization beyond 25 years adds <strong>0.20 percentage points</strong>, where the buyer qualifies for that longer insured amortization. See the <a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/premium-information-for-homeowner-and-small-rental-loans">CMHC premium schedule</a>.</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">CAD 700,000 price, CAD 70,000 down</th><th scope="col">25 years</th><th scope="col">Eligible 30 years</th></tr></thead><tbody><tr><td>Base loan</td><td>CAD 630,000</td><td>CAD 630,000</td></tr><tr><td>Premium rate</td><td>3.10%</td><td>3.30%</td></tr><tr><td>Premium</td><td>CAD 19,530</td><td>CAD 20,790</td></tr><tr><td>Principal if premium financed</td><td>CAD 649,530</td><td>CAD 650,790</td></tr></tbody></table></div>
-<p>The rate is applied before adding the premium, not recursively to the financed total. At 20% down the widget sets this borrower-paid high-ratio charge to zero; low-ratio lender insurance is a different question.</p>
-<h2>Check eligibility before treating the number as a quote</h2>
+<p>The rate is applied before adding the premium, not recursively to the financed total. At 20% down the calculator sets this borrower-paid high-ratio charge to zero. Low-ratio lender insurance is a different question.</p>
+<h2>What still has to be paid at closing?</h2>
+<p>Compare the insured principal on the commitment with the funds going to the seller. A financed premium belongs in debt, even though it does not increase the funds available to buy the property. Check the lawyer’s statement for any premium tax payable in cash.</p>
 <p><a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/purchase">CMHC Purchase</a> specifies a purchase/lending value <strong>below CAD 1,500,000</strong>. The standard minimum equity rule for the modeled property is 5% of the first CAD 500,000 and 10% of the remainder. At CAD 1,500,000 the high-ratio insured scenario is not available here.</p>
 <p>Thirty-year insured amortization requires the applicable first-time-buyer or new-build eligibility, confirmed through <a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/home-start">CMHC Home Start</a>. Selecting a field does not establish that eligibility.</p>
-<h2>Separate cash tax from financed premium</h2>
 <p>The premium-tax field is an explicit assumption: use the rate applicable to your transaction, or zero where none applies. Provincial tax on the premium cannot simply be financed with it. The model does not determine the province's tax treatment, portability credits, insurer refunds or energy-efficiency incentives.</p>
-<h3>Do all insurers charge the same price?</h3>
-<p>Do not assume so. Ask the lender to identify the insurer, premium, eligibility and any credit in writing. Use the <a href="/blog/cmhc-insurance-canada-guide">insurance checklist</a> to prepare that conversation.</p>
-<h2>How much of an extra deposit reduces the premium?</h2>
-<p>Imagine a buyer who could move CAD 35,000 out of savings before closing. Compare the original 10% down payment with 15%. Keep the price and amortization the same, and assume any premium is added to the loan.</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Illustrative inputs (CAD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Property price (CAD)</td><td>700,000</td><td>700,000</td></tr><tr><td><strong>Cash down payment (CAD)</strong></td><td><strong>70,000</strong></td><td><strong>105,000</strong></td></tr><tr><td>Amortization</td><td>25</td><td>25</td></tr><tr><td>30-year first-buyer/new-build eligibility confirmed?</td><td>no</td><td>no</td></tr><tr><td>Assumed provincial premium tax (%)</td><td>0</td><td>0</td></tr></tbody></table></div>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Results (CAD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Base-loan LTV</td><td>90.00%</td><td>85.00%</td></tr><tr><td>CMHC premium tier</td><td>3.10%</td><td>2.80%</td></tr><tr><td>Minimum down payment in modeled scenario</td><td>45,000.00</td><td>45,000.00</td></tr><tr><td>Base loan</td><td>630,000.00</td><td>595,000.00</td></tr><tr><td>Premium</td><td>19,530.00</td><td>16,660.00</td></tr><tr><td>Loan if premium financed</td><td>649,530.00</td><td>611,660.00</td></tr><tr><td>Premium tax cash estimate</td><td>0.00</td><td>0.00</td></tr></tbody></table></div>
-<p>Subtract the two financed balances, then take off CAD 35,000. What remains is the premium reduction alone. Counting the entire balance difference as a saving would treat the buyer’s own cash as a windfall. Ask the closing professional for the applicable tax on the premium. Zero here isolates the premium comparison and says nothing about the province.</p>
-<p><a href="/tools/canada/cmhc">Open the Canada CMHC insurance tool</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/canada/cmhc">Open CMHC Insurance Calculator</a></li><li><a href="/blog/cmhc-insurance-canada-guide">Canadian Mortgage Insurance: A Checklist Before You Commit</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 </div><!-- .main-content -->

@@ -604,10 +604,17 @@
       font-family: 'Inter', -apple-system, sans-serif;
       line-height: 1.2;
     }
+    .hero-v2 .hero-v2-visual {display:flex; min-width:0; color:#f3f8ff}
+    .hero-v2 .hero-calc-mockup {background:#102c52; padding:clamp(16px,3vw,28px); overflow-wrap:anywhere}
+    .hero-v2 .mockup-field span {display:block; margin-bottom:4px; font-size:.9rem; color:#deecff}
+    .hero-v2 .mockup-result {background:#1d4576}
+    .hero-v2 .mockup-result-value {font-size:clamp(1.28rem,2.2vw,1.9rem);color:#ffdb83}
+    .hero-v2 .mockup-result-sub,.hero-v2 .hero-calc-mockup p {color:#e7f1ff;line-height:1.55;font-size:.92rem;margin-top:.8rem}
+    .hero-v2 .hero-calc-mockup a {color:#ffdb83;text-decoration:underline}
   </style>
 
-  <!-- Structured Data: WebSite + SearchAction -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "MortgagePro Global", "url": "https://mortgageproglobal.com", "description": "Free mortgage calculators for USA, Canada, UK, Australia, New Zealand, India, and Europe.", "publisher": {"@type": "Organization", "name": "REO Technologies"}, "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://mortgageproglobal.com/mortgage-faq.html?q={search_term_string}"}, "query-input": "required name=search_term_string"}}</script>
+  <!-- Structured Data: WebSite -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "MortgagePro Global", "url": "https://mortgageproglobal.com", "description": "Free mortgage calculators for USA, Canada, UK, Australia, New Zealand, India, and Europe.", "publisher": {"@type": "Organization", "name": "REO Technologies"}}</script>
 
   <!-- Structured Data: Organization -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "REO Technologies", "url": "https://mortgageproglobal.com", "logo": "https://mortgageproglobal.com/images/logo.svg", "description": "REO Technologies builds free financial calculator tools for home buyers worldwide.", "contactPoint": {"@type": "ContactPoint", "email": "support@mortgageproglobal.com", "contactType": "customer support"}, "sameAs": []}</script>
@@ -616,7 +623,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a mortgage calculator?", "acceptedAnswer": {"@type": "Answer", "text": "A calculator estimates repayment from the principal, rate, convention and payment period you enter. Other ownership costs are included only where explicitly shown. It does not assess credit, income or lender approval."}}, {"@type": "Question", "name": "How accurate are mortgage calculators?", "acceptedAnswer": {"@type": "Answer", "text": "The models use stated assumptions and dated source information. Daily interest, payment dates, fees, rate changes and product terms can make an actual lender schedule differ. Confirm figures against the written offer rather than treating an estimate as an exact bill."}}, {"@type": "Question", "name": "How much house can I afford?", "acceptedAnswer": {"@type": "Answer", "text": "Begin with a household budget, existing commitments and a closing-cost reserve. Lenders apply different qualifying-income, expense, credit and property rules. A single debt-to-income percentage does not establish a universal maximum or an approval."}}, {"@type": "Question", "name": "What affects monthly mortgage payments?", "acceptedAnswer": {"@type": "Answer", "text": "Principal and interest depend on financed balance, rate and repayment time. Property tax, homeowners insurance, any mortgage insurance, association charges and other local costs are separate unless the tool explicitly adds them."}}, {"@type": "Question", "name": "Which country calculator should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the property location and check the model assumptions. For example, a Canadian fixed-rate illustration can use a semiannual quote convention, while other products may calculate daily interest. A regional page does not automatically assess every local tax or eligibility category."}}]}</script>
 
   <!-- Structured Data: HowTo -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Use MortgagePro Global Mortgage Calculators", "step": [{"@type": "HowToStep", "position": 1, "name": "Select Your Country", "text": "Select the regional page for the property location and confirm that its stated model fits the product."}, {"@type": "HowToStep", "position": 2, "name": "Enter Loan Details", "text": "Input your property price, down payment, interest rate, and loan term. Defaults are editable scenario assumptions, not personalized lender offers."}, {"@type": "HowToStep", "position": 3, "name": "Get Instant Results", "text": "Read the payment components, excluded costs and limitations. Confirm actual lender terms separately."}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Use MortgagePro Global Mortgage Calculators", "step": [{"@type": "HowToStep", "position": 1, "name": "Select Your Country", "text": "Select the regional page for the property location and confirm that its stated model fits the product."}, {"@type": "HowToStep", "position": 2, "name": "Enter Loan Details", "text": "Input your property price, down payment, interest rate, and loan term. Use your lender’s quote and property-specific costs."}, {"@type": "HowToStep", "position": 3, "name": "Get Instant Results", "text": "Read the payment components, excluded costs and limitations. Confirm actual lender terms separately."}]}</script>
 
   <link rel="stylesheet" href="/css/style.css?v=88c170b2957a">
 
@@ -744,42 +751,20 @@
             </div>
           </div>
 
-          <!-- Right: Calculator Mockup -->
-          <div class="hero-v2-visual" aria-hidden="true">
+          <section class="hero-v2-visual" aria-labelledby="rate-study">
             <div class="hero-calc-mockup">
-              <div class="hero-calc-mockup-header">
-                <div class="mockup-icon">🏠</div>
-                <h2>Illustrative Mortgage</h2>
-              </div>
-              <div class="mockup-field">
-                <label>Home Price</label>
-                <div class="mockup-input" data-home-example="price">$450,000.00</div>
-              </div>
-              <div class="mockup-field">
-                <label>Down Payment</label>
-                <div class="mockup-input" data-home-example="down">$90,000.00 (20%)</div>
-              </div>
-              <div class="mockup-field">
-                <label>Interest Rate</label>
-                <div class="mockup-input" data-home-example="rate">6.66% (30-yr fixed assumption)</div>
-              </div>
+              <div class="hero-calc-mockup-header"><h2 id="rate-study">US fixed rates compared</h2></div>
+              <div class="mockup-field"><span>Survey week ending</span><div class="mockup-input" data-survey="observed">December 10, 2026</div></div>
+              <div class="mockup-field"><span>30-year fixed average</span><div class="mockup-input" data-survey="fixed30">7.23%</div></div>
+              <div class="mockup-field"><span>15-year fixed average</span><div class="mockup-input" data-survey="fixed15">6.51%</div></div>
               <div class="mockup-result">
-                <div class="mockup-result-label">Monthly Payment</div>
-                <div class="mockup-result-value" data-home-example="payment">$2,313.46</div>
-                <div class="mockup-result-sub">Principal + Interest</div>
+                <div class="mockup-result-label">Difference in annual rates</div>
+                <div class="mockup-result-value" data-survey="spread">72 basis points</div>
+                <div class="mockup-result-sub">A shorter term can mean a higher monthly payment even at a lower rate.</div>
               </div>
-              <div class="hero-floating-cards">
-                <div class="hero-float-card">
-                  <div class="hero-float-value" data-home-example="interest">$472,844.50</div>
-                  <div class="hero-float-label">Total Interest</div>
-                </div>
-                <div class="hero-float-card">
-                  <div class="hero-float-value">30 yr</div>
-                  <div class="hero-float-label">Loan Term</div>
-                </div>
-              </div>
+              <p>Source · <a href="https://www.freddiemac.com/pmms">Freddie Mac PMMS</a>. These national averages describe one survey week. <a href="/tools/usa/term-comparison">Compare payments on your offers</a>.</p>
             </div>
-          </div>
+          </section>
 
         </div>
       </div>
@@ -975,7 +960,7 @@
       <div class="container">
         <div class="section-eyebrow" aria-hidden="true">Educational Content</div>
         <h2 class="section-heading" id="learn-heading">Learning Center - Mortgage Guides &amp; Articles</h2>
-        <p class="section-subheading">Practical guides to mortgage payments, deposits, refinancing and borrowing costs, with worked examples and linked sources.</p>
+        <p class="section-subheading">Practical guides to mortgage payments, deposits, refinancing and borrowing costs, with document checks and linked sources.</p>
 
         <div class="blog-cards-grid">
 
@@ -1060,7 +1045,7 @@
           <div class="tool-card">
             <div class="tool-icon" aria-hidden="true" style="font-size:2.5rem;margin-bottom:14px;">🔢</div>
             <h2>2. Enter Loan Details</h2>
-            <p>Input your property price, down payment, interest rate, and loan term. Defaults are illustrative assumptions. Replace them with your lender quote and property-specific costs.</p>
+            <p>Input your property price, down payment, interest rate, and loan term. Use your lender’s quote and property-specific costs.</p>
           </div>
           <div class="tool-card">
             <div class="tool-icon" aria-hidden="true" style="font-size:2.5rem;margin-bottom:14px;">📊</div>

@@ -380,7 +380,7 @@
     }
   </style>
 <!-- Structured Data: Article -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "US Home Affordability Calculator: Include PMI, Taxes and Other Debts", "description": "Estimate a US home price from your housing budget with editable tax, insurance, HOA and PMI assumptions. Understand why an estimate is not preapproval.", "image": "https://mortgageproglobal.com/images/og-home.jpg", "author": {"@type": "Organization", "name": "REO Technologies", "url": "https://mortgageproglobal.com/about"}, "publisher": {"@type": "Organization", "name": "REO Technologies", "logo": {"@type": "ImageObject", "url": "https://mortgageproglobal.com/images/logo.svg"}}, "dateModified": "2026-10-26", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mortgageproglobal.com/blog/usa-affordability-calculator"}, "accountablePerson": {"@type": "Person", "name": "Abdul Raheem", "url": "https://mortgageproglobal.com/authors/abdul-raheem"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "US Home Affordability Calculator: Include PMI, Taxes and Other Debts", "description": "Estimate a US home price from your housing budget with editable tax, insurance, HOA and PMI assumptions. Understand why an estimate is not preapproval.", "image": "https://mortgageproglobal.com/images/og-home.jpg", "author": {"@type": "Organization", "name": "REO Technologies", "url": "https://mortgageproglobal.com/about"}, "publisher": {"@type": "Organization", "name": "REO Technologies", "logo": {"@type": "ImageObject", "url": "https://mortgageproglobal.com/images/logo.svg"}}, "dateModified": "2026-12-15", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mortgageproglobal.com/blog/usa-affordability-calculator"}, "accountablePerson": {"@type": "Person", "name": "Abdul Raheem", "url": "https://mortgageproglobal.com/authors/abdul-raheem"}}</script>
 <!-- Structured Data: BreadcrumbList -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mortgageproglobal.com"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mortgageproglobal.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "US Home Affordability Calculator: Include PMI, Taxes and Other Debts", "item": "https://mortgageproglobal.com/blog/usa-affordability-calculator"}]}</script>
 <link as="font" crossorigin="" href="/fonts/inter-400.woff2" rel="preload" type="font/woff2"/>
@@ -421,6 +421,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/us-blog-calculators.js?v=194bde48c11d" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -498,10 +500,11 @@
 <div class="page-layout editorial-layout">
 <div class="main-content">
 <article class="article-container">
-<header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-10-26">October 26, 2026</time></span></div></header>
+<header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-12-15">December 15, 2026</time></span></div></header>
 <div class="article-content">
 <p>Before asking how much a lender might approve, decide what monthly payment would fit your life. Childcare, commuting and savings can take a substantial part of take-home pay even when they do not count as mortgage debts. An affordability estimate should leave those choices visible.</p>
-<p>The calculator below uses two adjustable planning ratios, then deducts the housing costs you enter. Unlike a flat allowance for taxes and insurance, this lets you see what a larger local tax bill or a PMI quote does to the result.</p>
+<h2>Find the smaller of two spending limits</h2>
+<p>Begin with the household’s reliable gross income and its actual monthly debt payments. Apply your housing limit to income. Then apply your total debt limit and subtract the debts already due. The smaller figure is the space available for housing before property costs come out.</p>
 <section class="us-calc" data-us-calculator="affordability" aria-labelledby="us-calculator-title">
 <h2 id="us-calculator-title">Try your affordability assumptions</h2>
 <p>Enter your current figures, then press Calculate estimate. These inputs are processed locally by this calculator and are not submitted by it. Estimates are not loan offers or approval decisions.</p>
@@ -539,35 +542,19 @@
 <label for="us-back">Total debt planning ratio (%)
 <input id="us-back" name="back" type="number" required value="36" min="1" max="100" step="any">
 </label>
-</div><div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
-<div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript to calculate. The worked example below remains available without it.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive tool needs JavaScript. You can still read the assumptions, tables and sources below.</p></noscript>
+</div><div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
+<div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript to calculate. The guide below remains available without it.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
+<noscript><p>The interactive tool needs JavaScript. You can still read the guide and sources below.</p></noscript>
 </section>
-<h2>Build a monthly budget before a home price</h2>
-<p>Start with gross qualifying income and recurring debts. With the default planning settings, monthly housing room is the smaller of <strong>28% of gross income</strong> and <strong>36% of gross income minus other debt payments</strong>. These settings are budgeting assumptions, not universal lending limits. You can change both percentages.</p>
 <p>From that housing room, the tool subtracts annual property tax and homeowners insurance divided by 12, monthly HOA dues, and an estimated monthly PMI charge. It solves for the loan principal that fits what remains, then adds your cash down payment.</p>
-<p>The tax input is an annual dollar estimate for the property you are considering. It stays fixed when the tool solves for a price; the tool is not deriving a county's tax assessment from that price. If you move to a different property, replace the tax and insurance estimates and run it again.</p>
-<h2>See what PMI changes, without inventing a market average</h2>
-<p>Here is a transparent sensitivity example: <strong>$8,400 gross monthly income, $500 other monthly debts, $41,250 down, $6,000 annual tax, $1,800 annual insurance, no HOA, 7.32% interest and a 30-year term</strong>. The rate is a dated benchmark used for illustration, not an offer. At the 28/36 planning settings, the housing allowance is $2,352 and $1,702 remains before PMI and P&amp;I are allocated.</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Assumed annual PMI rate</th><th scope="col">Estimated loan</th><th scope="col">Estimated home price</th></tr></thead><tbody><tr><td>0.00%</td><td>$247,768.84</td><td>$289,018.84</td></tr><tr><td>0.50%</td><td>$233,599.55</td><td>$274,849.55</td></tr></tbody></table></div>
-<p>The no-PMI row holds other inputs constant to isolate one cost. It does <strong>not</strong> mean a lender would waive PMI at that down payment. Both rows use the same cash down payment, not the same down-payment percentage. The 0.50% input is a made-up scenario rate, not an average premium or insurance quote.</p>
-<p>For the PMI scenario, the model treats annual PMI as the entered percentage of starting principal, divided by 12. It does not price insurance from a credit score or model future cancellation. If the resulting down payment reaches 20% of price, this conventional-loan model removes borrower-paid monthly PMI and explains that switch in the output.</p>
-<h2>Qualification is a separate calculation</h2>
+<p>The tax input is an annual dollar estimate for the property you are considering. It stays fixed when the tool solves for a price. The tool is not deriving a county's tax assessment from that price. If you move to a different property, replace the tax and insurance estimates and run it again.</p>
+<h2>Check the listing against the county record</h2>
+<p>Use the assessor’s parcel record to check whether the current bill includes the seller’s exemptions. Ask for the tax estimate after the transfer and a new insurance quote for the address. Compare the resulting payment with take-home pay after childcare, maintenance and other bills that may be missing from underwriting.</p>
 <p>Lenders use documented qualifying income, which may differ from your current paycheck or total household income. Variable earnings, debts paid by someone else and student loans can require special treatment. The <a href="/blog/usa-dti-calculator">DTI guide</a> explains why a credit-report total alone is not enough.</p>
-<p>For context, <a href="https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios">Fannie Mae's DTI guidance</a> distinguishes manual underwriting from Desktop Underwriter and permits different maximums subject to conditions. A planning ratio is not a lender commitment, and a calculator cannot establish those conditions.</p>
-<h2>Save room for cash to close</h2>
-<p>Down payment is only one cash need. Ask for a Loan Estimate so you can budget lender charges, third-party fees, prepaid items and initial escrow separately. Subtract your emergency reserve from available savings before deciding what to enter as the down payment. Putting every dollar into the purchase can leave a perfectly plausible ratio attached to a fragile household budget.</p>
-<p>If the tool shows that no loan fits your assumptions, first inspect the debt, tax and insurance entries. It is reporting a shortfall under those inputs, not rejecting a mortgage application.</p>
-<h2>Questions readers often ask</h2>
-<h3>Can I remove PMI once the home rises in value?</h3>
 <p>Appreciation does not automatically satisfy statutory cancellation rules. For many covered conventional loans, <a href="https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/">CFPB guidance</a> describes requesting cancellation at 80% of original value, subject to conditions, and scheduled automatic termination at 78% when current. Ask your servicer about separate current-value rules.</p>
-<h3>Should I use take-home pay here?</h3>
-<p>Use gross qualifying income for the ratios, then test the resulting housing expense against a separate take-home-pay budget. A result that fits one may fail the other.</p>
-<h3>What is missing from this estimate?</h3>
-<p>Maintenance, utilities, moving costs, special assessments and changes in future bills are not modeled. Neither are lender eligibility decisions, future rate changes or down-payment assistance terms.</p>
-<h2>Related guides</h2>
-<p><a href="/blog/usa-dti-calculator">DTI</a> · <a href="/blog/usa-down-payment-calculator">Down payment</a> · <a href="/blog/usa-piti-calculator">PITI</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Purchase prices, taxes, insurance and PMI examples are assumptions unless explicitly attributed. This educational guide is not a lender quote, approval, or personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/usa/affordability">Open Home Affordability Calculator</a></li><li><a href="/blog/usa-dti-calculator">US DTI Calculator: Measure Housing Costs and Total Monthly Debt</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 </div><!-- .main-content -->

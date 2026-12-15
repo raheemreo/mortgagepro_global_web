@@ -2,40 +2,25 @@
 
 **Meta description:** Explore UK borrowing from an explicit monthly allowance and assessment-rate assumption, with income, spending and lender checks kept separate.
 
-Multiplying salary by 4.5 is not a mortgage offer. A lender also assesses documented income, spending, debts, dependants, credit and the property. Those details can make the affordable amount quite different for two households earning the same salary.
+The lender’s maximum advance and the payment that fits your household can differ even when both figures use the same income. Begin with the amount that remains after regular spending, then check the lender’s decision separately.
 
-This tool asks what monthly mortgage allowance you want to test after other living costs. Enter debts separately only if they have not already been deducted from that allowance. An optional rate buffer is a sensitivity assumption, not a universal UK stress-test setting.
+## Use the months with the tightest cash flow
+
+Read your bank statements alongside your payslips. Average annual charges such as insurance into the monthly budget, but also check the actual month they fall due. Include childcare and travel changes after a move. Count an existing debt once, either in the allowance or in the debt field.
 
 <!-- calculator -->
 
-## What the result means
-
-If the allowance is £2,000 and other monthly commitments not already deducted are £350, the modeled payment room is £1,650. The tool inverts the repayment formula at the entered assessment rate and term. It does not turn each £100 of debt into an assumed £10,000–£15,000 lending deduction.
-
 Keep deposit, purchase tax, fees and emergency savings separate. A mathematical principal amount is useful for comparing scenarios but does not establish an acceptable LTV or a lender's willingness to lend it.
-
-## Can one lender offer a higher income multiple than another?
-
-The [PRA/FCA October 2026 policy statement](https://www.bankofengland.co.uk/prudential-regulation/publication/2026/october/high-loan-to-income-lending-policy-statement) removed the individual lender’s 15% limit on high loan-to-income lending from **28 October 2026**. The regulators retained a market-wide objective of keeping that share consistent with 15%. Two banks can therefore make different offers on the same household income.
-
-These arrangements concern lender flows; they do not give an individual borrower an entitlement to a particular income multiple. The calculator intentionally does not award an approval status at 4.5x, 5x or 6x.
-
-## Prepare a realistic budget
-
-Use take-home income for a household spending plan, while letting the lender determine its qualifying-income figures. Add childcare, transport, utilities, maintenance and savings. Check whether interest, council tax or service-charge changes would leave enough margin.
 
 The [MoneyHelper mortgage overview](https://www.moneyhelper.org.uk/en/homes/buying-a-home) provides a starting point for repayment and product choices. Ask an appropriately authorised adviser about the lenders and products actually available to your circumstances rather than relying on a professional-occupation label.
 
-### Does a bigger deposit guarantee a larger multiple?
+## Compare the agreement in principle with a property budget
 
-No. It reduces the required loan and changes LTV, but affordability and lender policy remain separate. A deposit taken from all your reserves can improve one ratio while weakening the cash buffer you need after moving.
+A lender can revise an agreement in principle after checking the valuation, lease term or exact service charge. Ask for the payment on the borrowing actually requested, including any added product fee. Keep the deposit and the conveyancer’s completion estimate outside the monthly spending calculation.
 
-## A budget after the fixed deal ends
+Use take-home income for a household spending plan, while letting the lender determine its qualifying-income figures. Add childcare, transport, utilities, maintenance and savings. Check whether interest, council tax or service-charge changes would leave enough margin.
 
-A household can set aside £2,000 a month for credit commitments. Existing repayments use £350. Run the £1,650 left for the mortgage first at the assumed deal rate and then with two percentage points added.
+## Related tools and reading
 
-<!-- comparison -->
-
-The second figure shows how much principal the same payment could service at a higher rate today. It is a personal stress test. A lender can assess spending and income differently. If childcare is about to start, deduct it from the monthly pot before either run, taking care not to deduct the £350 twice.
-
-[Open the UK affordability tool](/tools/uk/affordability)
+- [Open UK Household Mortgage Budget](/tools/uk/affordability)
+- [UK LTV Calculator: Deposit, Valuation and a Target Band](/blog/uk-ltv-calculator)

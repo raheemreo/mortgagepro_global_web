@@ -8,8 +8,8 @@ files in contents/USA; unsupported markdown should be added here before use.
 from pathlib import Path
 import re, html, json, hashlib
 ROOT = Path(__file__).resolve().parents[1]
-DATE = '2026-10-26'
-DISPLAY_DATE = 'October 26, 2026'
+DATE = '2026-12-15'
+DISPLAY_DATE = 'December 15, 2026'
 BASE = 'https://mortgageproglobal.com'
 
 # (name, label, default, minimum, maximum, step); select defaults are explicit.
@@ -51,10 +51,10 @@ def widget(slug):
             if name not in {'years','percent','front','back'} and value != 0:value = ''
             out.append(f'<input id="{field_id}" name="{name}" type="number" required value="{value}" min="{minimum}" max="{maximum}" step="{step}">')
         out.append('</label>')
-    out += ['</div><div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>', '<div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript to calculate. The worked example below remains available without it.</p></div>']
+    out += ['</div><div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>', '<div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript to calculate. The guide below remains available without it.</p></div>']
     if kind == 'amortization':
         out.append('<details hidden><summary>Show all monthly payments</summary><div data-schedule class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable monthly schedule"></div></details>')
-    out += ['<noscript><p>The interactive tool needs JavaScript. You can still read the assumptions, tables and sources below.</p></noscript>', '</section>']
+    out += ['<noscript><p>The interactive tool needs JavaScript. You can still read the guide and sources below.</p></noscript>', '</section>']
     return '\n'.join(out)
 
 
@@ -121,7 +121,7 @@ def build():
         page=re.sub(r'<h1>[\s\S]*?</h1>','<h1>'+html.escape(title)+'</h1>',page,count=1)
         # Match class via lookahead to handle aria/class ordering without reserializing the document.
         page=re.sub(r'<p\b(?=[^>]*\bclass="subtitle")[^>]*>[\s\S]*?</p>','<p class="subtitle">'+html.escape(desc)+'</p>',page,count=1)
-        article='<article class="article-container">\n<header><div class="article-meta">'+f'<span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Originally published:</strong> <time datetime="{original_date}">{original_date}</time></span><span><strong>Updated:</strong> <time datetime="{DATE}">{DISPLAY_DATE}</time></span>'+ '</div></header>\n<div class="article-content">\n'+render(source,slug)+f'\n<p class="disclaimer-text"><strong>Sources and scope:</strong> Linked official references checked {DISPLAY_DATE}. Purchase prices, taxes, insurance and PMI examples are assumptions unless explicitly attributed. This educational guide is not a lender quote, approval, or personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>\n</div>\n</article>'
+        article='<article class="article-container">\n<header><div class="article-meta">'+f'<span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Originally published:</strong> <time datetime="{original_date}">{original_date}</time></span><span><strong>Updated:</strong> <time datetime="{DATE}">{DISPLAY_DATE}</time></span>'+ '</div></header>\n<div class="article-content">\n'+render(source,slug)+f'\n<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>\n</div>\n</article>'
         page,count=re.subn(r'<article\b[\s\S]*?</article>',lambda _:article,page,count=1)
         if count!=1:raise ValueError('Missing article '+slug)
         if '/css/us-blog.css' not in page:page=page.replace('</head>','<link rel="stylesheet" href="/css/us-blog.css">\n<script src="/js/us-blog-calculators.js" defer></script>\n</head>')
@@ -138,6 +138,7 @@ def build():
         for asset in ['js/us-blog-calculators.js','css/us-blog.css']:
             version=hashlib.sha256((ROOT/asset).read_bytes()).hexdigest()[:12]
             page=re.sub(r'((?:src|href)="/'+re.escape(asset)+r')(?:\?[^"]*)?"',lambda m:m[1]+'?v='+version+'"',page)
+        if '/js/compare-results.js' not in page:page=page.replace('</head>','<link rel="stylesheet" href="/css/compare-results.css">\n<script src="/js/compare-results.js" defer></script>\n</head>')
         path.write_text(page)
         card_re=r'<a href="/blog/'+re.escape(slug)+r'" class="blog-card"[\s\S]*?</a>'
         def card_replace(m):
@@ -145,7 +146,7 @@ def build():
             card=re.sub(r'aria-label="[^"]*"',lambda _:'aria-label="Read: '+html.escape(title,quote=True)+'"',card,count=1)
             card=re.sub(r'<h2>[\s\S]*?</h2>',lambda _:'<h2>'+html.escape(title)+'</h2>',card,count=1)
             card=re.sub(r'<p>[\s\S]*?</p>',lambda _:'<p>'+html.escape(desc)+'</p>',card,count=1)
-            card=re.sub(r'<span>[^<]*2026</span>','<span>Updated October 2026</span>',card,count=1)
+            card=re.sub(r'<span>[^<]*2026</span>','<span>Updated December 2026</span>',card,count=1)
             # Replace old unmeasured reading times with an estimate from the actual source.
             minutes=max(1,round(len(source.split())/200))
             card=re.sub(r'<span>\d+ Min Read</span>',f'<span>About {minutes} Min Read</span>',card,count=1)

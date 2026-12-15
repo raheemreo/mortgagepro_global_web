@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the 37 non-US articles. Run alongside build_us_articles.py; uses Node for reproducible examples."""
+"""Build the 37 non-US articles. Run alongside build_us_articles.py."""
 from pathlib import Path
 import re, html, json, hashlib
 import build_us_articles as shared
@@ -77,23 +77,17 @@ def widget(slug):
   out.append('</label>')
  out+=['</div>','<div data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div>']
  if c['country'] in MANUAL_COUNTRIES:
-  out.insert(-1,'<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>');out[-1]=out[-1].replace('<div data-results','<div hidden tabindex="-1" data-results')
+  out.insert(-1,'<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>');out[-1]=out[-1].replace('<div data-results','<div hidden tabindex="-1" data-results')
  if kind=='amort':out.append('<details><summary>Show monthly model schedule</summary><div data-schedule class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable monthly schedule"></div></details>')
- out+=['<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>','</section>']
+ out+=['<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>','</section>']
  return '\n'.join(out)
 
 def build():
- import subprocess
  shared.widget=widget
- models={s:[c['model'],c['comp'],c['currency'],{f[0]:f[1] for f in fields(s)}] for s,c in CONFIG.items() if c['model']}
- comparisons=json.loads(subprocess.check_output(['node',str(ROOT/'scripts/blog_comparisons.cjs')],input=json.dumps(models),text=True))
- assert comparisons.keys()==models.keys()
  index_path=ROOT/'blog/index.html';index=index_path.read_text(encoding='utf-8-sig')
  for slug,c in CONFIG.items():
   source=(ROOT/c['source']).read_text();title=re.search(r'^# (.+)',source)[1];desc=re.search(r'^\*\*Meta description:\*\* (.+)',source,re.M)[1]
   assert source.count('<!-- calculator -->')==(1 if c['model'] else 0),slug
-  assert source.count('<!-- comparison -->')==int(bool(c['model'])),slug
-  source=source.replace('<!-- comparison -->',comparisons.get(slug,''))
   p=ROOT/f'blog/{slug}.html';page=p.read_text(encoding='utf-8-sig')
   schemas=re.findall(r'<script[^>]+type=[\"\x27]application/ld\+json[\"\x27][^>]*>([\s\S]*?)</script>',page)
   original=next(json.loads(s).get('datePublished','') for s in schemas if json.loads(s).get('@type')=='Article')
@@ -111,7 +105,7 @@ def build():
    if count!=1:raise ValueError('Missing '+key+' '+slug)
   page=re.sub(r'<h1>[\s\S]*?</h1>',lambda _:'<h1>'+html.escape(title)+'</h1>',page,count=1)
   page=re.sub(r'<p\b(?=[^>]*\bclass="subtitle")[^>]*>[\s\S]*?</p>',lambda _:'<p class="subtitle">'+html.escape(desc)+'</p>',page,count=1)
-  article=f'<article class="article-container">\n<header><div class="article-meta"><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Originally published:</strong> <time datetime="{original}">{original}</time></span><span><strong>Updated:</strong> <time datetime="{DATE}">{DISPLAY}</time></span></div></header>\n<div class="article-content">\n'+shared.render(source,slug)+f'\n<p class="disclaimer-text"><strong>Sources and scope:</strong> Linked primary/public-authority references checked {DISPLAY}. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>\n</div>\n</article>'
+  article=f'<article class="article-container">\n<header><div class="article-meta"><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Originally published:</strong> <time datetime="{original}">{original}</time></span><span><strong>Updated:</strong> <time datetime="{DATE}">{DISPLAY}</time></span></div></header>\n<div class="article-content">\n'+shared.render(source,slug)+f'\n<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>\n</div>\n</article>'
   page,count=re.subn(r'<article\b[\s\S]*?</article>',lambda _:article,page,count=1);assert count==1,slug
   if '/css/us-blog.css' not in page:page=page.replace('</head>','<link rel="stylesheet" href="/css/us-blog.css">\n</head>')
   if c['model'] and '/js/global-blog-calculators.js' not in page:page=page.replace('</head>','<script src="/js/global-blog-calculators.js" defer></script>\n</head>')
@@ -126,7 +120,9 @@ def build():
    page=page.replace('</head>',f'<link rel="stylesheet" href="/css/{style}.css?v={css_hash}">\n</head>')
    for asset in ['js/global-blog-calculators.js','css/us-blog.css']:
     version=hashlib.sha256((ROOT/asset).read_bytes()).hexdigest()[:12];page=re.sub(r'((?:src|href)="/'+re.escape(asset)+r')(?:\?[^"]*)?"',lambda m:m[1]+'?v='+version+'"',page)
-  page=re.sub(r'(?m)^[\t ]+$','',page);p.write_text(page)
+  page=re.sub(r'(?m)^[\t ]+$','',page)
+  if c['model'] and '/js/compare-results.js' not in page:page=page.replace('</head>','<link rel="stylesheet" href="/css/compare-results.css">\n<script src="/js/compare-results.js" defer></script>\n</head>')
+  p.write_text(page)
   def card_replace(m):
    card=m[0];card=re.sub(r'aria-label="[^"]*"',lambda _:'aria-label="Read: '+html.escape(title,quote=True)+'"',card,count=1)
    card=re.sub(r'<h2>[\s\S]*?</h2>',lambda _:'<h2>'+html.escape(title)+'</h2>',card,count=1);card=re.sub(r'<p>[\s\S]*?</p>',lambda _:'<p>'+html.escape(desc)+'</p>',card,count=1)

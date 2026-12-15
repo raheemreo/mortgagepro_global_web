@@ -244,6 +244,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/global-blog-calculators.js?v=712bf186bf22" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 <link rel="stylesheet" href="/css/country-tools.css?v=427a948ffcf4">
 </head>
 
@@ -330,6 +332,8 @@
 <div class="article-content">
 <p>A car loan affects a home purchase in more than one way. Its assessed outstanding debt can raise DTI, its monthly payment uses cash flow, and paying cash for the car instead can reduce the deposit. None of those changes alone determines the mortgage outcome.</p>
 <p>The calculator estimates a monthly amortizing car loan with no fees or balloon. It reports the balance after the entered number of payments rather than assuming the original loan amount is always the relevant debt.</p>
+<h2>Why the amount owing can differ from a payout quote</h2>
+<p>Look for a residual or balloon amount on the final page of the car finance agreement. A lower regular payment may leave a large balance due at the end. Where that applies, use the lender’s statement rather than a fully amortising calculation for the mortgage application.</p>
 <section class="us-calc" data-global-calculator="car" data-currency="NZD" data-compounding="monthly" aria-labelledby="global-calc-title">
 <h2 id="global-calc-title">Try the assumptions</h2>
 <p>Amounts are NZD. Enter your current figures, then press Calculate estimate. The tool does not establish approval.</p>
@@ -347,28 +351,18 @@
 <input id="global-elapsed" name="elapsed" type="number" required value="" min="0" max="240" step="1">
 </label>
 </div>
-<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
+<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
 <div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>
+<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>
 </section>
-<h2>Use the balance at the assessment date</h2>
-<p>A new NZD 35,000 loan and a loan partly repaid over two years are different debt positions. The remaining balance depends on the rate, payment term and payment history. An arbitrary NZD 16,000 year-two balance should not be presented without those inputs.</p>
-<p>The widget first calculates the scheduled payment, then reduces principal each month. At month zero it reports the starting amount; at the end of a fully paid modeled term it reports zero. For an actual payout, obtain the lender's settlement quote, which can include fees or accrued interest not in this schedule.</p>
-<h2>Put the figure into the right mortgage model</h2>
-<p><a href="https://www.rbnz.govt.nz/education/explainers/dti">RBNZ's DTI guidance</a> describes lender speed limits on high-DTI lending. At a chosen six-times planning ratio, another NZD 35,000 of assessed debt uses NZD 35,000 of that ratio's debt room. That is arithmetic, not a universal dollar-for-dollar reduction in an approved mortgage.</p>
-<p>Monthly serviceability can be the tighter constraint. A short car-loan term can require a substantial payment even when its balance is relatively modest. Ask how the bank treats vehicle finance, leases, credit limits and any co-borrower obligations.</p>
-<h2>Consider the deposit tradeoff</h2>
+<p>The calculator first calculates the scheduled payment, then reduces principal each month. At month zero it reports the starting amount. At the end of a fully paid modeled term it reports zero. For an actual payout, obtain the lender's settlement quote, which can include fees or accrued interest not in this schedule.</p>
+<h2>Which car figure belongs on the mortgage application?</h2>
+<p>Keep the scheduled debit and the settlement quote in separate columns. The debit affects the money available for a mortgage. The balance affects total debt. If you repay the car loan before applying, record how much cash that leaves for the property deposit.</p>
 <p>Paying the car loan off can release a monthly obligation but uses cash. Paying cash for a replacement car avoids new finance but may lower the house deposit and change LVR. Use the <a href="/blog/nz-lvr-calculator">LVR guide</a> and a full spending plan rather than assuming one option has no mortgage impact.</p>
 <p><a href="https://sorted.org.nz/guides/home-buying/how-much-can-we-borrow/">Sorted's borrowing guidance</a> is a useful starting point for the broader assessment.</p>
-<h3>Does ordinary refixing always require the same review as new borrowing?</h3>
-<p>No blanket treatment is assumed here. A simple rate refix, a lender switch and borrowing more can be assessed differently. Confirm the actual proposed transaction with the bank.</p>
-<h2>What would waiting a year change before applying for a home loan?</h2>
-<p>A driver is two years into a five-year car loan and could delay buying a home by twelve months. Compare balances immediately after payment 24 and payment 36. Assume each instalment was paid on time.</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Illustrative inputs (NZD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Original car principal (NZD)</td><td>35,000</td><td>35,000</td></tr><tr><td>Annual car rate assumption (%)</td><td>9</td><td>9</td></tr><tr><td>Car-loan years</td><td>5</td><td>5</td></tr><tr><td><strong>Payments already made (whole months)</strong></td><td><strong>24</strong></td><td><strong>36</strong></td></tr></tbody></table></div>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Results (NZD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Modeled monthly car payment</td><td>726.54</td><td>726.54</td></tr><tr><td>Modeled outstanding balance</td><td>22,847.44</td><td>15,903.39</td></tr></tbody></table></div>
-<p>The balance falls by less than twelve full payments because part of each payment covers interest. The scheduled monthly commitment stays the same while the loan remains open. Ask for a settlement figure including any fees before taking money out of a house deposit. Compare the remaining deposit with what the mortgage lender requires.</p>
-<p><a href="/tools/newzealand/car-loan">Open the New Zealand car loan tool</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/newzealand/car-loan">Open Car Loan Payment and Balance</a></li><li><a href="/blog/nz-dti-calculator">New Zealand DTI: A Debt Ratio, Not a Personal Borrowing Entitlement</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 

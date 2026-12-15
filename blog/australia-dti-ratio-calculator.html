@@ -236,6 +236,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/global-blog-calculators.js?v=712bf186bf22" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 <link rel="stylesheet" href="/css/country-tools.css?v=427a948ffcf4">
 </head>
 <body>
@@ -316,7 +318,9 @@
 <article class="article-container">
 <header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-12-15">December 15, 2026</time></span></div></header>
 <div class="article-content">
-<p>Australia's high-DTI framework is now more than monitoring. From <strong>February 1, 2026</strong>, APRA limits the share of new lending at debt-to-income ratios <strong>greater than or equal to six</strong>. That limits a lender's high-debt business; it does not make six a personal statutory borrowing maximum.</p>
+<p>Australia's high-DTI framework is now more than monitoring. From <strong>February 1, 2026</strong>, APRA limits the share of new lending at debt-to-income ratios <strong>greater than or equal to six</strong>. That limits a lender's high-debt business. It does not make six a personal statutory borrowing maximum.</p>
+<h2>What APRA counts</h2>
+<p>Add the proposed debt to the other balances the lender counts. Divide that sum by the corresponding annual income before tax. Use the same borrowers on both sides. An outstanding loan balance belongs in the numerator. Its monthly debit belongs in a separate cash-flow check.</p>
 <section class="us-calc" data-global-calculator="dti" data-currency="AUD" data-compounding="monthly" aria-labelledby="global-calc-title">
 <h2 id="global-calc-title">Try the assumptions</h2>
 <p>Amounts are AUD. Enter your current figures, then press Calculate estimate. The tool does not establish approval.</p>
@@ -331,28 +335,19 @@
 <input id="global-other" name="other" type="number" required value="0" min="0" max="100000000" step="any">
 </label>
 </div>
-<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
+<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
 <div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>
+<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>
 </section>
-<h2>Calculate debt relative to annual income</h2>
-<p>A basic ratio is total assessed debt divided by gross annual qualifying income. With AUD 520,000 mortgage debt, no other debt and AUD 95,000 income, the simple result is <strong>5.47 times</strong>. Adding AUD 50,000 assessed other debt gives <strong>6.00 times</strong>. Exactly six is within APRA's high-DTI category, not below it.</p>
-<p>The widget reports only entered debt and income. Ask the lender how liabilities, limits, joint applicants and qualifying income are defined under its reporting and credit policies. Do not add monthly repayment amounts to loan balances.</p>
-<h2>What APRA limits</h2>
 <p><a href="https://www.apra.gov.au/news-and-publications/activation-debt-income-limits-macroprudential-policy-tool">APRA's activation notice</a> permits up to 20% of new owner-occupier lending and separately up to 20% of new investment lending at DTI of six or more, subject to its scope and implementation requirements. <a href="https://www.apra.gov.au/news-and-publications/apra-maintains-current-macroprudential-policy-settings-highly-uncertain">The May 2026 settings review</a> maintained the settings.</p>
 <p>These are limits on lenders' lending flows, not an entitlement for an applicant to access the remaining high-DTI allowance. A lender may apply tighter criteria, and the policy's scope, exclusions and implementation details matter. The tool cannot observe available lender headroom.</p>
-<h2>DTI does not replace repayment capacity</h2>
-<p>The <a href="/blog/australia-affordability-calculator">serviceability-buffer guide</a> examines repayment capacity at a higher-rate assumption. A low balance ratio does not make an otherwise unaffordable payment safe; a ratio of six or more does not by itself establish an automatic rejection under this portfolio rule.</p>
-<p>New Zealand's DTI speed limits are also lender-level restrictions, although its thresholds and detailed rules differ. Do not describe another country's system as a hard individual cap to explain this one.</p>
-<h3>What should I do with the number?</h3>
-<p>Use it to understand why additional debt can affect an application, then obtain a lender assessment. Decisions about repaying debt, increasing a deposit or preserving savings need the full cash-flow and eligibility picture.</p>
-<h2>A debt that disappears from the household spreadsheet</h2>
-<p>A household tracking only the proposed mortgage overlooks AUD 50,000 of assessed obligations on another facility. The repayment may be small this month. The outstanding amount can still move the debt-to-income multiple.</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Illustrative inputs (AUD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Annual qualifying gross income</td><td>95,000</td><td>95,000</td></tr><tr><td>Proposed assessed mortgage debt</td><td>520,000</td><td>520,000</td></tr><tr><td><strong>Other assessed debt / limits as applicable</strong></td><td><strong>0</strong></td><td><strong>50,000</strong></td></tr></tbody></table></div>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Results (AUD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Debt / annual income</td><td>5.47 times</td><td>6.00 times</td></tr><tr><td>Total entered debt</td><td>520,000.00</td><td>570,000.00</td></tr></tbody></table></div>
-<p>The second run reaches six times income exactly. This is a ratio calculation. It does not tell you whether a particular lender has room for the application. Ask what amount it assigns to each facility, particularly unused credit, and avoid adding the same debt twice if it is being refinanced into the new loan.</p>
-<p><a href="/tools/australia/dti">Open the Australia debt-to-income tool</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<h2>What to ask when two lenders give different answers</h2>
+<p>Request the income and debt totals behind each answer. Check whether the lender included variable pay, rental receipts and undrawn limits. A different treatment of a joint debt can explain a difference even when the requested home loan is identical.</p>
+<p>The <a href="/blog/australia-affordability-calculator">serviceability-buffer guide</a> examines repayment capacity at a higher-rate assumption. A low balance ratio does not make an otherwise unaffordable payment safe. A ratio of six or more does not by itself establish an automatic rejection under this portfolio rule.</p>
+<p><a href="https://www.apra.gov.au/news-and-publications/update-apras-macroprudential-settings-november-2026">APRA’s November 2026 review</a> explains why the portfolio settings remain in place.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/australia/dti">Open Australia Debt-to-Income Scenario</a></li><li><a href="/blog/australia-affordability-calculator">Australia Affordability: Understand the Serviceability Buffer</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 </div><!-- .main-content -->
