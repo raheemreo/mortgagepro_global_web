@@ -6,9 +6,13 @@ from urllib.parse import urlsplit
 import json,re,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
- def __init__(self):super().__init__();self.meta={};self.canonical=[];self.hrefs=[];self.ads=[];self.placeholders=0
+ def __init__(self):super().__init__();self.meta={};self.canonical=[];self.hrefs=[];self.ads=[];self.placeholders=0;self.invalid_steps=[]
  def handle_starttag(self,t,attrs):
   a=dict(attrs)
+  if t=='input' and a.get('type')=='number' and 'step' in a:
+   step=a['step'] or ''
+   if step.lower()!='any' and (not re.fullmatch(r'-?(?:[0-9]+|[0-9]*\.[0-9]+)(?:[eE][+-]?[0-9]+)?',step) or not 0<float(step)<float('inf')):
+    self.invalid_steps.append((a.get('name'),step))
   if t=='meta':self.meta[a.get('name','')]=a.get('content','')
   if t=='link'and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
   if t=='a':self.hrefs.append(a.get('href',''))
@@ -19,6 +23,7 @@ def validate():
  paths=list(ROOT.glob('*.html'))+list((ROOT/'authors').glob('*.html'))+list((ROOT/'blog').glob('*.html'))+list((ROOT/'tools').rglob('*.html'));descs=defaultdict(list);indexed=set();links={};released_tools=set()
  for p in paths:
   name=p.relative_to(ROOT).as_posix();route='/'+name[:-5]if p.name!='index.html'else'/'+name[:-10];s=p.read_text();h=Page();h.feed(s)
+  assert not h.invalid_steps,(name,"invalid number input step",h.invalid_steps)
   links[route]={urlsplit(u).path for u in h.hrefs if u.startswith('/') and not u.startswith('//')}
   assert h.canonical==['https://mortgageproglobal.com'+redirects.get(route,route)],(name,'canonical')
   assert h.meta.get('description'),(name,'description');descs[h.meta['description']].append(name)

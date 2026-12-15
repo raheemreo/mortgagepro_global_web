@@ -94,6 +94,18 @@ test('1031 scenario caps recognized gain and computes basis after deferred gain'
  const partial=run('exchange-1031',{replacement:100000});assert.equal(partial.values.recognized,530000);assert.equal(partial.values.deferred,0);assert.equal(partial.values.newBasis,100000);
  assert.throws(()=>run('exchange-1031',{depreciation:500000}));
 });
+test('tax planner uses explicit caps, preserves cents and isolates incremental savings',()=>{
+ const limits={standard:33000.25,saltLimit:10000.50,debtLimit:750000};
+ for(const key of Object.keys(limits)){
+  assert.equal(C.defaults('tax-deduction')[key],'');
+  assert.throws(()=>run('tax-deduction',{...limits,[key]:''}));
+ }
+ const withInterest=run('tax-deduction',limits).values;
+ const withoutInterest=run('tax-deduction',{...limits,interest:0}).values;
+ near(withInterest.salt,10000.50);
+ near(withInterest.increment,3000.25);
+ near(withInterest.saving-withoutInterest.saving,3000.25*.22);
+});
 test('tax deduction requires tax-year inputs; benefit compares itemizing with standard deduction',()=>{
  assert.throws(()=>run('tax-deduction'));
  const r=run('tax-deduction',{standard:16100,saltLimit:40400});assert.equal(r.values.itemized,38000);near(r.values.saving,4818);

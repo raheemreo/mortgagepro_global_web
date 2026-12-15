@@ -5,7 +5,8 @@ const root=path.resolve(__dirname,'..'),redirects=require('../data/tool-redirect
 const countries={usa:['us','United States','USD'],canada:['canada','Canada','CAD'],uk:['uk','United Kingdom','GBP'],australia:['australia','Australia','AUD'],newzealand:['newzealand','New Zealand','NZD'],india:['india','India','INR'],europe:['europe','Europe','EUR']};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reading=require('../contents/Tools/reading-results.json');
-const update='2026-12-15';
+const revisions=require('../data/document-revisions.json');
+const revisionFor=key=>revisions['tools/'+key]||'2026-12-15';
 const checks=require('../contents/Tools/document-checks.json');
 // Distinguish calculators that share an arithmetic model but use different documents.
 const summaries={
@@ -30,7 +31,7 @@ function build(options={}){
    s=s.replace(/<!-- EDITORIAL CONTENT -->[\s\S]*?<!-- END EDITORIAL CONTENT -->\s*/g,'').replace(/<p class="tool-byline">[\s\S]*?<\/p>\s*/g,'');
    s=s.replace(/<p class="tool-notice"(?: data-result-notice)?>Educational estimate, not financial advice\.[\s\S]*?<\/p>/g,'');
    const alias=redirects[country]?.[c.id],primary=c.id==='mortgage',reviewed=!alias&&(primary||Object.hasOwn(reading,country+'/'+c.id));
-   const revised=reviewed?update:editorial.reviewedOn;
+   const revised=reviewed?revisionFor(country+'/'+c.id):editorial.reviewedOn;
 
    s=s.replace(/<meta name="robots" content="[^"]*">\s*/g,'');
    if(!reviewed)s=s.replace('</head>','<meta name="robots" content="noindex,follow">\n</head>');
@@ -84,7 +85,7 @@ function build(options={}){
  w=/\/\/ TOOL REDIRECTS START/.test(w)?w.replace(/\/\/ TOOL REDIRECTS START[\s\S]*?\/\/ TOOL REDIRECTS END\n/,block):block+w;fs.writeFileSync(worker,w);
  const sitemap=path.join(root,'sitemap.xml');let sm=fs.readFileSync(sitemap,'utf8');
  sm=sm.replace(/\s*<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g,(all,url)=>{const u=new URL(url),relative=u.pathname.replace(/^\//,'');const p=path.join(root,relative?(relative.endsWith('/')?relative+'index.html':relative+'.html'):'index.html');if(flat[u.pathname])return '';if(fs.existsSync(p)&&/name="robots" content="noindex,follow"/.test(fs.readFileSync(p,'utf8')))return '';return all;});
- sm=sm.replace(/(<url><loc>https:\/\/mortgageproglobal.com\/tools\/[^<]+<\/loc><lastmod>)[^<]+(<\/lastmod>)/g,(_,a,b)=>a+update+b);
+ sm=sm.replace(/(<url><loc>https:\/\/mortgageproglobal.com\/tools\/([^<]+)<\/loc><lastmod>)[^<]+(<\/lastmod>)/g,(_,a,key,b)=>a+revisionFor(key)+b);
  fs.writeFileSync(sitemap,sm);
  console.log('Published calculator explanations and comparisons. Consolidated '+Object.keys(flat).length+' proven aliases.');
 }

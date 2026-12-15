@@ -40,8 +40,18 @@ async function checkImmediateActions(browser){
     const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'/tools/'+country+'/'+c.id,{waitUntil:'domcontentloaded'});await p.addStyleTag({content:'*{scroll-behavior:auto!important;transition:none!important;animation:none!important}'});
     const form=p.locator('main form'),panel=p.locator('[data-result-panel]'),out=p.locator('[data-results]');await form.locator('[type=submit]').waitFor();assert.equal(await panel.isVisible(),false);
     await p.evaluate(m=>{window.__calls=0;const f=window[m].calculate;window[m].calculate=(...args)=>{window.__calls++;return f(...args);};},model);
-    const values={...fixtures[country][c.id],...(country==='usa'&&c.id==='tax-deduction'?{standard:16100,saltLimit:40400}:{})};
+    const values={...fixtures[country][c.id],...(country==='usa'&&c.id==='tax-deduction'?{standard:33000.25,saltLimit:10000.50}:{})};
     for(const f of c.fields){const e=form.locator('[name="'+f.key+'"]');if(f.type==='select')await e.selectOption(String(values[f.key]));else await e.fill(String(values[f.key]));}
+    if(country==='usa'&&c.id==='tax-deduction'){
+     for(const [key,guide] of [['saltLimit','Schedule A'],['standard','Form 1040'],['debtLimit','Publication 936']]){
+      const input=form.locator('#input-'+key);
+      assert.equal(await input.getAttribute('step'),'any');
+      assert.equal(await input.getAttribute('aria-describedby'),'input-'+key+'-help');
+      assert.ok((await form.locator('#input-'+key+'-help').innerText()).includes(guide));
+      assert.ok(await input.evaluate(el=>el.checkValidity()));
+     }
+     assert.equal(await p.getByText('The example assumes a single filer',{exact:false}).count(),0);
+    }
     assert.equal(await panel.isVisible(),false);assert.equal(await p.evaluate(()=>__calls),0,'typing calculation');await form.locator('[type=submit]').click();await out.locator('dl').waitFor();assert.equal(await p.evaluate(()=>__calls),1);assert.doesNotMatch(await out.innerText(),/NaN|Infinity/);
     const compare=p.locator('.compare-results');
     await compare.getByRole('button',{name:'Keep for comparison'}).click({timeout:5000});
