@@ -1,28 +1,69 @@
-/* Refresh public observations. Policy references require a dated source review. */
+/* Daily observation refresh and independent central-bank decision checks. */
 'use strict';
-const fs=require('node:fs'),path=require('node:path');
-const {applyObservation,freshness,latestObservation}=require('../lib/rate-data.cjs');
-async function fetchJson(url){try{const r=await fetch(url,{signal:AbortSignal.timeout(8000)});return r.ok?await r.json():null;}catch{return null;}}
-async function run(){
- const file=path.resolve(__dirname,'../data/rates.json'),data=JSON.parse(fs.readFileSync(file,'utf8')),now=new Date();
- const key=process.env.FRED_API_KEY;
- if(key){
-  for(const[series,name,cadence]of [['MORTGAGE30US','fixed30','weekly'],['MORTGAGE15US','fixed15','weekly'],['DPRIME','prime','daily'],['DFF','fedEffective','daily']]){
-   const url=new URL('https://api.stlouisfed.org/fred/series/observations');
-   for(const[k,v]of Object.entries({series_id:series,api_key:key,file_type:'json',sort_order:'desc',limit:'5'}))url.searchParams.set(k,v);
-   const json=await fetchJson(url),obs=latestObservation(json?.observations,o=>o.value,o=>o.date,now);
-   if(obs&&data.rates.usa[name]){const item=data.rates.usa[name];if(applyObservation(item,obs.value,obs.date,now)){item.cadence=cadence;item.sourceUrl='https://fred.stlouisfed.org/series/'+series;Object.assign(item,freshness(item,now));}}
-  }
- }else console.warn('FRED_API_KEY is not configured; retaining dated US observations.');
- for(const[series,name,cadence]of [['V39079','boc','daily'],['V80691335','fixed5','weekly'],['V80691311','prime','weekly']]){
-  const json=await fetchJson(`https://www.bankofcanada.ca/valet/observations/${series}/json?recent=5`);
-  const obs=latestObservation(json?.observations,o=>o[series]?.v,o=>o.d,now);
-  if(obs&&data.rates.canada[name]){data.rates.canada[name].cadence=cadence;applyObservation(data.rates.canada[name],obs[series].v,obs.d,now);}
- }
- for(const items of Object.values(data.rates))for(const item of Object.values(items))Object.assign(item,freshness(item,now));
- data.generatedAt=now.toISOString();fs.writeFileSync(file,JSON.stringify(data,null,2)+'\n');
- require('./build_rate_assets.cjs').build();
- console.log('Updated available observations; unsuccessful sources retain their actual verification dates.');
+const fs = require('node:fs'), path = require('node:path');
+const {applyObservation, freshness, latestObservation} = require('../lib/rate-data.cjs');
+const {monitor} = require('../lib/policy-monitor.cjs');
+
+async function read(url, type) {
+  try {
+    const r = await fetch(url, {signal:AbortSignal.timeout(10000),redirect:'error'});
+    return r.ok ? await r[type]() : null;
+  } catch { return null; } // Never log request URLs containing credentials.
 }
-if(require.main===module)run().catch(()=>{console.error('Rate synchronization failed.');process.exitCode=1;});
-module.exports={run,fetchJson};
+const fetchJson = url => read(url,'json');
+async function refresh(data, now, key, json = fetchJson, text = url => read(url,'text')) {
+  const fred = key && (async series => {
+    const url = new URL('https://api.stlouisfed.org/fred/series/observations');
+    url.search = new URLSearchParams({series_id:series, api_key:key, file_type:'json', sort_order:'desc', limit:'5'});
+    return (await json(url))?.observations;
+  });
+  if (!fred) console.warn('FRED_API_KEY unavailable. Preserving dated US figures.');
+  async function update(country, series, name, cadence) {
+    const us = country === 'usa';
+    const sourceUrl = us ? 'https://fred.stlouisfed.org/series/'+series :
+      'https://www.bankofcanada.ca/valet/observations/'+series+'/json';
+    const rows = us ? (fred ? await fred(series) : null) : (await json(sourceUrl+'?recent=5'))?.observations;
+    const value = o => us ? o.value : o[series]?.v;
+    const date = o => us ? o.date : o.d;
+    const obs = latestObservation(rows,value,date,now);
+    const item = data.rates[country][name];
+    if (obs && applyObservation(item,value(obs),date(obs),now)) {
+      Object.assign(item,{sourceUrl,cadence});
+    } else console.warn('::warning::No valid refresh for '+country+'.'+name+'. Dated fallback retained.');
+  }
+  const [report] = await Promise.all([
+    monitor(data.rates,now,text,fred),
+    update('usa','MORTGAGE30US','fixed30','weekly'), update('usa','MORTGAGE15US','fixed15','weekly'),
+    update('usa','DPRIME','prime','daily'), update('usa','DFF','fedEffective','daily'),
+    update('canada','V39079','boc','daily'), update('canada','V80691335','fixed5','weekly'),
+    update('canada','V80691311','prime','weekly')
+  ]);
+  for (const [country,result] of Object.entries(report)) {
+    console.log((result==='matched' ? '' : '::warning::')+'Policy cross-check '+country+' — '+result);
+  }
+  for (const [country,items] of Object.entries(data.rates)) {
+    for (const [name,item] of Object.entries(items)) {
+      Object.assign(item,freshness(item,now));
+      if (item.status === 'stale') console.warn('::warning::Review required for '+country+'.'+name);
+    }
+  }
+  data.generatedAt = now.toISOString();
+  return data;
+}
+async function run() {
+  const file = path.resolve(__dirname,'../data/rates.json');
+  const data = await refresh(JSON.parse(fs.readFileSync(file,'utf8')),new Date(),process.env.FRED_API_KEY);
+  require('./validate_rates.js').validate(data);
+  if (process.argv.includes('--check-only')) {
+    for (const [country,items] of Object.entries(data.rates)) {
+      for (const [key,item] of Object.entries(items)) {
+        if (item.kind==='observation' && country==='canada') console.log(country+'.'+key,item.effectiveDate,item.formatted);
+      }
+    }
+    return;
+  }
+  fs.writeFileSync(file,JSON.stringify(data,null,2)+'\n');
+  require('./build_rate_assets.cjs').build();
+}
+if (require.main === module) run().catch(()=>{console.error('Rate synchronization failed.');process.exitCode=1;});
+module.exports = {run,fetchJson,refresh};

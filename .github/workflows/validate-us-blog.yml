@@ -54,6 +54,9 @@ jobs:
           python scripts/validate_global_articles.py
           python scripts/validate_site_readiness.py
           python scripts/validate_publisher_release.py
+      - name: Compare public central bank sources without credentials or publication
+        if: github.event_name == 'pull_request'
+        run: node scripts/fetch_live_rates.js --check-only
       - name: Check reproducible website builds
         run: |
           python scripts/build_publisher_release.py

@@ -33,6 +33,24 @@ APP_SECTIONS={
 def mobile_links():
  links=[('app-privacy','Full app policy'),('covered-apps','Apps and package IDs'),('google-admob','Google AdMob'),('meta-audience-network','Meta'),('liftoff-monetize','Liftoff / Vungle'),('unity-ads','Unity Ads'),('privacy-choices','App privacy choices'),('ai-assistant','AI assistant'),('ai-reporting','AI reporting'),('data-deletion','App data deletion')]
  return '<nav class="privacy-jump-links" aria-label="Mobile app privacy sections">'+''.join('<a href="/app-privacy-policy#'+key+'">'+label+'</a>' for key,label in links)+'</nav>'
+def rate_table(data, pairs, title):
+ labels={'usa':'United States','canada':'Canada','uk':'United Kingdom','australia':'Australia',
+         'newzealand':'New Zealand','india':'India','europe':'Euro area'}
+ rows=[]
+ for country,key in pairs:
+  a=data['rates'][country][key]
+  policy=a['kind']=='policy'
+  date=('Effective ' if policy else 'Observed ')+a['effectiveDate']
+  check=('Review by '+a['reviewAfter'] if policy else a['cadence'].capitalize()+' series')
+  if a['status']=='stale':check='Review due'
+  source='<a href="'+html.escape(a['sourceUrl'])+'">'+html.escape(a['source'])+'</a>'
+  cells=[html.escape(a['formatted']),date,a['lastVerified'],check,source]
+  rows.append(f'<tr data-source-row="{country}.{key}"><th scope="row">{labels[country]}<br>{html.escape(a["instrument"])}</th>'+
+              ''.join('<td>'+s+'</td>' for s in cells)+'</tr>')
+ headings=['Market and benchmark','Rate','Rate date','Source checked','Review or frequency','Source']
+ return ('<div class="us-table-scroll" tabindex="0" role="region" aria-label="'+title+'"><table><thead><tr>'+
+         ''.join('<th scope="col">'+h+'</th>' for h in headings)+'</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>')
+
 def build():
  revisions=json.loads((ROOT/'data/document-revisions.json').read_text())
  for slug,source in CONFIG.items():
@@ -55,12 +73,15 @@ def build():
   before=re.sub(r'<p class="subtitle">[\s\S]*?</p>',lambda _:'<p class="subtitle">'+html.escape(desc)+'</p>',before,count=1)
   if slug=='app-privacy-policy':
    before=before.replace('<li>Privacy Policy</li>','<li><a href="/privacy-policy">Website Privacy</a></li><li>Mobile App Privacy</li>')
-  if 'POLICY_RATE_TABLE' in md:
-   d=json.loads((ROOT/'data/rates.json').read_text());rows=['| Jurisdiction | Policy reference | Effective / observed | Source checked | Source |','|---|---|---|---|---|']
-   for country,key in [('usa','fed'),('canada','boc'),('uk','boe'),('australia','rba'),('newzealand','ocr'),('india','repo'),('europe','ecb')]:
-    a=d['rates'][country][key];rows.append('| '+country+' | '+a['formatted']+' | '+a['effectiveDate']+' | '+a['lastVerified']+' | [Official source]('+a['sourceUrl']+') |')
-   md=md.replace('POLICY_RATE_TABLE','\n'.join(rows))
   body=render(md,slug)
+  if slug=='data-sources':
+   data=json.loads((ROOT/'data/rates.json').read_text())
+   policy=[('usa','fed'),('canada','boc'),('uk','boe'),('australia','rba'),('newzealand','ocr'),('india','repo'),('europe','ecb')]
+   market=[(c,k) for c,items in data['rates'].items() for k in items if (c,k) not in policy]
+   for key,pairs,label in [('POLICY',policy,'Policy benchmarks'),('MARKET',market,'Mortgage and banking observations')]:
+    marker=f'<p>{key}_RATE_TABLE</p>'
+    assert body.count(marker)==1,marker
+    body=body.replace(marker,rate_table(data,pairs,label))
   body=body.replace('<p>MOBILE_PRIVACY_LINKS</p>',mobile_links())
   if slug=='mortgage-faq':
    body=body.replace('<h2>Can an Indian or European repayment estimate calculate my tax benefit?</h2>','<h2 id="india-faq">Can an Indian or European repayment estimate calculate my tax benefit?</h2>').replace('<h2>How does credit affect the offer?</h2>','<h2 id="credit-score">How does credit affect the offer?</h2>')

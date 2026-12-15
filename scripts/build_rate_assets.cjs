@@ -26,7 +26,7 @@ function build(){
   s=s.replace(/<small class="rate-provenance" data-rate-meta="[^"]*">[\s\S]*?<\/small>/g,'');
   s=s.replace(/(<([a-z][\w-]*)\b[^>]*\bdata-rate="([\w]+)\.([\w]+)"[^>]*>)[^<]*(<\/\2>)/gi,(all,start,tag,country,key)=>{
    const item=data.rates[country]?.[key];if(!item)return all;
-   return all+`<small class="rate-provenance" data-rate-meta="${country}.${key}"><a href="${esc(item.sourceUrl)}">${esc(item.source)}</a> · ${item.kind==='policy'?'Effective':'Observed'} ${item.effectiveDate} · Source checked ${item.lastVerified}</small>`;
+   return all+`<small class="rate-provenance" data-rate-meta="${country}.${key}"><a href="${esc(item.sourceUrl)}">${esc(item.source)}</a> · ${item.kind==='policy'?'Effective':'Observed'} ${item.effectiveDate} · Source checked ${item.lastVerified}${item.kind==='policy'?' · Review by '+item.reviewAfter:''}${item.status==='stale'?' · Review due':''}</small>`;
   });
   fs.writeFileSync(file,s);
  }
