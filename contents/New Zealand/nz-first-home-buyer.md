@@ -31,3 +31,11 @@ There can be additional criteria and a separate determination. Use the provider 
 ### Which information should I get first?
 
 Start with lender eligibility and a provider withdrawal estimate, then have the solicitor confirm deadlines and permitted use. The [KiwiSaver guide](/blog/nz-kiwisaver-calculator) separates the numerical illustration from approval.
+
+## Build a settlement calendar around the deposit
+
+A couple expects to contribute NZD 90,000 towards a NZD 600,000 purchase. NZD 55,000 is immediately available and NZD 35,000 depends on a provider withdrawal. If the agreement requires NZD 60,000 before the provider releases funds, the early shortfall is NZD 5,000 even though the totals work on paper.
+
+Write down the date each source can be used, the evidence the solicitor needs and the amount left for settlement. Ask about the timing before agreeing to an unconditional payment date. Once the early deposit has been paid, deduct it from the buyer contribution still due. Keep inspection, valuation and moving costs outside this calculation. Use the [withdrawal example](/blog/nz-kiwisaver-calculator) to reconcile the provider’s figure.
+
+[Open the New Zealand first home tool](/tools/newzealand/first-home)

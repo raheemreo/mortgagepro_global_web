@@ -27,3 +27,13 @@ A bank can assess income differently from total salary, shade rent, include cred
 ### Does repaying another debt help?
 
 It can improve the balance ratio and monthly cash flow, but may use money needed for the deposit and reserve. Consider both sides with the lender before moving funds.
+
+## What if variable income is left out?
+
+The household earned NZD 150,000 last year, including NZD 30,000 in irregular work. Keep the loan unchanged and rerun the ratio using only the income the household expects to repeat.
+
+<!-- comparison -->
+
+The higher multiple comes entirely from a smaller denominator. Confirm how the lender treats variable earnings before putting them back. For the family budget, look at the longest gap between invoices, tax payments and the next mortgage debit. An annual ratio cannot reveal a shortfall in that gap.
+
+[Open the New Zealand debt-to-income tool](/tools/newzealand/dti)

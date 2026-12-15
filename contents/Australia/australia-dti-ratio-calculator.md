@@ -27,3 +27,13 @@ New Zealand's DTI speed limits are also lender-level restrictions, although its 
 ### What should I do with the number?
 
 Use it to understand why additional debt can affect an application, then obtain a lender assessment. Decisions about repaying debt, increasing a deposit or preserving savings need the full cash-flow and eligibility picture.
+
+## A debt that disappears from the household spreadsheet
+
+A household tracking only the proposed mortgage overlooks AUD 50,000 of assessed obligations on another facility. The repayment may be small this month. The outstanding amount can still move the debt-to-income multiple.
+
+<!-- comparison -->
+
+The second run reaches six times income exactly. This is a ratio calculation. It does not tell you whether a particular lender has room for the application. Ask what amount it assigns to each facility, particularly unused credit, and avoid adding the same debt twice if it is being refinanced into the new loan.
+
+[Open the Australia debt-to-income tool](/tools/australia/dti)

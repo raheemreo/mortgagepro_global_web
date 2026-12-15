@@ -5,6 +5,8 @@ ROOT=Path(__file__).resolve().parents[1]
 REVIEWED_BLOGS={'usa-mortgage-calculator','usa-piti-calculator','usa-amortization-calculator','usa-down-payment-calculator','usa-dti-calculator','usa-affordability-calculator','usa-fha-loan-calculator','usa-va-loan-calculator'}
 AD_FREE_DOCS={'about.html','data-sources.html','mortgage-faq.html','abdul-raheem.html'}
 PERSON='<span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span>'
+from build_global_articles import CONFIG as GLOBAL_GUIDES
+REVIEWED_BLOGS.update(GLOBAL_GUIDES)
 def build():
  for p in list((ROOT/'blog').glob('*.html')):
   s=p.read_text();is_index=p.name=='index.html'

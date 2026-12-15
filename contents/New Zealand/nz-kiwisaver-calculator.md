@@ -33,3 +33,13 @@ Additional assessment can apply in permitted circumstances. Follow the provider/
 ### Does this project future KiwiSaver growth?
 
 No. It does not assume contribution rates, employer deductions, investment returns, government contributions or tax. It works from the eligible balance you enter, not a forecast.
+
+## The statement balance and the amount available can differ
+
+A statement shows NZD 62,000. Suppose the provider identifies NZD 8,000 that cannot be used for the proposed purchase. Compare the first estimate with the corrected eligible pool before the required retention.
+
+<!-- comparison -->
+
+If the provider instead supplies a final net withdrawal amount, do not subtract the retained amount a second time. Ask which figure the letter shows and when the funds can reach the solicitor. A withdrawal expected at settlement cannot automatically cover an earlier deposit deadline. Keep the provider’s written conditions alongside the sale agreement.
+
+[Open the New Zealand KiwiSaver withdrawal tool](/tools/newzealand/kiwisaver-withdrawal)

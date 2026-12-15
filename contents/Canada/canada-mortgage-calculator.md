@@ -31,3 +31,13 @@ No. The [stress-test guide](/blog/canada-stress-test-calculator) covers a separa
 ### Can I enter a zero rate?
 
 Yes. Principal is divided by the payment count. Blank or invalid fields clear the result rather than leaving an earlier answer on screen.
+
+## Would a higher renewal rate use up the grocery buffer?
+
+Suppose a couple has CAD 300 left in an ordinary month after bills and regular savings. They have a quote for the first term but no guarantee on the next one. Run the same balance twice to put a price on one percentage point of rate risk.
+
+<!-- comparison -->
+
+Compare the increase with that CAD 300, then take a look at the balance on the renewal letter. The second column is a stress scenario starting today. A real renewal starts with the balance and years left on the renewal date. Repeating the original principal can make that future payment look unnecessarily frightening.
+
+[Open the Canada mortgage tool](/tools/canada/mortgage)

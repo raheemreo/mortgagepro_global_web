@@ -29,3 +29,13 @@ Insurance premiums, site rent, assistance-program debt, rate changes and lender-
 ### Where should a low-deposit buyer start?
 
 Use the [CMHC guide](/blog/cmhc-insurance-canada-guide), then the [GDS/TDS tool](/blog/canada-gds-tds-calculator) with the applicable qualifying payment including financed premium.
+
+## What would a vehicle lease do to the search budget?
+
+Two households have the same income and deposit. One signs a vehicle lease before making an offer. The lease costs CAD 1,100 a month. Would that reduce the maximum housing payment by the full CAD 1,100?
+
+<!-- comparison -->
+
+The first CAD 625 fits in the gap between the two ratio allowances in this model. The remaining CAD 475 cuts the mortgage payment allowance. The actual household still has to find the full CAD 1,100 every month. Before raising an offer, take the proposed housing payment, add the lease and check it against take-home pay.
+
+[Open the Canada affordability tool](/tools/canada/affordability)

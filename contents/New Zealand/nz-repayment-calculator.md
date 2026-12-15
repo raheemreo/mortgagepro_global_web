@@ -33,3 +33,13 @@ On an otherwise identical rate path, keeping principal outstanding generally inc
 ### Does this verify eligibility?
 
 No. It demonstrates repayment structure using your inputs, not a lender offer or a prediction that the interest-only phase can be approved or extended.
+
+## What payment follows a short interest-only arrangement?
+
+A family asks for two years of interest-only payments during parental leave. Another option would defer principal for five years. Both keep the final repayment date 30 years from the start.
+
+<!-- comparison -->
+
+The interest-only debit is the same while the same principal and rate apply. The five-year option leaves fewer instalments to clear the balance. Try saving the difference between the initial debit and the later repayment for one month. If the budget cannot absorb it, discuss a revised schedule before the switch, especially if a refix falls on the same date.
+
+[Open the New Zealand repayment tool](/tools/newzealand/repayment)

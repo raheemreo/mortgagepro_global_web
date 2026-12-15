@@ -34,3 +34,13 @@ Ask the lender how much of the purchase costs can be funded within its LVR and a
 ### Is the purchase price always the dutiable value?
 
 Not necessarily. Market value, related-party transactions and other statutory rules can matter. Confirm the value and contract date with the conveyancer and revenue office before relying on the estimate.
+
+## Before bidding another AUD 10,000 in Queensland
+
+A buyer has a bid limit of AUD 700,000. At auction the next bid would be AUD 710,000. Compare general duty on both values, assuming no concession, foreign surcharge or unusual valuation rule.
+
+<!-- comparison -->
+
+Add the duty increase to the AUD 10,000 bid increment to see the change in acquisition cost. The extra cash required at settlement depends on how much more the lender will advance. Check your own concession eligibility with Queensland Revenue Office before setting a bid limit. A purchase in another state needs its own schedule.
+
+[Open the Australia stamp duty tool](/tools/australia/stamp-duty)

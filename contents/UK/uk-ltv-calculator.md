@@ -36,3 +36,13 @@ Only a valuation accepted under the lender's process can establish the value for
 ### Is negative equity possible?
 
 Yes. Entering a loan greater than the property value produces LTV above 100% and negative modeled equity. The tool reports that position; it does not imply a lender will refinance it or tell you to sell.
+
+## The valuation is £20,000 below the offer
+
+A buyer has agreed to pay £350,000 and wants to borrow £262,500. The valuation comes back at £330,000. The seller has not agreed to reduce the price. What would it take to retain a 75% loan-to-value target?
+
+<!-- comparison -->
+
+At the lower valuation, 75% supports £247,500 of debt. That leaves £15,000 more cash to find if the price stands. It is easy to mistake the reported equity for the cash deposit. Ask which value the lender will accept and whether another product is available before using money reserved for completion.
+
+[Open the UK loan-to-value tool](/tools/uk/ltv)

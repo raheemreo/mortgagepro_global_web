@@ -33,3 +33,13 @@ No. A market forecast for a cohort is not your loan outcome. The tool calculates
 ### What if I am already near renewal?
 
 Use the lender's actual outstanding balance and remaining amortization in its quote. This original-loan simulation cannot reproduce missed payments, past extra principal or variable-rate history that you have not entered.
+
+## Start with the renewal statement, not the old house price
+
+Five years ago a household borrowed CAD 500,000. The original purchase price is irrelevant to this payment comparison. Both offers start after the same five years of scheduled payments and use the same remaining 20 years.
+
+<!-- comparison -->
+
+The renewal balance should match across columns. If the statement shows a lower figure, check for accelerated payments or lump sums the example cannot see. For a new quote, put the actual outstanding balance and remaining term into the payment tool. Include any switch costs separately before comparing the first year of cash outflow.
+
+[Open the Canada renewal tool](/tools/canada/renewal)

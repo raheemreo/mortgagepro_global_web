@@ -33,3 +33,13 @@ No. Interest charges can change when the rate arrangement changes. In this model
 ### Can a lower first payment cause a later jump?
 
 Yes. If full principal must be repaid over fewer remaining years, the later repayment can be substantially higher even at an unchanged rate. Review the plan well before the interest-only period ends.
+
+## What if the capital repayment starts five years later?
+
+Consider a borrower who expects a future rise in income. Keeping the same 25-year finish date, compare five and ten years of paying interest alone. Look at the first repayment instalment after each switch.
+
+<!-- comparison -->
+
+During the interest-only period the debt stays at £262,500 in both runs. A longer wait leaves only 15 years to repay it. Compare the later bill with income you can document today. If the plan depends on a sale, subtract selling costs and the full outstanding capital from a conservative sale value before counting any proceeds.
+
+[Open the UK interest only tool](/tools/uk/interest-only)

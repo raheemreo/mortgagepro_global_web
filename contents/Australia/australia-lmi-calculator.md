@@ -33,3 +33,13 @@ This estimate assumes no tax benefit. Borrowing purpose, applicable tax law and 
 ### Does a higher deposit automatically remove every charge?
 
 No. Ask the lender which costs are still payable even when LMI is not charged. The widget deliberately keeps insurer eligibility separate from the premium multiplication.
+
+## Turn the lender’s premium quote back into dollars
+
+A broker gives a broad premium range while the property is being valued. To see the possible funding gap, model two assumed percentages on the same base loan. Neither percentage is an insurer’s tariff.
+
+<!-- comparison -->
+
+One percentage point on AUD 630,000 is AUD 6,300. If that amount is financed it also changes the balance on which repayments are calculated. Put the two financed balances through the repayment calculator, then ask whether the quote includes duty and whether the lender permits the entire premium to be added to the loan.
+
+[Open the Australia LMI tool](/tools/australia/lmi)

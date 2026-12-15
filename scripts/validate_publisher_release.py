@@ -16,9 +16,10 @@ class Page(HTMLParser):
   if'ad-unit'in a.get('class','').split():self.placeholders+=1
 def validate():
  aliases=json.loads((ROOT/'data/tool-redirects.json').read_text());redirects={'/tools/'+c+'/'+a:'/tools/'+c+'/'+b for c,v in aliases.items()for a,b in v.items()}
- paths=list(ROOT.glob('*.html'))+list((ROOT/'authors').glob('*.html'))+list((ROOT/'blog').glob('*.html'))+list((ROOT/'tools').rglob('*.html'));descs=defaultdict(list);indexed=set()
+ paths=list(ROOT.glob('*.html'))+list((ROOT/'authors').glob('*.html'))+list((ROOT/'blog').glob('*.html'))+list((ROOT/'tools').rglob('*.html'));descs=defaultdict(list);indexed=set();links={};released_tools=set()
  for p in paths:
   name=p.relative_to(ROOT).as_posix();route='/'+name[:-5]if p.name!='index.html'else'/'+name[:-10];s=p.read_text();h=Page();h.feed(s)
+  links[route]={urlsplit(u).path for u in h.hrefs if u.startswith('/') and not u.startswith('//')}
   assert h.canonical==['https://mortgageproglobal.com'+redirects.get(route,route)],(name,'canonical')
   assert h.meta.get('description'),(name,'description');descs[h.meta['description']].append(name)
   assert not h.placeholders and'a1b2c3d4e5f6789012345678901234ab'not in s,(name,'placeholder')
@@ -35,11 +36,23 @@ def validate():
    assert 'data-rate="usa.fed"'in s and not re.search(r'<div class="mrc-val">[0-9.]+%',s)
   if name.startswith('tools/'):
    assert '/authors/abdul-raheem'in s and'data-result-notice'in s,(name,'attribution/notice')
-   assert 'Worked 'in s or'Use confirmed tax-year inputs'in s,(name,'example')
+   assert 'Worked 'in s,(name,'example')
+   assert noindex==(route in redirects),(name,'tool indexing')
+   if not noindex and not route.endswith('/mortgage'):
+    released_tools.add(route.removeprefix('/tools/'))
+    assert 'aria-label="Alternative calculation"' in s and 'NaN' not in s.split('<!-- EDITORIAL CONTENT -->')[-1].split('<!-- END EDITORIAL CONTENT -->')[0],name
    if not noindex:assert s.count('<details>')>=3 and'tool-explanation'in s,(name,'editorial gate')
  assert not{d:p for d,p in descs.items()if len(p)>1},'Duplicate descriptions'
  urls=[e.text for e in ET.parse(ROOT/'sitemap.xml').findall('.//{*}loc')]
  assert len(urls)==len(set(urls))and set(urls)==indexed,('sitemap',set(urls)^indexed)
+ assert released_tools==set(json.loads((ROOT/'contents/Tools/reading-results.json').read_text())), 'Unmatched example'
+ reachable=set();queue=['/']
+ while queue:
+  current=queue.pop()
+  if current in reachable:continue
+  reachable.add(current)
+  queue.extend(links.get(current,set())-reachable)
+ assert not {urlsplit(url).path for url in urls}-reachable,'Sitemap contains orphan pages'
  assert(ROOT/'ads.txt').read_text().strip()=='google.com, pub-1114757923146718, DIRECT, f08c47fec0942fa0'
  key='90248fba878891f4c5576dcd43220182';assert(ROOT/(key+'.txt')).read_text().strip()==key
  assert not(ROOT/'a1b2c3d4e5f6789012345678901234ab.txt').exists()

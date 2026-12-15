@@ -33,3 +33,13 @@ Yes. Required repayments or the path to payoff can change under the contract. A 
 ### Can I rely on the scheduled end date for a discharge?
 
 Use the lender's actual statement and payout quote. This tool does not include arrears, fees, an irregular payment history or exact daily settlement interest.
+
+## What happens if AUD 30,000 stays out of the loan?
+
+A buyer could put another AUD 30,000 towards settlement or keep it accessible. Compare accelerated fortnightly payments on both loan sizes. Keep the term and rate constant to isolate the deposit decision.
+
+<!-- comparison -->
+
+The payoff periods can be nearly identical because each new payment is based on its own smaller or larger balance. To finish sooner with the smaller loan you would need to retain the larger repayment, subject to the contract. If you keep cash in an offset instead, check the offset percentage and package charge before assuming the same outcome.
+
+[Open the Australia frequency tool](/tools/australia/frequency)

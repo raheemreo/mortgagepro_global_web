@@ -34,3 +34,13 @@ The premium-tax field is an explicit assumption: use the rate applicable to your
 ### Do all insurers charge the same price?
 
 Do not assume so. Ask the lender to identify the insurer, premium, eligibility and any credit in writing. Use the [insurance checklist](/blog/cmhc-insurance-canada-guide) to prepare that conversation.
+
+## How much of an extra deposit reduces the premium?
+
+Imagine a buyer who could move CAD 35,000 out of savings before closing. Compare the original 10% down payment with 15%. Keep the price and amortization the same, and assume any premium is added to the loan.
+
+<!-- comparison -->
+
+Subtract the two financed balances, then take off CAD 35,000. What remains is the premium reduction alone. Counting the entire balance difference as a saving would treat the buyer’s own cash as a windfall. Ask the closing professional for the applicable tax on the premium. Zero here isolates the premium comparison and says nothing about the province.
+
+[Open the Canada CMHC insurance tool](/tools/canada/cmhc)

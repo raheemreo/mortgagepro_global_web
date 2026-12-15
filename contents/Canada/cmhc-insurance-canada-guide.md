@@ -29,3 +29,11 @@ A down payment is not the complete closing budget. Legal costs, land-transfer ta
 ### Does 20% down mean no insurance can exist?
 
 It usually removes the need for this borrower-paid high-ratio premium in a standard purchase. Lenders may arrange low-ratio insurance for their own purposes. Ask what you are actually being charged rather than using 'no insurance' as a blanket description.
+
+## Read the cash-to-close statement in three passes
+
+On a CAD 700,000 purchase with CAD 70,000 down and a 25-year amortization, a 3.10% illustrative premium on CAD 630,000 is CAD 19,530. If financed in full the loan becomes CAD 649,530. If paid at closing the loan remains CAD 630,000. The premium is paid once either way.
+
+First check which balance appears in the mortgage commitment. Then look for a separate provincial tax line and ask the closing professional whether it applies. Finally reconcile the deposit already paid with the balance due on completion. An earlier CAD 10,000 deposit included in the CAD 70,000 leaves CAD 60,000 of down payment to transfer, before other adjustments. Check the [interactive premium example](/blog/canada-cmhc-insurance-calculator) before comparing the two repayment amounts.
+
+[Open the Canada CMHC insurance tool](/tools/canada/cmhc)

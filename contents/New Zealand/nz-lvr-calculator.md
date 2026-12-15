@@ -31,3 +31,13 @@ No. [DTI](/blog/nz-dti-calculator) compares assessed debt with income. LVR compa
 ### What if value is below the loan balance?
 
 The calculator can show LVR above 100% and negative modeled equity. That is a financial position, not advice to sell or a guarantee of refinancing access. Obtain product-specific guidance for your actual loan.
+
+## Can a lower bank valuation change the deposit plan?
+
+A buyer agrees to pay NZD 700,000, expecting a loan of NZD 630,000. The bank uses NZD 675,000 as the security value. Keep the agreed purchase price on a separate settlement worksheet.
+
+<!-- comparison -->
+
+At the lower value an 80% target supports NZD 540,000. To complete at NZD 700,000 with that debt would require NZD 160,000 of buyer funds before costs. The calculator’s principal reduction is the additional amount relative to the proposed loan. It is not the total deposit.
+
+[Open the New Zealand loan-to-value tool](/tools/newzealand/ltv)

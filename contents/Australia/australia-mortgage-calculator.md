@@ -29,3 +29,13 @@ The [LMI guide](/blog/australia-lmi-calculator), [offset guide](/blog/australia-
 ### Is fixing always safer or cheaper?
 
 A fix provides rate certainty for its agreed period but can restrict extra repayments and carry break costs. Variable products have different flexibility and repricing risk. Compare the contract features and expected holding period rather than assuming a universal best option.
+
+## Can the household keep saving after a rate rise?
+
+A borrower puts AUD 400 into a repairs account each month. Test the same opening loan with a one percentage point increase. Does the extra mortgage payment use up the whole transfer?
+
+<!-- comparison -->
+
+Subtract the monthly increase from AUD 400. That is what would remain for repairs if everything else stayed level. If the lender debits fortnightly, compare the annual commitment with 26 pay packets rather than simply halving the monthly total. Keep council rates and insurance on their own lines so an annual bill does not consume the apparent surplus.
+
+[Open the Australia mortgage tool](/tools/australia/mortgage)

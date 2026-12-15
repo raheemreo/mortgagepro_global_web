@@ -33,3 +33,13 @@ It can if reduced interest lets more of unchanged payments reach principal, but 
 ### Does moving the balance out increase my principal?
 
 It normally removes the modeled offset benefit rather than reversing a principal repayment. Read the product terms and distinguish loan balance from the linked deposit account balance.
+
+## The offset looks healthy only on payday
+
+The account holds AUD 40,000 on settlement day, but a renovation may leave only AUD 5,000 for most of the year. Compare the annual benefit at each steady balance after the extra package fee.
+
+<!-- comparison -->
+
+At 6.19% with a full offset, about AUD 6,381 held throughout the year would cover AUD 395 in extra fees. The smaller balance falls short. For a closer estimate, total the daily closing balances and divide by the number of days. If the offset loan also carries a higher rate, price that difference on the loan separately.
+
+[Open the Australia offset tool](/tools/australia/offset)

@@ -33,3 +33,13 @@ Some lenders consider additional income or other approaches, but the rules vary.
 ### Is a five-year fix always assessed more generously?
 
 No universal result is modeled. Ask for the actual stress method and compare product fees, early-repayment terms and loan balance alongside the initial rate.
+
+## A letting agent quotes a range of rents
+
+One agent suggests £1,800 per month. A second thinks the property could fetch £2,000 after decorating. The loan and the assumed lender coverage test stay fixed. How much room is there at the higher rent?
+
+<!-- comparison -->
+
+The higher figure clears the required monthly rent by just £6.25 in this illustration. One empty month would cut annual receipts by £2,000. Keep a separate operating budget for voids, management and maintenance. Ask for achieved rents on comparable properties before relying on the better figure.
+
+[Open the UK buy to let tool](/tools/uk/buy-to-let)
