@@ -24,7 +24,7 @@ The US 15-year and 30-year figures come from [Freddie Mac's weekly mortgage surv
 
 We check the US and Canadian series on a schedule. Each series keeps its own date. If a feed is unavailable, we keep its last accepted reading. After four UTC calendar days for daily data or ten for weekly data, we flag the figure for review. Opening the page does not renew an observation.
 
-For the six separately reviewed policy decisions, we check for discrepancies against official publications, including the [lower limit](https://fred.stlouisfed.org/series/DFEDTARL) and [upper limit](https://fred.stlouisfed.org/series/DFEDTARU) of the US range. An automated comparison cannot change the decision date or renew a review. If a value differs, we flag the saved figure until the dated decision is checked. You can [report a discrepancy](/corrections-policy).
+For the six separately reviewed policy decisions, we check for discrepancies against official publications, including the [lower limit](https://fred.stlouisfed.org/series/DFEDTARL) and [upper limit](https://fred.stlouisfed.org/series/DFEDTARU) of the US range. If the New Zealand decision page is unavailable, we can cross-check the OCR against the [Bank for International Settlements policy series](https://data.bis.org/topics/CBPOL). We skip readings that predate the recorded decision. An automated comparison cannot change the decision date or renew a review. If a value differs, we flag the saved figure until the dated decision is checked. You can [report a discrepancy](/corrections-policy).
 
 ## Rules, taxes and insurance
 

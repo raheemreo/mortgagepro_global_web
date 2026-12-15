@@ -1,14 +1,18 @@
 /* Daily observation refresh and independent central-bank decision checks. */
 'use strict';
 const fs = require('node:fs'), path = require('node:path');
-const {applyObservation, day, freshness, latestObservation} = require('../lib/rate-data.cjs');
+const {applyObservation, freshness, latestObservation} = require('../lib/rate-data.cjs');
 const {monitor} = require('../lib/policy-monitor.cjs');
 
 async function read(url, type) {
   try {
-    const r = await fetch(url, {signal:AbortSignal.timeout(10000),redirect:'error'});
-    return r.ok ? await r[type]() : null;
-  } catch { return null; } // Never log request URLs containing credentials.
+    const r = await fetch(url, {signal:AbortSignal.timeout(18000),redirect:'error'});
+    if (r.ok) return await r[type]();
+    console.warn('Source responded HTTP '+r.status+' at '+new URL(url).hostname);
+  } catch {
+    console.warn('Source unavailable at '+new URL(url).hostname);
+  }
+  return null; // Do not log query strings or exception details containing credentials.
 }
 const fetchJson = url => read(url,'json');
 const seriesIds = ['MORTGAGE30US','MORTGAGE15US','DPRIME','DFF','DFEDTARL','DFEDTARU'];
@@ -26,12 +30,12 @@ function publicFred(csv) {
   return result;
 }
 async function refresh(data, now, key, json = fetchJson, text = url => read(url,'text')) {
-  // Without credentials use one public FRED export. Never send an API key to this endpoint.
-  const start = day(new Date(now.getTime()-21*86400000));
-  const csv = !key && text('https://fred.stlouisfed.org/graph/fredgraph.csv?id='+seriesIds.join(',')+'&cosd='+start);
-  const fallback = key ? null : publicFred(await csv);
+  // Keep frequencies separate and isolate failures in the credential-free FRED export.
   const fred = async series => {
-    if (!key) return fallback.get(series);
+    if (!key) {
+      const csv = await text('https://fred.stlouisfed.org/graph/fredgraph.csv?id='+series);
+      return publicFred(csv).get(series);
+    }
     const url = new URL('https://api.stlouisfed.org/fred/series/observations');
     url.search = new URLSearchParams({series_id:series, api_key:key, file_type:'json', sort_order:'desc', limit:'5'});
     return (await json(url))?.observations;

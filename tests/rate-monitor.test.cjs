@@ -85,3 +85,11 @@ test('the public FRED export maps shuffled series by header and rejects unexpect
   assert.equal(targetRange(rows.get('DFEDTARL'),rows.get('DFEDTARU'),now),null);
   assert.equal(publicFred('DATE,DFF,UNKNOWN\n2026-12-14,7,2').get('DFF').length,0);
 });
+test('secondary OCR check accepts only recent daily NZ data and excludes pre-decision readings',()=>{
+  const {bisOcr}=require('../lib/policy-monitor.cjs');
+  const header='REF_AREA,FREQ,TIME_PERIOD,OBS_VALUE,NOTE\n';
+  const reading=bisOcr(header+'NZ,D,2026-12-08,2.75,"test, example"\nAU,D,2026-12-10,4.85,other',now);
+  assert.deepEqual(reading,{date:'2026-12-08',value:2.75});
+  assert.equal(reconcile({effectiveDate:'2026-12-09',rate:3},reading,now),'unavailable');
+  for (const row of ['NZ,M,2026-12-10,3,','NZ,D,2026-11-15,2.75,','AU,D,2026-12-09,4.85,']) assert.equal(bisOcr(header+row,now),null);
+});
