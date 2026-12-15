@@ -1,7 +1,7 @@
 /* Daily observation refresh and independent central-bank decision checks. */
 'use strict';
 const fs = require('node:fs'), path = require('node:path');
-const {applyObservation, freshness, latestObservation} = require('../lib/rate-data.cjs');
+const {applyObservation, day, freshness, latestObservation} = require('../lib/rate-data.cjs');
 const {monitor} = require('../lib/policy-monitor.cjs');
 
 async function read(url, type) {
@@ -11,18 +11,36 @@ async function read(url, type) {
   } catch { return null; } // Never log request URLs containing credentials.
 }
 const fetchJson = url => read(url,'json');
+const seriesIds = ['MORTGAGE30US','MORTGAGE15US','DPRIME','DFF','DFEDTARL','DFEDTARU'];
+function publicFred(csv) {
+  const result = new Map(seriesIds.map(k=>[k,[]]));
+  if (typeof csv !== 'string') return result;
+  const [header,...rows] = csv.trim().split(/\r?\n/);
+  const [label,...ids] = header.split(',');
+  if (!['observation_date','DATE'].includes(label) || new Set(ids).size!==ids.length ||
+      ids.some(id=>!result.has(id))) return result;
+  for (const row of rows) {
+    const [date,...values] = row.split(',');
+    if (values.length===ids.length) ids.forEach((id,i)=>result.get(id).push({date,value:values[i]}));
+  }
+  return result;
+}
 async function refresh(data, now, key, json = fetchJson, text = url => read(url,'text')) {
-  const fred = key && (async series => {
+  // Without credentials use one public FRED export. Never send an API key to this endpoint.
+  const start = day(new Date(now.getTime()-21*86400000));
+  const csv = !key && text('https://fred.stlouisfed.org/graph/fredgraph.csv?id='+seriesIds.join(',')+'&cosd='+start);
+  const fallback = key ? null : publicFred(await csv);
+  const fred = async series => {
+    if (!key) return fallback.get(series);
     const url = new URL('https://api.stlouisfed.org/fred/series/observations');
     url.search = new URLSearchParams({series_id:series, api_key:key, file_type:'json', sort_order:'desc', limit:'5'});
     return (await json(url))?.observations;
-  });
-  if (!fred) console.warn('FRED_API_KEY unavailable. Preserving dated US figures.');
+  };
   async function update(country, series, name, cadence) {
     const us = country === 'usa';
     const sourceUrl = us ? 'https://fred.stlouisfed.org/series/'+series :
       'https://www.bankofcanada.ca/valet/observations/'+series+'/json';
-    const rows = us ? (fred ? await fred(series) : null) : (await json(sourceUrl+'?recent=5'))?.observations;
+    const rows = us ? await fred(series) : (await json(sourceUrl+'?recent=5'))?.observations;
     const value = o => us ? o.value : o[series]?.v;
     const date = o => us ? o.date : o.d;
     const obs = latestObservation(rows,value,date,now);
@@ -57,7 +75,7 @@ async function run() {
   if (process.argv.includes('--check-only')) {
     for (const [country,items] of Object.entries(data.rates)) {
       for (const [key,item] of Object.entries(items)) {
-        if (item.kind==='observation' && country==='canada') console.log(country+'.'+key,item.effectiveDate,item.formatted);
+        if (item.kind==='observation') console.log(country+'.'+key,item.effectiveDate,item.formatted);
       }
     }
     return;
@@ -66,4 +84,4 @@ async function run() {
   require('./build_rate_assets.cjs').build();
 }
 if (require.main === module) run().catch(()=>{console.error('Rate synchronization failed.');process.exitCode=1;});
-module.exports = {run,fetchJson,refresh};
+module.exports = {run,fetchJson,refresh,publicFred};

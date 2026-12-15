@@ -73,3 +73,15 @@ test('reject missing, misdated, mislabeled, unsourced and inconsistent published
   delete incomplete.rates.canada.prime;
   assert.throws(()=>validate(incomplete));
 });
+test('RBNZ current rate panel reads the update date instead of its next meeting',()=>{
+  const html='<h3>Official Cash Rate</h3>3.0 % Updated: 2:00pm, 09 Dec 2026 Next update: 2:00pm, 10 Feb 2027';
+  assert.deepEqual(readPolicy('newzealand',html,now),{date:'2026-12-09',value:3});
+});
+test('the public FRED export maps shuffled series by header and rejects unexpected columns',()=>{
+  const {publicFred}=require('../scripts/fetch_live_rates.js');
+  const rows=publicFred('observation_date,DFEDTARU,DFEDTARL\r\n2026-12-14,4.25,4.00\r\n2026-12-15,,4.00');
+  assert.equal(rows.get('DFEDTARU')[0].value,'4.25');
+  assert.equal(rows.get('DFEDTARL')[0].value,'4.00');
+  assert.equal(targetRange(rows.get('DFEDTARL'),rows.get('DFEDTARU'),now),null);
+  assert.equal(publicFred('DATE,DFF,UNKNOWN\n2026-12-14,7,2').get('DFF').length,0);
+});
