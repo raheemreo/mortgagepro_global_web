@@ -611,6 +611,13 @@
     .hero-v2 .mockup-result-value {font-size:clamp(1.28rem,2.2vw,1.9rem);color:#ffdb83}
     .hero-v2 .mockup-result-sub,.hero-v2 .hero-calc-mockup p {color:#e7f1ff;line-height:1.55;font-size:.92rem;margin-top:.8rem}
     .hero-v2 .hero-calc-mockup a {color:#ffdb83;text-decoration:underline}
+    .hero-v2 .hero-calc-mockup a.term-comparison-link {
+      display:flex; align-items:center; justify-content:center; text-align:center;
+      min-height:46px; padding:10px 14px; box-sizing:border-box; margin-top:16px;
+      border-radius:10px; background:#ffda80; color:#102c52; text-decoration:none; font-weight:700;
+    }
+    .hero-v2 .hero-calc-mockup a.term-comparison-link:hover {background:#ffe7ac}
+    .hero-v2 .hero-calc-mockup a.term-comparison-link:focus-visible {outline:3px solid white;outline-offset:4px}
   </style>
 
   <!-- Structured Data: WebSite -->
@@ -623,7 +630,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a mortgage calculator?", "acceptedAnswer": {"@type": "Answer", "text": "A calculator estimates repayment from the principal, rate, convention and payment period you enter. Other ownership costs are included only where explicitly shown. It does not assess credit, income or lender approval."}}, {"@type": "Question", "name": "How accurate are mortgage calculators?", "acceptedAnswer": {"@type": "Answer", "text": "The models use stated assumptions and dated source information. Daily interest, payment dates, fees, rate changes and product terms can make an actual lender schedule differ. Confirm figures against the written offer rather than treating an estimate as an exact bill."}}, {"@type": "Question", "name": "How much house can I afford?", "acceptedAnswer": {"@type": "Answer", "text": "Begin with a household budget, existing commitments and a closing-cost reserve. Lenders apply different qualifying-income, expense, credit and property rules. A single debt-to-income percentage does not establish a universal maximum or an approval."}}, {"@type": "Question", "name": "What affects monthly mortgage payments?", "acceptedAnswer": {"@type": "Answer", "text": "Principal and interest depend on financed balance, rate and repayment time. Property tax, homeowners insurance, any mortgage insurance, association charges and other local costs are separate unless the tool explicitly adds them."}}, {"@type": "Question", "name": "Which country calculator should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the property location and check the model assumptions. For example, a Canadian fixed-rate illustration can use a semiannual quote convention, while other products may calculate daily interest. A regional page does not automatically assess every local tax or eligibility category."}}]}</script>
 
   <!-- Structured Data: HowTo -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Use MortgagePro Global Mortgage Calculators", "step": [{"@type": "HowToStep", "position": 1, "name": "Select Your Country", "text": "Select the regional page for the property location and confirm that its stated model fits the product."}, {"@type": "HowToStep", "position": 2, "name": "Enter Loan Details", "text": "Input your property price, down payment, interest rate, and loan term. Use your lender’s quote and property-specific costs."}, {"@type": "HowToStep", "position": 3, "name": "Get Instant Results", "text": "Read the payment components, excluded costs and limitations. Confirm actual lender terms separately."}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Use MortgagePro Global Mortgage Calculators", "step": [{"@type": "HowToStep", "position": 1, "name": "Select Your Country", "text": "Select the regional page for the property location and confirm that its stated model fits the product."}, {"@type": "HowToStep", "position": 2, "name": "Enter Loan Details", "text": "Input your property price, down payment, interest rate, and loan term. Use your lender’s quote and property-specific costs."}, {"@type": "HowToStep", "position": 3, "name": "Read Your Estimate", "text": "Read the payment components, excluded costs and limitations. Confirm actual lender terms separately."}]}</script>
 
   <link rel="stylesheet" href="/css/style.css?v=88c170b2957a">
 
@@ -731,7 +738,7 @@
               Worldwide
             </h1>
             <p class="hero-v2-desc">
-              Make informed mortgage planning decisions worldwide with transparent, localized calculators for USA, Canada, UK, Australia, New Zealand, India, and Europe. Compare central bank benchmarks, market survey rates, country-specific taxes, and get instant results. 100% free, no registration.
+              Start with a lender’s quote. Check what goes into each payment, which costs you’ll pay separately and how the loan term changes the total. Choose the market where the property is located.
             </p>
             <div class="hero-v2-ctas">
               <a href="#calculators" class="btn-hero-primary" id="hero-cta-primary">
@@ -762,7 +769,8 @@
                 <div class="mockup-result-value" data-survey="spread">72 basis points</div>
                 <div class="mockup-result-sub">A shorter term can mean a higher monthly payment even at a lower rate.</div>
               </div>
-              <p>Source · <a href="https://www.freddiemac.com/pmms">Freddie Mac PMMS</a>. These national averages describe one survey week. <a href="/tools/usa/term-comparison">Compare payments on your offers</a>.</p>
+              <p>Source · <a href="https://www.freddiemac.com/pmms">Freddie Mac PMMS</a>. These averages describe one survey week. The calculator uses a single rate at a time so you can isolate the effect of the term.</p>
+              <a class="term-comparison-link" href="/tools/usa/term-comparison">Compare loan terms</a>
             </div>
           </section>
 
@@ -792,8 +800,7 @@
                 style="border-radius:4px;object-fit:cover;display:block;">
             </div>
             <h2>USA Mortgage Calculator</h2>
-            <p>PITI calculator with PMI, FHA, VA, and USDA loan options. Includes property tax, homeowners insurance,
-              and full amortization schedule.</p>
+            <p>Estimate principal, interest, property tax and insurance. Check PMI separately and use the dedicated FHA, VA or USDA tool for program costs.</p>
             <div class="calc-card-meta">
               <span class="calc-card-time">⏱ ~2 min</span>
               <span class="calc-card-cta">Calculate Now →</span>
@@ -807,8 +814,7 @@
                 style="border-radius:4px;object-fit:cover;display:block;">
             </div>
             <h2>Canada Mortgage Calculator</h2>
-            <p>Includes CMHC insurance premium, stress test (MQR), and semi-annual compounding - the Canadian standard
-              per OSFI regulations.</p>
+            <p>Read a fixed-rate quote with semiannual compounding. Check CMHC premiums and compare the contract payment with the qualifying payment.</p>
             <div class="calc-card-meta">
               <span class="calc-card-time">⏱ ~2 min</span>
               <span class="calc-card-cta">Calculate Now →</span>
@@ -822,8 +828,7 @@
                 style="border-radius:4px;object-fit:cover;display:block;">
             </div>
             <h2>UK Mortgage Calculator</h2>
-            <p>Monthly repayment calculator with Stamp Duty Land Tax (SDLT), first-time buyer relief, and full LTV
-              breakdown.</p>
+            <p>Estimate your repayment and loan-to-value ratio. Choose the right purchase tax tool for England or Northern Ireland, Scotland or Wales.</p>
             <div class="calc-card-meta">
               <span class="calc-card-time">⏱ ~2 min</span>
               <span class="calc-card-cta">Calculate Now →</span>
@@ -831,13 +836,13 @@
           </a>
 
           <a href="/india-home-loan-emi-calculator" class="calc-card fade-in"
-            aria-label="India Home Loan EMI Calculator - RBI repo rate, Section 24b tax benefits">
+            aria-label="India Home Loan EMI Calculator - repayments, fees and refinancing">
             <div class="calc-card-icon" aria-hidden="true">
               <img src="/images/flags/in.svg" alt="India Flag" width="40" height="27" loading="lazy"
                 style="border-radius:4px;object-fit:cover;display:block;">
             </div>
             <h2>India Home Loan Calculator</h2>
-            <p>Estimate EMI using your loan quote, compare balance-transfer costs, and explore clearly labelled tax and housing-scheme scenarios.</p>
+            <p>Calculate your EMI from the lender’s quote. Check fees, the repayment schedule and the cost of switching lenders.</p>
             <div class="calc-card-meta">
               <span class="calc-card-time">⏱ ~2 min</span>
               <span class="calc-card-cta">Calculate Now →</span>
@@ -851,8 +856,7 @@
                 style="border-radius:4px;object-fit:cover;display:block;">
             </div>
             <h2>Australia Mortgage Calculator</h2>
-            <p>LMI premium calculator, offset account savings estimator, and stamp duty by state. RBA cash rate updated
-              regularly.</p>
+            <p>Enter an LMI quote, check the effect of an offset account and compare the duty estimate with your state or territory assessment.</p>
             <div class="calc-card-meta">
               <span class="calc-card-time">⏱ ~2 min</span>
               <span class="calc-card-cta">Calculate Now →</span>
@@ -866,8 +870,7 @@
                 style="border-radius:4px;object-fit:cover;display:block;">
             </div>
             <h2>New Zealand Calculator</h2>
-            <p>LVR rules, KiwiSaver First Home Withdrawal estimator, and RBNZ OCR rate tracking for NZ home buyers and
-              investors.</p>
+            <p>Check repayments and LVR. Use the amount your KiwiSaver provider confirms is available for your first home.</p>
             <div class="calc-card-meta">
               <span class="calc-card-time">⏱ ~2 min</span>
               <span class="calc-card-cta">Calculate Now →</span>
@@ -881,8 +884,7 @@
                 style="border-radius:4px;object-fit:cover;display:block;">
             </div>
             <h2>Europe Mortgage Calculator</h2>
-            <p>Covers Germany, France, Spain, Italy, and more. Contractual rate scenarios, entered fee budgets, and country
-              comparison tools.</p>
+            <p>Compare euro repayments and itemised purchase costs. Check the margin and reference rate on a variable-rate offer.</p>
             <div class="calc-card-meta">
               <span class="calc-card-time">⏱ ~2 min</span>
               <span class="calc-card-cta">Calculate Now →</span>
@@ -929,7 +931,7 @@
           <div class="benefit-card fade-in">
             <div class="benefit-icon" aria-hidden="true">🔒</div>
             <h2>Secure & Private</h2>
-            <p>All calculations happen in your browser. We never store your financial data on our servers.</p>
+            <p>Calculations run in your browser. The comparison feature keeps one result in this tab until you clear it, reset or leave the page.</p>
           </div>
           <div class="benefit-card fade-in">
             <div class="benefit-icon" aria-hidden="true">📱</div>
@@ -1032,15 +1034,13 @@
       <div class="container">
         <div class="section-eyebrow" aria-hidden="true">Getting Started</div>
         <h2 class="section-heading" id="how-heading">How to Use MortgagePro Global</h2>
-        <p class="section-subheading">Get your personalized mortgage estimate in under 2 minutes - no registration
-          required.</p>
+        <p class="section-subheading">Have your quote and property details ready. You can calculate without an account.</p>
 
         <div class="tool-grid">
           <div class="tool-card">
             <div class="tool-icon" aria-hidden="true" style="font-size:2.5rem;margin-bottom:14px;">🌍</div>
             <h2>1. Select Your Country</h2>
-            <p>Choose from 7 markets above. Each calculator is modeled around country-specific mortgage rules, taxes, and official
-              central bank reference data.</p>
+            <p>Select the regional page for the property location and confirm that its stated model fits the product.</p>
           </div>
           <div class="tool-card">
             <div class="tool-icon" aria-hidden="true" style="font-size:2.5rem;margin-bottom:14px;">🔢</div>
@@ -1049,9 +1049,8 @@
           </div>
           <div class="tool-card">
             <div class="tool-icon" aria-hidden="true" style="font-size:2.5rem;margin-bottom:14px;">📊</div>
-            <h2>3. Get Instant Results</h2>
-            <p>See monthly payment, total interest, full amortization schedule, and country-specific costs - instantly,
-              no sign-up needed.</p>
+            <h2>3. Read Your Estimate</h2>
+            <p>Read the payment components, excluded costs and limitations. Confirm actual lender terms separately.</p>
           </div>
         </div>
       </div>
@@ -1110,9 +1109,7 @@
               <span class="glossary-card-label">EMI - Equated Monthly Instalment</span>
             </button>
             <div class="glossary-card-body" id="gloss-emi" role="region" aria-labelledby="gloss-emi-btn">
-              EMI is the fixed monthly amount you pay toward your home loan in India. It's calculated using the formula:
-              EMI = P × r × (1+r)ⁿ / ((1+r)ⁿ - 1), where P is principal, r is monthly interest rate, and n is number of
-              months.
+              For a level monthly instalment, P is the loan principal, r is the monthly interest rate as a decimal and n is the number of months. With positive interest, EMI = P × r × (1+r)ⁿ / ((1+r)ⁿ − 1). At zero interest, EMI = P / n. A rate reset can change the instalment or the months remaining.
             </div>
           </div>
 
@@ -1202,7 +1199,7 @@
         <h2 class="section-heading" id="stats-heading">Why Homebuyers Worldwide Use Mortgage Calculators</h2>
         <p class="section-subheading">Compare the assumptions, understand the costs and prepare questions before you apply.</p>
 
-        <div class="stats-grid" role="list"><div class="stat-item" role="listitem"><div class="stat-value">7 regions</div><div class="stat-label">Regional calculator pages with stated product assumptions</div></div><div class="stat-item" role="listitem"><div class="stat-value">43 guides</div><div class="stat-label">Worked examples, source links and practical explanations</div></div><div class="stat-item" role="listitem"><div class="stat-value">No login</div><div class="stat-label">Use the tools without a mortgage application or website account</div></div><div class="stat-item" role="listitem"><div class="stat-value">Local math</div><div class="stat-label">Financial entries are processed in your browser</div></div></div>
+        <div class="stats-grid" role="list"><div class="stat-item" role="listitem"><div class="stat-value">7 regions</div><div class="stat-label">Regional calculator pages with stated product assumptions</div></div><div class="stat-item" role="listitem"><div class="stat-value" data-guide-count>45 guides</div><div class="stat-label">Document checks, calculation methods and links to original sources</div></div><div class="stat-item" role="listitem"><div class="stat-value">No login</div><div class="stat-label">Use the tools without a mortgage application or website account</div></div><div class="stat-item" role="listitem"><div class="stat-value">Local math</div><div class="stat-label">Financial entries are processed in your browser</div></div></div>
       </div>
     </section>
 

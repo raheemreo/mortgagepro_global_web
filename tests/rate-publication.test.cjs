@@ -73,3 +73,26 @@ test('deployment version must match and probe errors stay failures',async()=>{
   await assert.rejects(checkVersion(releaseId,reply(releaseId,403)),/403/);
   assert.throws(()=>deployedAsset('https://example.net/'),/origin/);
 });
+
+const {checkDocument}=require('../scripts/check_public_browser.cjs');
+const {EventEmitter}=require('node:events');
+test('a challenged first document cannot pass through a later navigation or hide as a redirect',async()=>{
+  const url='https://mortgageproglobal.com/';
+  const page=new EventEmitter();
+  const response=(headers={},redirect=false)=>({
+    url:()=>url, request:()=>({resourceType:()=>'document',redirectedFrom:()=>redirect}),status:()=>headers['cf-mitigated']?403:200,
+    headers:()=>headers,allHeaders:async()=>headers,text:async()=>'<h1>Home</h1>'
+  });
+  page.url=()=>url;
+  page.locator=()=>({count:async()=>1});
+  page.goto=async()=>{page.emit('response',response({'cf-mitigated':'challenge','cf-ray':'abc-123'}));return response({},true);};
+  await assert.rejects(checkDocument(page,url),/Cloudflare challenge.*403 cf-ray=abc-123/);
+  assert.equal(page.listenerCount('response'),0);
+  page.goto=async()=>response({},true);
+  await assert.rejects(checkDocument(page,url),/redirect/);
+  page.goto=async()=>response();
+  assert.equal((await checkDocument(page,url)).status,200);
+  page.locator=()=>({count:async()=>0});
+  await assert.rejects(checkDocument(page,url),/heading/);
+  assert.equal(page.listenerCount('response'),0);
+});

@@ -64,6 +64,15 @@ async function checkGuide(page,id,width){
    const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'/'+slug+'.html',{waitUntil:articles.includes(slug)?'load':'networkidle'});
    assert.equal(await p.locator('h1').count(),1,slug+' H1');
    if(articles.includes(slug))await checkGuide(p,slug.slice(5),width);
+   if(slug==='index'){
+    const cta=p.getByRole('link',{name:'Compare loan terms',exact:true});
+    await cta.scrollIntoViewIfNeeded();
+    assert.ok(await cta.evaluate(a=>{
+     const r=a.getBoundingClientRect();
+     return r.height>=44 && a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+    }), 'Term comparison link must have a usable center at '+width);
+    assert.equal(await cta.getAttribute('href'),'/tools/usa/term-comparison');
+   }
    if(slug==='data-sources'){
     const rows=await p.locator('[data-source-row]').evaluateAll(rows=>rows.map(row=>{
      const [country,key]=row.dataset.sourceRow.split('.');

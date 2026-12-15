@@ -16,5 +16,10 @@ for(const [key,value] of Object.entries(fields)){
  s=s.replace(field,(_,a,b)=>a+value+b);
 }
 if(!s.includes('href="'+survey.source+'"'))throw Error('Survey citation missing');
+// Count the published, canonical guides. The directory and aliases are not articles.
+const xml=fs.readFileSync(path.join(__dirname,'../sitemap.xml'),'utf8');
+const articles=new Set(Array.from(xml.matchAll(/<loc>https:\/\/mortgageproglobal\.com\/blog\/([a-z0-9-]+)<\/loc>/g),m=>m[1]));
+if(!articles.size||!s.includes('data-guide-count>'))throw Error('Missing canonical guide count or homepage field');
+s=s.replace(/data-guide-count>[^<]*/, 'data-guide-count>'+articles.size+' guides');
 fs.writeFileSync(file,s);
 
