@@ -14,9 +14,9 @@ If the allowance is £2,000 and other monthly commitments not already deducted a
 
 Keep deposit, purchase tax, fees and emergency savings separate. A mathematical principal amount is useful for comparing scenarios but does not establish an acceptable LTV or a lender's willingness to lend it.
 
-## Keep regulatory dates attached
+## Can one lender offer a higher income multiple than another?
 
-The [PRA/FCA October 2026 policy statement](https://www.bankofengland.co.uk/prudential-regulation/publication/2026/october/high-loan-to-income-lending-policy-statement) announces removal of the firm-specific 15% high-LTI cap from **28 October 2026**, while retaining an aggregate framework. Before that commencement, interim modifications/guidance can apply to participating firms. As checked on October 25, describing every lender as unconditionally limited to 15% is therefore misleading.
+The [PRA/FCA October 2026 policy statement](https://www.bankofengland.co.uk/prudential-regulation/publication/2026/october/high-loan-to-income-lending-policy-statement) removed the individual lender’s 15% limit on high loan-to-income lending from **28 October 2026**. The regulators retained a market-wide objective of keeping that share consistent with 15%. Two banks can therefore make different offers on the same household income.
 
 These arrangements concern lender flows; they do not give an individual borrower an entitlement to a particular income multiple. The calculator intentionally does not award an approval status at 4.5x, 5x or 6x.
 

@@ -16,9 +16,9 @@ The [Welsh Government's current scheme page](https://www.gov.wales/help-buy-wale
 
 For a qualifying first-home withdrawal, [the withdrawal guidance](https://www.gov.uk/lifetime-isa/withdrawing-money-from-your-lifetime-isa) includes a price limit of £450,000 and other conditions, including the timing of the first account payment and conveyancer involvement. That price limit differs from the £500,000 SDLT first-time relief ceiling. A purchase can fit one rule and fail the other. Non-qualifying withdrawals can incur a charge.
 
-## Announced does not mean available
+## When can a buyer in England apply for Your First Home?
 
-On September 26, 2026 the government [announced an intended Your First Home scheme](https://www.gov.uk/government/news/new-first-time-buyer-scheme-to-be-confirmed-at-budget), with further Budget detail and implementation timing to follow. As of this October 25 review, this guide does not treat that announcement as an open application route or confirmed money for a purchase.
+The [Your First Home guidance for England](https://www.gov.uk/government/publications/your-first-home/your-first-home), updated 3 November 2026, gives **February 2027** as the expected application opening for the new-build scheme. A buyer exchanging contracts before then should prepare a budget that works without it. Check the participating developer, lender and property requirements when applications open before counting support towards a purchase.
 
 Shared Ownership, First Homes and mortgage-guarantee arrangements also have different structures and local/product eligibility. They are not interchangeable replacements for an equity loan. Check the relevant official route before booking a property around it.
 
