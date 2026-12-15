@@ -4,9 +4,9 @@
 
 ## The rate fix and the loan term differ
 
-A loan can take 30 years to repay while its current rate is fixed for a much shorter time. At NZD 520,000, an assumed 5.99% and 30 years, the simplified monthly payment is NZD 3,114.32. Daily-interest dates, product terms and fees can change a lender's schedule.
+Look for two dates in your bank app. The fixed rate expiry tells you when the price of borrowing may change. The maturity date tells you when that loan split is due to be repaid.
 
-After five years under the unchanged example, the modeled remaining balance is NZD 483,822.82. A new rate should be applied to that balance over 25 remaining years. The [mortgage guide](/blog/nz-mortgage-calculator) explains the distinction between refixing and restarting amortization.
+At refix, enter the outstanding balance and the years left on that split. Check whether the offer extends the final payment date. A smaller debit can hide extra years of interest. The [mortgage guide](/blog/nz-mortgage-calculator) walks through this check.
 
 ## Enter a provider-confirmed withdrawal
 

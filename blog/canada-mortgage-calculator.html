@@ -244,6 +244,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/global-blog-calculators.js?v=712bf186bf22" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 <link rel="stylesheet" href="/css/canada-calculators.css?v=7c2f7f6c9e9c">
 <link rel="stylesheet" href="/css/tool-cards.css?v=fb8536599a1d">
 </head>
@@ -329,8 +331,9 @@
           <article class="article-container">
 <header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-12-15">December 15, 2026</time></span></div></header>
 <div class="article-content">
-<p>A five-year mortgage term and a 25-year amortization answer different questions. The term tells you when the current agreement ends; amortization describes the repayment schedule. A payment estimate needs both ideas, even though the monthly formula uses the amortization.</p>
-<p>For a CAD 650,000 purchase with CAD 130,000 down, principal is CAD 520,000. At an <strong>assumed</strong> 3.99% nominal rate compounded semiannually over 25 years, modeled monthly principal and interest are <strong>CAD 2,732.49</strong>. The rate is a scenario input, not a current Bank of Canada retail offer.</p>
+<p>A five-year mortgage term and a 25-year amortization answer different questions. The term tells you when the current agreement ends. Amortization describes the repayment schedule. A payment estimate needs both ideas, even though the monthly formula uses the amortization.</p>
+<h2>Read the compounding clause</h2>
+<p>The <a href="https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/">Bank of Canada posted-rate table</a> lists a five-year conventional rate of 6.19% for 9 December 2026. That figure identifies a term and a published series. Your commitment letter supplies the actual contract rate, amortization and payment frequency.</p>
 <section class="us-calc" data-global-calculator="payment" data-currency="CAD" data-compounding="semiannual" aria-labelledby="global-calc-title">
 <h2 id="global-calc-title">Try the assumptions</h2>
 <p>Amounts are CAD. Enter your current figures, then press Calculate estimate. The tool does not establish approval.</p>
@@ -345,29 +348,18 @@
 <input id="global-years" name="years" type="number" required value="25" min="1" max="40" step="1">
 </label>
 </div>
-<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
+<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
 <div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>
+<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>
 </section>
-<h2>Use the rate convention in the contract</h2>
-<p>For this fixed-rate convention, the monthly decimal rate is <strong>(1 + annual percentage / 200)^(1/6) − 1</strong>. At the same nominal annual quote this monthly rate is slightly lower than annual percentage / 1200, not higher. The payment formula then spreads principal over 300 payments.</p>
+<p>For this fixed-rate convention, the monthly decimal rate is <strong>(1 + annual percentage / 200)^(1/6) − 1</strong>. At the same nominal annual quote this monthly rate is slightly lower than annual percentage / 1200, not higher. Multiply the amortization in years by twelve to find the number of monthly payments.</p>
 <p>Do not assume every Canadian variable-rate or other product uses that convention. Check the mortgage disclosure. The <a href="https://itools-ioutils.fcac-acfc.gc.ca/MC-CH/MortgageCalculator.aspx">FCAC mortgage calculator</a> is a useful independent comparison, and <a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages.html">FCAC's mortgage information</a> explains the product choices.</p>
-<h2>Keep the monthly number in its proper scope</h2>
-<p>The example excludes property tax, heating, condo fees, insurance and closing costs. If a default-insurance premium is financed, enter the increased principal rather than price minus down payment alone. Our <a href="/blog/canada-cmhc-insurance-calculator">CMHC calculator</a> separates that calculation.</p>
-<p>A constant 3.99% across the full 25 years is only a modeling assumption. The example does not predict renewal rates. Use the <a href="/blog/canada-renewal-planner">renewal planner</a> with the balance remaining at the end of the current term and the remaining amortization.</p>
-<h2>Before comparing lenders</h2>
+<h2>Reconcile the balance at the end of the term</h2>
+<p>Compare the lender’s projected balance with the amortization schedule at the last payment covered by the agreement. Use that amount to discuss renewal. Reusing the original principal counts principal you have already repaid. Confirm whether a default insurance premium was financed before checking the first balance.</p>
 <p>Ask whether the quote includes points or fees, which payment frequency it assumes, what prepayments are permitted, and what happens when the term expires. A lower payment from extending amortization is not the same as a lower cost on an unchanged repayment timeline.</p>
-<h3>Does this establish eligibility?</h3>
-<p>No. The <a href="/blog/canada-stress-test-calculator">stress-test guide</a> covers a separate qualifying calculation. Credit, documented income, property and insurer requirements are not checked here.</p>
-<h3>Can I enter a zero rate?</h3>
-<p>Yes. Principal is divided by the payment count. Blank or invalid fields clear the result rather than leaving an earlier answer on screen.</p>
-<h2>Would a higher renewal rate use up the grocery buffer?</h2>
-<p>Suppose a couple has CAD 300 left in an ordinary month after bills and regular savings. They have a quote for the first term but no guarantee on the next one. Run the same balance twice to put a price on one percentage point of rate risk.</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Illustrative inputs (CAD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Starting principal</td><td>520,000</td><td>520,000</td></tr><tr><td><strong>Annual rate (%)</strong></td><td><strong>3.99</strong></td><td><strong>4.99</strong></td></tr><tr><td>Remaining repayment years</td><td>25</td><td>25</td></tr></tbody></table></div>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Results (CAD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Monthly principal and interest</td><td>2,732.49</td><td>3,021.39</td></tr></tbody></table></div>
-<p>Compare the increase with that CAD 300, then take a look at the balance on the renewal letter. The second column is a stress scenario starting today. A real renewal starts with the balance and years left on the renewal date. Repeating the original principal can make that future payment look unnecessarily frightening.</p>
-<p><a href="/tools/canada/mortgage">Open the Canada mortgage tool</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/canada/mortgage">Open Canada Mortgage Calculator</a></li><li><a href="/blog/canada-renewal-planner">Canada Renewal Planner: Recalculate the Balance and Remaining Term</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 

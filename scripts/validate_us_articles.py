@@ -41,7 +41,7 @@ for path in sorted((ROOT/'blog').glob('usa-*.html')):
     for key,value in [('description',desc),('og:title',heading),('og:description',desc),('twitter:title',heading),('twitter:description',desc)]:assert page.metas[key]==value,(path,key)
     assert page.canonical=='https://mortgageproglobal.com/blog/'+path.stem
     a=next(s for s in page.scripts if s.get('@type')=='Article')
-    assert a['headline']==heading and a['description']==desc and a['dateModified']=='2026-10-26'
+    assert a['headline']==heading and a['description']==desc and a['dateModified']=='2026-12-15'
     assert 'datePublished' not in a
     assert a['author']=={'@type':'Organization','name':'REO Technologies','url':'https://mortgageproglobal.com/about'}
     assert len(page.ids)==len(set(page.ids)),(path,'duplicate IDs')
@@ -58,7 +58,7 @@ for path in sorted((ROOT/'blog').glob('usa-*.html')):
     index=(ROOT/'blog/index.html').read_text()
     card=re.search(r'<a href="/blog/'+path.stem+r'" class="blog-card"[\s\S]*?</a>',index)[0]
     assert html.escape(heading) in card and html.escape(desc) in card
-    assert 'Updated October 2026' in card
+    assert 'Updated December 2026' in card
     assert (ROOT/'sitemap.xml').read_text().count('https://mortgageproglobal.com/blog/'+path.stem+'<')==1
     count+=1
 assert count==8

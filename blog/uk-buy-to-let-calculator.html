@@ -244,6 +244,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/global-blog-calculators.js?v=712bf186bf22" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 <link rel="stylesheet" href="/css/country-tools.css?v=427a948ffcf4">
 </head>
 
@@ -329,7 +331,9 @@
 <header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-12-15">December 15, 2026</time></span></div></header>
 <div class="article-content">
 <p>Rent is important to a buy-to-let assessment, but it is not the only thing a lender checks. Personal income, credit, portfolio commitments, property condition and the proposed ownership structure can all matter. A rent calculation is not a substitute for that review.</p>
-<p>This tool uses an entered stressed interest rate and interest coverage ratio, or ICR. It calculates the rent needed to cover modeled interest by that margin and the loan supported by a stated rent under the same assumptions.</p>
+<p>This calculator uses an entered stressed interest rate and interest coverage ratio, or ICR. It calculates the rent needed to cover modeled interest by that margin and the loan supported by a stated rent under the same assumptions.</p>
+<h2>Where to find each rental figure</h2>
+<p>On the valuation, find the rent accepted by the lender. Compare it with the rent on the tenancy agreement. Convert weekly amounts to annual amounts before comparing them with annual stressed interest. Ask the lender which coverage factor and stress rate it actually applied.</p>
 <section class="us-calc" data-global-calculator="btl" data-currency="GBP" data-compounding="monthly" aria-labelledby="global-calc-title">
 <h2 id="global-calc-title">Try the assumptions</h2>
 <p>Amounts are GBP. Enter your current figures, then press Calculate estimate. The tool does not establish approval.</p>
@@ -347,30 +351,18 @@
 <input id="global-rent" name="rent" type="number" required value="" min="0" max="100000000" step="any">
 </label>
 </div>
-<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
+<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
 <div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>
+<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>
 </section>
-<h2>Understand the numerator and denominator</h2>
-<p><strong>ICR = gross rent ÷ stressed interest × 100.</strong> With a £300,000 loan and an assumed 5.5% stress rate, monthly stressed interest is £1,375. At a 125% assumed ICR, required rent is <strong>£1,718.75</strong>. At 145%, it is <strong>£1,993.75</strong>.</p>
-<p>At £1,800 rent the mathematical ICR is 130.91%. That meets one assumed test and not the other; it does not establish approval or prove that changing to a company would solve the application.</p>
 <p>The <a href="https://www.bankofengland.co.uk/quarterly-bulletin/2023/2023/the-buy-to-let-sector-and-financial-stability">Bank of England's buy-to-let analysis</a> describes how lenders have used stressed coverage. Its historical examples are not a universal 2026 product quote. Obtain the actual ICR, stress rate and treatment of rental income for the lender and product you are considering.</p>
-<h2>Do not choose an ownership structure from this ratio alone</h2>
-<p>Company borrowing can involve different fees, rates, guarantees, accounting duties and taxes. The same headline ICR can also be combined with different LTV or minimum-income requirements. A calculator cannot decide whether incorporation is beneficial for your circumstances.</p>
 <p><a href="https://www.moneyhelper.org.uk/en/blog/buy-or-rent-a-home/buy-to-let-mortgages-explained">MoneyHelper's buy-to-let guide</a> provides further background. Confirm whether the product is interest-only, what principal remains due and how it is to be repaid.</p>
-<h2>Test the property budget separately</h2>
-<p>The ratio uses gross rent. It does not subtract management, void periods, repairs, insurance, service charges, compliance work or tax. A property can meet an assumed rental-coverage test and still have poor cash flow once those costs are included.</p>
-<h3>Can salary make up a rental shortfall?</h3>
-<p>Some lenders consider additional income or other approaches, but the rules vary. Do not assume every lender offers top-slicing or that salary is irrelevant.</p>
-<h3>Is a five-year fix always assessed more generously?</h3>
-<p>No universal result is modeled. Ask for the actual stress method and compare product fees, early-repayment terms and loan balance alongside the initial rate.</p>
-<h2>A letting agent quotes a range of rents</h2>
-<p>One agent suggests £1,800 per month. A second thinks the property could fetch £2,000 after decorating. The loan and the assumed lender coverage test stay fixed. How much room is there at the higher rent?</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Illustrative inputs (GBP)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Proposed loan (GBP)</td><td>300,000</td><td>300,000</td></tr><tr><td>Lender stress-rate assumption (%)</td><td>5.5</td><td>5.5</td></tr><tr><td>Required ICR assumption (%)</td><td>145</td><td>145</td></tr><tr><td><strong>Gross monthly rent (GBP)</strong></td><td><strong>1,800</strong></td><td><strong>2,000</strong></td></tr></tbody></table></div>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Results (GBP)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Actual rent / stressed interest</td><td>130.91%</td><td>145.45%</td></tr><tr><td>Stressed monthly interest</td><td>1,375.00</td><td>1,375.00</td></tr><tr><td>Rent needed at entered ICR</td><td>1,993.75</td><td>1,993.75</td></tr><tr><td>Loan supported by entered rent / ICR</td><td>270,846.39</td><td>300,940.44</td></tr></tbody></table></div>
-<p>The higher figure clears the required monthly rent by just £6.25 in this illustration. One empty month would cut annual receipts by £2,000. Keep a separate operating budget for voids, management and maintenance. Ask for achieved rents on comparable properties before relying on the better figure.</p>
-<p><a href="/tools/uk/buy-to-let">Open the UK buy to let tool</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<h2>Build the landlord’s second calculation</h2>
+<p>Start with rent collected. Subtract management fees, void periods, insurance, service charges and repairs. Check the mortgage debit against that cash figure. The coverage ratio can pass even when an empty month creates a cash shortfall. Keep tax and capital works visible on their own lines.</p>
+<p>Company borrowing can involve different fees, rates, guarantees, accounting duties and taxes. The same headline ICR can also be combined with different LTV or minimum-income requirements. A calculator cannot decide whether incorporation is beneficial for your circumstances.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/uk/buy-to-let">Open Buy-to-Let Mortgage and Cash Flow</a></li><li><a href="/blog/uk-amortization-calculator">UK Repayment Versus Interest-Only: Compare the Balance as Well as the Bill</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 

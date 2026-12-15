@@ -1,7 +1,6 @@
 {
-  "description": "Illustrative US fixed-rate scenario, not a current lender offer",
-  "price": 450000,
-  "down": 20,
-  "rate": 6.66,
-  "years": 30
+  "observed": "2026-12-10",
+  "source": "https://www.freddiemac.com/pmms",
+  "fixed30": 7.23,
+  "fixed15": 6.51
 }

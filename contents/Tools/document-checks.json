@@ -1,0 +1,717 @@
+{
+  "usa/mortgage": [
+    "Match the loan amount and interest rate on page one of your Loan Estimate. If a fee is financed, check whether it is already in that amount before adding anything to the balance.",
+    "/blog/usa-mortgage-calculator",
+    "US Mortgage Calculator: Monthly Payments, Rates and the Full Budget"
+  ],
+  "usa/piti": [
+    "On the Projected Payments table, mark each cost listed as paid through escrow. Put the remaining bills on your own calendar so you can see both the lender debit and the cost of running the home.",
+    "/blog/usa-piti-calculator",
+    "US PITI Calculator: Separate the Mortgage Payment from the Housing Budget"
+  ],
+  "usa/amortization": [
+    "Find the last posted principal balance and the effective date of any extra payment. Check the next interest charge against that balance before projecting a new payoff date.",
+    "/blog/usa-amortization-calculator",
+    "US Mortgage Amortization: Track Principal, Interest and Extra Payments"
+  ],
+  "usa/term-comparison": [
+    "Put the two Loan Estimates side by side. Circle the rate lock date and points on each. A shorter term bought with more points changes both the monthly payment and the cash needed now.",
+    "/blog/usa-mortgage-calculator",
+    "US Mortgage Calculator: Monthly Payments, Rates and the Full Budget"
+  ],
+  "usa/dti": [
+    "Match each recurring obligation on the credit report to a statement. If a lender includes a payment you thought was settled, ask what evidence it accepts to remove it.",
+    "/blog/usa-dti-calculator",
+    "US DTI Calculator: Measure Housing Costs and Total Monthly Debt"
+  ],
+  "usa/affordability": [
+    "Take the proposed payment back to your bank statements. Look for annual bills that never appear in an ordinary month and leave room for those before choosing a housing limit.",
+    "/blog/usa-affordability-calculator",
+    "US Home Affordability Calculator: Include PMI, Taxes and Other Debts"
+  ],
+  "usa/down-payment": [
+    "Separate the deposit already credited on your contract from funds still due at closing. Compare the remaining transfer with Cash to Close, including credits.",
+    "/blog/usa-down-payment-calculator",
+    "US Down Payment Calculator: Compare Cash, PMI and Monthly Payments"
+  ],
+  "usa/auto-loan": [
+    "Find the amount financed on the retail instalment agreement. Compare that with the dealer’s cash price to spot rolled-in debt, warranties or fees before using the payment in your mortgage budget.",
+    "/tools/usa/dti",
+    "Debt-to-Income Calculator"
+  ],
+  "usa/refinance": [
+    "Request a payoff statement dated for the proposed closing. Reconcile accrued interest and any financed costs before comparing the two balances over your remaining term.",
+    "/blog/usa-amortization-calculator",
+    "US Mortgage Amortization: Track Principal, Interest and Extra Payments"
+  ],
+  "usa/fha": [
+    "Use the FHA case paperwork to identify the base mortgage and any financed upfront premium. Cross-check the starting principal before comparing monthly mortgage insurance.",
+    "/blog/usa-fha-loan-calculator",
+    "FHA Loan Costs: Down Payment, Upfront MIP and Monthly Insurance"
+  ],
+  "usa/va": [
+    "Ask the lender to confirm the funding fee status shown in your VA paperwork. Compare the fee listed at closing with the balance financed to find out how it is paid.",
+    "/blog/usa-va-loan-calculator",
+    "VA Loan Funding Fee: Calculate Purchase Costs and Check Exemptions"
+  ],
+  "usa/usda": [
+    "Find the guarantee fee and annual fee on the USDA loan documents. Check how much is collected at settlement and which charge appears in each monthly payment.",
+    "/tools/usa/fha",
+    "FHA Loan Calculator"
+  ],
+  "usa/jumbo": [
+    "Ask for the lender’s written reserve requirement alongside the loan amount. Keep the assets that must remain available after closing separate from your deposit funds.",
+    "/blog/usa-down-payment-calculator",
+    "US Down Payment Calculator: Compare Cash, PMI and Monthly Payments"
+  ],
+  "usa/arm": [
+    "On the adjustable rate rider, find the first change date, index observation date, margin and adjustment caps. An index printed today may have no bearing on the next reset.",
+    "/blog/usa-mortgage-calculator",
+    "US Mortgage Calculator: Monthly Payments, Rates and the Full Budget"
+  ],
+  "usa/construction": [
+    "Reconcile each inspection approval with the date the lender actually released funds. A delayed draw can shift the interest billed even when the contract price stays the same.",
+    "/tools/usa/closing-costs",
+    "Closing Costs Calculator"
+  ],
+  "usa/piggyback": [
+    "Record the first and second liens separately. Check each note for a variable rate, a balloon payment or an earlier maturity before combining monthly debits.",
+    "/blog/usa-piti-calculator",
+    "US PITI Calculator: Separate the Mortgage Payment from the Housing Budget"
+  ],
+  "usa/down-payment-assistance": [
+    "Read the assistance agreement for a repayment trigger on sale, refinancing or moving out. A deferred second lien can leave cash to close unchanged while reducing future sale proceeds.",
+    "/blog/usa-down-payment-calculator",
+    "US Down Payment Calculator: Compare Cash, PMI and Monthly Payments"
+  ],
+  "usa/pmi": [
+    "Ask the servicer for its cancellation schedule and the original property value it uses. Check whether your insurance is monthly, prepaid or lender paid before projecting savings.",
+    "/blog/usa-down-payment-calculator",
+    "US Down Payment Calculator: Compare Cash, PMI and Monthly Payments"
+  ],
+  "usa/property-tax": [
+    "Look up the parcel on the assessor’s roll and match it to the latest tax bill. Flag exemptions attached to the seller and check for special assessments billed separately.",
+    "/blog/usa-piti-calculator",
+    "US PITI Calculator: Separate the Mortgage Payment from the Housing Budget"
+  ],
+  "usa/closing-costs": [
+    "Compare the Loan Estimate and Closing Disclosure line by line. Distinguish a change in lender charges from a different number of days of prepaid interest.",
+    "/blog/usa-down-payment-calculator",
+    "US Down Payment Calculator: Compare Cash, PMI and Monthly Payments"
+  ],
+  "usa/hoa": [
+    "Read the association budget and the latest meeting minutes together. Check whether a special assessment is already approved and whether the seller has paid any instalments.",
+    "/blog/usa-piti-calculator",
+    "US PITI Calculator: Separate the Mortgage Payment from the Housing Budget"
+  ],
+  "usa/homeowner-insurance": [
+    "Match the annual premium on the declarations page to the policy dates. If a renewal is pending, ask whether the lender’s escrow estimate still uses the outgoing premium.",
+    "/blog/usa-piti-calculator",
+    "US PITI Calculator: Separate the Mortgage Payment from the Housing Budget"
+  ],
+  "usa/ho6": [
+    "Compare the master policy’s coverage boundary with the unit policy. Ask the association who covers interior finishes and how its deductible is allocated after a loss.",
+    "/tools/usa/homeowner-insurance",
+    "Homeowner Insurance Budget"
+  ],
+  "usa/hurricane": [
+    "Find the named-storm endorsement and the insured value it references. A percentage deductible can apply to a different base from the repair invoice.",
+    "/tools/usa/homeowner-insurance",
+    "Homeowner Insurance Budget"
+  ],
+  "usa/flood": [
+    "Read the flood declarations separately from the homeowners policy. Record building and contents limits and check which deductible applies to each.",
+    "/tools/usa/homeowner-insurance",
+    "Homeowner Insurance Budget"
+  ],
+  "usa/credit-score": [
+    "Check the report date, bureau and score model on the disclosure. Ask which score the lender priced before attributing a different quote to a change in credit.",
+    "/blog/usa-dti-calculator",
+    "US DTI Calculator: Measure Housing Costs and Total Monthly Debt"
+  ],
+  "usa/debt-payoff": [
+    "On the latest statement, locate the end date of promotional pricing and how payments are allocated. Check for residual interest on the statement after payoff.",
+    "/blog/usa-dti-calculator",
+    "US DTI Calculator: Measure Housing Costs and Total Monthly Debt"
+  ],
+  "usa/heloc": [
+    "Identify when the draw period ends and when principal becomes due. Compare the payment provision on either side of that date before using a recent minimum payment in your budget.",
+    "/tools/usa/home-equity",
+    "Home Equity Loan Calculator"
+  ],
+  "usa/home-equity": [
+    "Get current payoff figures for every lien against the property. Match the lender’s valuation date to the appraisal and ask how it counts an unused credit line.",
+    "/tools/usa/heloc",
+    "HELOC Calculator"
+  ],
+  "usa/student-dti": [
+    "Compare the payment on your loan servicer’s letter with the amount used on the lender worksheet. A temporary pause can leave those two numbers far apart.",
+    "/blog/usa-dti-calculator",
+    "US DTI Calculator: Measure Housing Costs and Total Monthly Debt"
+  ],
+  "usa/rent-vs-buy": [
+    "Use a lease renewal notice and a purchase disclosure covering the same move date. Keep refundable deposits separate from nonrecoverable fees on both sides.",
+    "/blog/usa-affordability-calculator",
+    "US Home Affordability Calculator: Include PMI, Taxes and Other Debts"
+  ],
+  "usa/moving": [
+    "Ask the mover to mark packing, stairs, storage and delivery windows on the written estimate. Check the date the balance is due against the settlement calendar.",
+    "/tools/usa/closing-costs",
+    "Closing Costs Calculator"
+  ],
+  "usa/tax-deduction": [
+    "Start with Form 1098, closing records and the applicable tax-year instructions. Trace any refinanced funds to their use before treating reported interest as deductible.",
+    "/blog/usa-mortgage-calculator",
+    "US Mortgage Calculator: Monthly Payments, Rates and the Full Budget"
+  ],
+  "usa/rental-yield": [
+    "Reconcile contracted rent with the rent actually received in the same period. Separate security deposits and one-off reimbursements from recurring rent.",
+    "/tools/usa/cash-on-cash",
+    "Cash-on-Cash Return"
+  ],
+  "usa/cash-on-cash": [
+    "Trace each cash contribution from settlement through initial repairs. Check whether a reserve deposit appears both in invested cash and as an expense.",
+    "/tools/usa/rental-yield",
+    "Rental Yield & Cash Flow"
+  ],
+  "usa/fix-flip": [
+    "Check the contractor schedule against draw and listing dates. Include carrying costs through the expected settlement date and reconcile sales charges with the broker’s net sheet.",
+    "/tools/usa/cash-on-cash",
+    "Cash-on-Cash Return"
+  ],
+  "usa/exchange-1031": [
+    "Ask the qualified intermediary for both settlement statements. Trace money received and liabilities discharged separately, then verify adjusted basis against depreciation records.",
+    "/tools/usa/tax-deduction",
+    "Mortgage Tax Deduction Planner"
+  ],
+  "canada/mortgage": [
+    "Find the interest calculation clause in your mortgage commitment. Check the payment frequency and confirm whether insurance has been added to the principal.",
+    "/blog/canada-mortgage-calculator",
+    "Canada Mortgage Calculator: Payments, Compounding and Renewal"
+  ],
+  "canada/cmhc": [
+    "On the lender’s breakdown, separate the premium from any applicable provincial tax. Check which amount appears in the mortgage and which must be available on closing day.",
+    "/blog/canada-cmhc-insurance-calculator",
+    "CMHC Premium Calculator: Base Loan, Surcharge and Cash Tax"
+  ],
+  "canada/gds-tds": [
+    "Ask for the lender’s worksheet and mark where heating, condo fees and property taxes enter. Verify that a tax payment collected with the mortgage appears only once.",
+    "/blog/canada-gds-tds-calculator",
+    "Canada GDS and TDS: Include Heat, Condo Fees and the Right Payment"
+  ],
+  "canada/stress-test": [
+    "Request the qualifying rate used for your application and the lender’s reason for applying it. Keep the contractual payment visible alongside the qualification calculation.",
+    "/blog/canada-stress-test-calculator",
+    "Canada Mortgage Stress Test: Contract Rate Versus Qualifying Rate"
+  ],
+  "canada/affordability": [
+    "Cross-check the income the lender will accept with what actually lands in your account. Use the latter to budget child care, transport and costs outside the qualifying ratios.",
+    "/blog/canada-affordability-calculator",
+    "Canada Affordability: Test an Uninsured Purchase Budget"
+  ],
+  "canada/amortization": [
+    "Read the balance at maturity on your disclosure. Match it to the last scheduled payment in the current term before extending any calculation beyond renewal.",
+    "/blog/canada-amortization-calculator",
+    "Canada Amortization: Monthly and Accelerated Biweekly Payments"
+  ],
+  "canada/payment-frequency": [
+    "Find the actual withdrawal amount and dates in the payment agreement. A frequency label alone cannot tell you whether the schedule is accelerated.",
+    "/blog/canada-prepayment-calculator",
+    "Canada Prepayments: Model a Lump Sum Without Guessing the Penalty"
+  ],
+  "canada/renewal": [
+    "Compare the maturity balance in your renewal notice with a payout statement for the same day. Ask the new lender which transfer or discharge expenses it covers.",
+    "/blog/canada-renewal-planner",
+    "Canada Renewal Planner: Recalculate the Balance and Remaining Term"
+  ],
+  "canada/compounding": [
+    "Take the quoted nominal rate and the compounding clause from the same offer. Confirm the first full payment period before comparing the result with a partial initial debit.",
+    "/blog/canada-mortgage-calculator",
+    "Canada Mortgage Calculator: Payments, Compounding and Renewal"
+  ],
+  "canada/first-home-buyer": [
+    "Sort your purchase funds by source and release date. Check the withdrawal paperwork and any required proof of occupancy before counting money toward closing.",
+    "/blog/cmhc-insurance-canada-guide",
+    "Canadian Mortgage Insurance: A Checklist Before You Commit"
+  ],
+  "canada/land-transfer-tax": [
+    "Have the closing lawyer separate municipal charges, provincial duty and any rebate on the statement of adjustments. Verify whether relief reduces the amount due immediately.",
+    "/tools/canada/first-home-buyer",
+    "First-Home Buyer Funding Budget"
+  ],
+  "uk/mortgage": [
+    "Check the end of the initial deal against the final payment date in the mortgage illustration. Include a product fee in the opening balance only when the lender adds it to the loan.",
+    "/blog/uk-mortgage-calculator",
+    "UK Mortgage Calculator: Repayments and the End of a Fixed Deal"
+  ],
+  "uk/amortization": [
+    "Match the opening balance and regular payment date with the annual statement. Look for a short first period or an overpayment before treating a difference as a rounding issue.",
+    "/blog/uk-amortization-calculator",
+    "UK Repayment Versus Interest-Only: Compare the Balance as Well as the Bill"
+  ],
+  "uk/interest-only": [
+    "Identify the capital due at maturity on the offer. Compare that figure with the current value and access date of the proposed repayment vehicle.",
+    "/blog/uk-amortization-calculator",
+    "UK Repayment Versus Interest-Only: Compare the Balance as Well as the Bill"
+  ],
+  "uk/affordability": [
+    "Take annual service charges and childcare from actual bills. Check which expenses the lender already deducted before applying a separate spending allowance.",
+    "/blog/uk-affordability-calculator",
+    "UK Affordability: Use a Budget, Not a Promised Income Multiple"
+  ],
+  "uk/income-multiples": [
+    "Break the pay figure into salary, overtime, commission and bonuses from payslips. Ask which components the lender accepted before comparing income multiples.",
+    "/blog/uk-affordability-calculator",
+    "UK Affordability: Use a Budget, Not a Promised Income Multiple"
+  ],
+  "uk/ltv": [
+    "Check the lender’s valuation alongside the sale price. Ask which value sets the product band and whether any fee added to the mortgage affects it.",
+    "/blog/uk-ltv-calculator",
+    "UK LTV Calculator: Deposit, Valuation and a Target Band"
+  ],
+  "uk/remortgage": [
+    "Obtain a redemption statement for the proposed changeover day. Check the exact end of the early repayment charge and whether the new offer remains valid then.",
+    "/blog/uk-remortgage-tool",
+    "UK Remortgage Costs: Compare Fees, ERC and the Same Remaining Term"
+  ],
+  "uk/sdlt": [
+    "Give the conveyancer the completion date, price and ownership history of each purchaser. Ask which relief or surcharge appears on the return before comparing the total.",
+    "/blog/uk-stamp-duty-calculator",
+    "England and Northern Ireland SDLT Calculator: Bands and Surcharges"
+  ],
+  "uk/lbtt": [
+    "Check the Scottish transaction return for the effective date and any Additional Dwelling Supplement. Compare the base tax and supplement on separate lines.",
+    "/tools/uk/sdlt",
+    "England / Northern Ireland SDLT"
+  ],
+  "uk/ltt": [
+    "Use the Welsh conveyancer’s completion statement and check the rate schedule in effect on the transaction date. Identify any higher residential rate before checking the total.",
+    "/tools/uk/sdlt",
+    "England / Northern Ireland SDLT"
+  ],
+  "uk/buy-to-let": [
+    "Compare the lender’s rental valuation with the signed tenancy. Ask which rent, stressed rate and interest cover test were used for the offer.",
+    "/blog/uk-buy-to-let-calculator",
+    "UK Buy-to-Let: Model Rental Coverage Without Assuming Approval"
+  ],
+  "uk/shared-ownership": [
+    "Separate the price of your share from the full market value in the lease. Use the housing provider’s current rent and service charge letters for the unowned share and common costs.",
+    "/blog/uk-affordability-calculator",
+    "UK Affordability: Use a Budget, Not a Promised Income Multiple"
+  ],
+  "uk/help-to-buy": [
+    "Request the equity loan redemption figure and check its valuation expiry. Interest payments and management fees on a statement need separate treatment from equity repayments.",
+    "/blog/uk-help-to-buy",
+    "UK First-Home Support: Help to Buy Status and Lifetime ISA Limits"
+  ],
+  "australia/mortgage": [
+    "Compare the loan contract’s repayment frequency and rate type with the debit schedule. Separate the amount actually drawn from the full approved limit.",
+    "/blog/australia-mortgage-calculator",
+    "Australia Mortgage Calculator: Repayments and Rate Changes"
+  ],
+  "australia/amortization": [
+    "Find the balance immediately after a scheduled repayment. Compare the following interest entry with the number of days covered and any offset activity in that interval.",
+    "/blog/australia-amortization-calculator",
+    "Australia Fortnightly Repayments: Count the Extra Annual Payment"
+  ],
+  "australia/frequency": [
+    "Look up the lender’s exact fortnightly debit. Check the annual total against the monthly arrangement so a larger yearly contribution is visible.",
+    "/blog/australia-amortization-calculator",
+    "Australia Fortnightly Repayments: Count the Extra Annual Payment"
+  ],
+  "australia/interest-only": [
+    "Mark the final interest-only debit and the first principal-and-interest debit on the contract. Check the remaining repayment period at that switch.",
+    "/blog/australia-mortgage-calculator",
+    "Australia Mortgage Calculator: Repayments and Rate Changes"
+  ],
+  "australia/affordability": [
+    "Review your transaction history for school fees, insurance renewals and strata levies. Put them in the household budget even when they fall outside your last pay cycle.",
+    "/blog/australia-affordability-calculator",
+    "Australia Affordability: Understand the Serviceability Buffer"
+  ],
+  "australia/dti": [
+    "Reconcile the debts in the application against your credit report. Ask how the lender treated undrawn credit limits and co-borrower liabilities.",
+    "/blog/australia-dti-ratio-calculator",
+    "Australia DTI: The High-Debt Lending Limit in Force Since February 2026"
+  ],
+  "australia/ltv": [
+    "Ask for the valuation used by the lender and compare it with the purchase contract. Check whether a capitalised premium changes the loan amount in the lender’s LVR.",
+    "/blog/australia-lmi-calculator",
+    "Australia LMI: Estimate a Quoted Premium and Check Guarantee Eligibility"
+  ],
+  "australia/lmi": [
+    "Separate the quoted insurance charge from stamp duty on the premium and any lender fee. Check whether the amount is payable upfront or added to the loan.",
+    "/blog/australia-lmi-calculator",
+    "Australia LMI: Estimate a Quoted Premium and Check Guarantee Eligibility"
+  ],
+  "australia/lmi-rate": [
+    "Get the premium and its calculation base from the same quote. If the quote includes taxes or fees, label the derived rate accordingly before using it elsewhere.",
+    "/blog/australia-lmi-calculator",
+    "Australia LMI: Estimate a Quoted Premium and Check Guarantee Eligibility"
+  ],
+  "australia/stamp-duty": [
+    "Check the contract date, property address and dutiable value on the state revenue assessment. Look for a concession applied on the notice before deducting one yourself.",
+    "/blog/australia-stamp-duty-calculator",
+    "Australia Transfer Duty: Choose the State and the Right Buyer Category"
+  ],
+  "australia/first-home": [
+    "Put the approval letter next to your settlement figures. Confirm when funds are released and distinguish a cash grant from a guarantee or duty concession.",
+    "/blog/australia-stamp-duty-calculator",
+    "Australia Transfer Duty: Choose the State and the Right Buyer Category"
+  ],
+  "australia/offset": [
+    "Match the offset account number on the bank app with the linked loan split. Use transactions across the interest period to spot days when a large transfer left the account.",
+    "/blog/australia-offset-account-calculator",
+    "Australia Offset Accounts: Estimate Interest Reduction After Fees"
+  ],
+  "australia/refinance": [
+    "Check the outgoing lender’s discharge figure, break cost and expiry date. Compare the new repayment over the remaining years and identify fees added to the balance.",
+    "/blog/australia-refinance-tool",
+    "Australia Refinance: Compare the Rate, Fees and Any Cashback Conditions"
+  ],
+  "australia/construction": [
+    "Compare the builder’s progress invoices with lender drawdowns. Interest on funds already released can start before the next construction stage is signed off.",
+    "/blog/australia-mortgage-calculator",
+    "Australia Mortgage Calculator: Repayments and Rate Changes"
+  ],
+  "newzealand/mortgage": [
+    "Identify every loan split on the bank statement. Record its balance, rate expiry and remaining years separately rather than assuming they all refix together.",
+    "/blog/nz-mortgage-calculator",
+    "New Zealand Mortgage Calculator: Table-Loan Payments and Refixing"
+  ],
+  "newzealand/repayment": [
+    "Compare the regular debit with the contract minimum. Check whether the difference is a voluntary top-up that can change at the next refix.",
+    "/blog/nz-repayment-calculator",
+    "New Zealand Repayments: Table Loan and an Interest-Only Phase"
+  ],
+  "newzealand/amortization": [
+    "Reconcile the first complete interest period on the statement before projecting the rest. A drawdown between regular payment dates can make the first debit unusual.",
+    "/blog/nz-repayment-calculator",
+    "New Zealand Repayments: Table Loan and an Interest-Only Phase"
+  ],
+  "newzealand/affordability": [
+    "Check the council rates notice and insurance renewal against take-home pay. Separate cash needed at settlement from money you intend to keep for repairs.",
+    "/blog/nz-first-home-buyer",
+    "New Zealand First-Home Support: Separate the Loan, Withdrawal and Closed Grant"
+  ],
+  "newzealand/budget": [
+    "Review a full billing cycle for rates, utilities and body corporate charges. Check which bills are annual before converting them to the same period as your pay.",
+    "/blog/nz-first-home-buyer",
+    "New Zealand First-Home Support: Separate the Loan, Withdrawal and Closed Grant"
+  ],
+  "newzealand/dti": [
+    "Ask which debts and income amounts the bank counted across all borrowers. Reconcile any retained property debt against current lending statements.",
+    "/blog/nz-dti-calculator",
+    "New Zealand DTI: A Debt Ratio, Not a Personal Borrowing Entitlement"
+  ],
+  "newzealand/ltv": [
+    "Compare the accepted security value in the approval with the contract price. Check whether other lending is secured by the same property.",
+    "/blog/nz-lvr-calculator",
+    "New Zealand LVR: Calculate Equity and Understand Bank Speed Limits"
+  ],
+  "newzealand/low-equity": [
+    "Read the pricing letter for a one-off fee or an ongoing margin. Find the review date and any valuation requirement for removing the charge.",
+    "/blog/nz-lvr-calculator",
+    "New Zealand LVR: Calculate Equity and Understand Bank Speed Limits"
+  ],
+  "newzealand/first-home": [
+    "Get the provider’s confirmed withdrawal amount and ask the solicitor when it can be released. Match it to the deposit deadline in the sale agreement.",
+    "/blog/nz-first-home-buyer",
+    "New Zealand First-Home Support: Separate the Loan, Withdrawal and Closed Grant"
+  ],
+  "newzealand/deposit": [
+    "Distinguish the deposit payable when the agreement becomes unconditional from the remaining equity due at settlement. Check release dates for each source of funds.",
+    "/blog/nz-first-home-buyer",
+    "New Zealand First-Home Support: Separate the Loan, Withdrawal and Closed Grant"
+  ],
+  "newzealand/kiwisaver-withdrawal": [
+    "Use the provider’s first-home withdrawal letter. Check for excluded balances and allow for processing before committing to a settlement date.",
+    "/blog/nz-kiwisaver-calculator",
+    "KiwiSaver First-Home Withdrawal: Confirm Eligible Funds and Retention"
+  ],
+  "newzealand/employer": [
+    "Reconcile payroll deductions with credits on the scheme statement. Check employer contribution tax and the posting period before counting a missing contribution.",
+    "/blog/nz-kiwisaver-calculator",
+    "KiwiSaver First-Home Withdrawal: Confirm Eligible Funds and Retention"
+  ],
+  "newzealand/government-contribution": [
+    "Ask the provider for the eligible member contributions recorded for the contribution year. Separate employer credits and transfers from money you paid yourself.",
+    "/blog/nz-kiwisaver-calculator",
+    "KiwiSaver First-Home Withdrawal: Confirm Eligible Funds and Retention"
+  ],
+  "newzealand/kiwisaver-growth": [
+    "Compare the annual statement’s opening and closing balances after allowing for contributions, withdrawals, fees and tax. Avoid deducting charges already included in a reported net return.",
+    "/blog/nz-kiwisaver-calculator",
+    "KiwiSaver First-Home Withdrawal: Confirm Eligible Funds and Retention"
+  ],
+  "newzealand/rental-yield": [
+    "Use the property manager’s rent ledger for the same dates as the expense statement. Separate bond receipts, vacancy and repairs before comparing yields.",
+    "/blog/nz-rental-yield-calculator",
+    "New Zealand Rental Yield: Include Vacancy and Separate Financing"
+  ],
+  "newzealand/interest-deduction": [
+    "Trace each loan drawdown to the rental expense or purchase it funded. Mark personal redraws for separate review with a tax adviser.",
+    "/blog/nz-rental-yield-calculator",
+    "New Zealand Rental Yield: Include Vacancy and Separate Financing"
+  ],
+  "newzealand/ring-fencing": [
+    "Check the prior return for deductions carried forward and confirm which properties were grouped. Reconcile the opening amount before using this year’s rental figures.",
+    "/blog/nz-rental-yield-calculator",
+    "New Zealand Rental Yield: Include Vacancy and Separate Financing"
+  ],
+  "newzealand/income-tax": [
+    "Match income summaries and tax already withheld to the income year on the return. Keep deductions separate from payments of tax.",
+    "/tools/newzealand/investment-tax",
+    "Investment Tax and Cash-Return Budget"
+  ],
+  "newzealand/property-sale": [
+    "Assemble the original purchase agreement, settlement records and sale contract. Ask which dates, use periods and exclusions matter for your particular disposal.",
+    "/tools/newzealand/investment-tax",
+    "Investment Tax and Cash-Return Budget"
+  ],
+  "newzealand/investment-tax": [
+    "Separate investment income by type on the annual tax certificate. Check the tax deducted at source before comparing gross earnings with cash received.",
+    "/blog/nz-rental-yield-calculator",
+    "New Zealand Rental Yield: Include Vacancy and Separate Financing"
+  ],
+  "newzealand/refinance": [
+    "Request a dated payout for each fixed split. Separate break charges and any cashback repayment from the interest comparison.",
+    "/blog/nz-mortgage-calculator",
+    "New Zealand Mortgage Calculator: Table-Loan Payments and Refixing"
+  ],
+  "newzealand/refix": [
+    "Compare the offered start date with the expiry of the current fix. Check that the remaining loan term on the offer agrees with your existing repayment schedule.",
+    "/blog/nz-mortgage-calculator",
+    "New Zealand Mortgage Calculator: Table-Loan Payments and Refixing"
+  ],
+  "newzealand/revolving": [
+    "Use daily closing balances across paydays and large bills. Distinguish the outstanding debt from the credit limit the bank shows as available.",
+    "/blog/nz-repayment-calculator",
+    "New Zealand Repayments: Table Loan and an Interest-Only Phase"
+  ],
+  "newzealand/consolidation": [
+    "Collect payout amounts valid on the same date for each debt. Compare their original final payment dates with the end date of the combined loan.",
+    "/blog/nz-car-loan-calculator",
+    "New Zealand Car Loans: Track the Outstanding Debt Before a Mortgage"
+  ],
+  "newzealand/car-loan": [
+    "Identify the cash price, trade-in credit, financed fees and final balloon on the disclosure. Check the last debit separately from the regular instalment.",
+    "/blog/nz-car-loan-calculator",
+    "New Zealand Car Loans: Track the Outstanding Debt Before a Mortgage"
+  ],
+  "newzealand/construction": [
+    "Reconcile each progress payment with the lender’s release date and any amount retained until completion. Check when the facility moves onto regular principal repayments.",
+    "/blog/nz-mortgage-calculator",
+    "New Zealand Mortgage Calculator: Table-Loan Payments and Refixing"
+  ],
+  "newzealand/closing-costs": [
+    "Match the solicitor’s settlement statement to payments already made. Look for council rates adjustments, registration costs and prepaid deposits before transferring the balance.",
+    "/blog/nz-first-home-buyer",
+    "New Zealand First-Home Support: Separate the Loan, Withdrawal and Closed Grant"
+  ],
+  "newzealand/healthy-home": [
+    "Pair the compliance statement with inspection records, installation receipts and dated photos. Mark missing evidence for follow-up even when the feature appears to be present.",
+    "/blog/nz-rental-yield-calculator",
+    "New Zealand Rental Yield: Include Vacancy and Separate Financing"
+  ],
+  "europe/mortgage": [
+    "On the European Standardised Information Sheet, check the currency, borrowing rate and repayment schedule. Use the separate total-cost disclosure to identify charges outside instalments.",
+    "/blog/europe-mortgage-offer",
+    "Comparing Two EU Mortgage Offers Beyond the First Monthly Payment"
+  ],
+  "europe/amortization": [
+    "Find the last instalment guaranteed at the initial rate. Compare the balance at that date with the repayment table before projecting later payments.",
+    "/blog/europe-mortgage-offer",
+    "Comparing Two EU Mortgage Offers Beyond the First Monthly Payment"
+  ],
+  "europe/affordability": [
+    "Translate the recurring payment into your income currency on the same date as any other debt. Track unavoidable local charges separately from the instalment.",
+    "/blog/europe-mortgage-offer",
+    "Comparing Two EU Mortgage Offers Beyond the First Monthly Payment"
+  ],
+  "europe/dti": [
+    "Check whether the lender uses gross or disposable income and which debt payments it accepts. Reconcile the periods and currencies before dividing one amount by the other.",
+    "/blog/europe-mortgage-offer",
+    "Comparing Two EU Mortgage Offers Beyond the First Monthly Payment"
+  ],
+  "europe/country-comparison": [
+    "Obtain a local fee breakdown for each property. Match registration, legal costs and transaction taxes by purpose so bundled charges are counted once.",
+    "/blog/europe-mortgage-offer",
+    "Comparing Two EU Mortgage Offers Beyond the First Monthly Payment"
+  ],
+  "europe/nonresident": [
+    "Check the residence classification in the offer and ask which proof of income and translated documents are needed. Separate the required equity from legal and translation costs.",
+    "/blog/europe-mortgage-offer",
+    "Comparing Two EU Mortgage Offers Beyond the First Monthly Payment"
+  ],
+  "europe/notary-costs": [
+    "Ask for an itemised completion estimate. Separate professional fees from registration charges and tax collected by the notary on behalf of an authority.",
+    "/blog/europe-mortgage-offer",
+    "Comparing Two EU Mortgage Offers Beyond the First Monthly Payment"
+  ],
+  "europe/property-tax": [
+    "Read the local tax notice for the assessed base, ownership period and billing year. The property’s asking price may not be the value used on the assessment.",
+    "/blog/europe-mortgage-offer",
+    "Comparing Two EU Mortgage Offers Beyond the First Monthly Payment"
+  ],
+  "europe/currency": [
+    "Compare the amount delivered in the settlement currency after transfer fees. Check the quote expiry and whether the exchange rate is fixed through completion.",
+    "/blog/europe-mortgage-offer",
+    "Comparing Two EU Mortgage Offers Beyond the First Monthly Payment"
+  ],
+  "europe/euribor": [
+    "Read the exact index tenor, observation date and margin on the offer. Check for a floor or cap before comparing your result with a reset notice.",
+    "/blog/europe-mortgage-offer",
+    "Comparing Two EU Mortgage Offers Beyond the First Monthly Payment"
+  ],
+  "india/mortgage": [
+    "Compare the sanctioned amount with the amount actually disbursed. Use the interest rate and start date on the repayment schedule for the portion already released.",
+    "/blog/india-emi-reset",
+    "How a Rate Reset Changes an Indian Home Loan EMI"
+  ],
+  "india/emi": [
+    "Check the first full EMI against the repayment calendar. A pre-EMI debit during staged disbursement may cover interest alone.",
+    "/blog/india-emi-reset",
+    "How a Rate Reset Changes an Indian Home Loan EMI"
+  ],
+  "india/amortization": [
+    "Match the closing principal on the statement to the next month’s opening balance. Identify part-payments by their credit dates before counting interest saved.",
+    "/blog/india-emi-reset",
+    "How a Rate Reset Changes an Indian Home Loan EMI"
+  ],
+  "india/refinance": [
+    "Ask for a foreclosure statement valid on the proposed transfer day. Reconcile processing, valuation and release charges with the new lender’s Key Facts Statement.",
+    "/blog/india-emi-reset",
+    "How a Rate Reset Changes an Indian Home Loan EMI"
+  ],
+  "india/floating-fixed": [
+    "Find the next benchmark reset on the floating offer and any conversion charge on the fixed offer. Compare both over the period for which the quoted terms hold.",
+    "/blog/india-emi-reset",
+    "How a Rate Reset Changes an Indian Home Loan EMI"
+  ],
+  "india/loan-eligibility": [
+    "Reconcile salary slips with bank credits and the income used on the sanction worksheet. Check whether irregular incentives were excluded.",
+    "/tools/india/foir",
+    "Fixed Obligations to Income Ratio"
+  ],
+  "india/joint-loan": [
+    "List each applicant’s accepted income and obligations. Where both statements show the same joint EMI, ask the lender how it allocated that commitment.",
+    "/tools/india/loan-eligibility",
+    "Home-Loan Budget and FOIR Scenario"
+  ],
+  "india/foir": [
+    "Compare the lender’s fixed obligations list with loan statements and salary deductions. Ask how a debt about to close will be treated.",
+    "/tools/india/loan-eligibility",
+    "Home-Loan Budget and FOIR Scenario"
+  ],
+  "india/lap": [
+    "Check which valuation the lender accepted for the mortgaged property. Compare the security-based limit with the amount supported by income before relying on the sanction.",
+    "/tools/india/loan-eligibility",
+    "Home-Loan Budget and FOIR Scenario"
+  ],
+  "india/nri-loan": [
+    "Match foreign salary credits with the conversion rate and date the lender used. Check deductions for exchange risk and overseas commitments on the assessment.",
+    "/tools/india/nre-nro",
+    "NRE / NRO Deposit Quote Budget"
+  ],
+  "india/car-loan": [
+    "Ask for the on-road invoice and financing schedule. Separate the trade-in credit and dealer discount from the down payment, and identify any final lump sum.",
+    "/tools/india/emi",
+    "India Loan EMI Calculator"
+  ],
+  "india/education-loan": [
+    "Read the moratorium clause and check when accrued interest is added to principal. Reconcile staged tuition disbursements with the balance at the first EMI.",
+    "/tools/india/emi",
+    "India Loan EMI Calculator"
+  ],
+  "india/gold-loan": [
+    "Check the lender’s valuation receipt for net eligible weight, purity and the price date. Keep stones and making charges out of the metal value.",
+    "/tools/india/loan-eligibility",
+    "Home-Loan Budget and FOIR Scenario"
+  ],
+  "india/construction": [
+    "Match each tranche on the disbursement statement to the builder demand letter. Check the date full EMIs start and how the lender bills interest before then.",
+    "/blog/india-emi-reset",
+    "How a Rate Reset Changes an Indian Home Loan EMI"
+  ],
+  "india/stamp-duty": [
+    "Compare the registered consideration with the guidance value on the local assessment. Check the separate registration charge before calculating cash due.",
+    "/tools/india/city-price",
+    "City Property Quote × Area Budget"
+  ],
+  "india/gst": [
+    "Read the builder’s tax invoice alongside the sale agreement and completion documents. Confirm the taxable components and whether the quoted price already includes GST.",
+    "/tools/india/stamp-duty",
+    "Stamp Duty and Registration Quote Budget"
+  ],
+  "india/tds": [
+    "Verify the seller’s residency and the payment dates against the deed and challans. Ask which withholding provision applies before making the next transfer.",
+    "/tools/india/stamp-duty",
+    "Stamp Duty and Registration Quote Budget"
+  ],
+  "india/capital-gains": [
+    "Match the acquisition deed, improvement invoices and transfer expenses to the ownership share sold. Confirm the treatment for the disposal date before claiming relief.",
+    "/tools/india/income-tax",
+    "2026–27 Ordinary Resident Income Tax"
+  ],
+  "india/income-tax": [
+    "Check the assessment year and chosen regime against Form 16 and the return. Reconcile tax already deducted separately from the calculation of taxable income.",
+    "/tools/india/section-24b",
+    "Confirmed Home-Loan Interest Deduction Scenario"
+  ],
+  "india/section-80c": [
+    "Separate principal paid from interest on the annual loan certificate. Check other eligible contributions already counted in payroll before adding the housing amount.",
+    "/tools/india/section-24b",
+    "Confirmed Home-Loan Interest Deduction Scenario"
+  ],
+  "india/section-24b": [
+    "Find the interest component on the lender certificate and verify completion date, occupation status and ownership share. Confirm the applicable tax regime before using a deduction.",
+    "/tools/india/section-80c",
+    "Confirmed Savings / Principal Deduction Scenario"
+  ],
+  "india/ppf": [
+    "Compare the passbook credit date with the date you initiated each transfer. Check the official rate for each period rather than extending one quarter across the entire account history.",
+    "/tools/india/epf",
+    "EPF Actual-Credit Projection"
+  ],
+  "india/sip": [
+    "Reconcile each bank debit with units allotted on the fund statement. Separate contributions from investment gains and check the valuation date used for the closing amount.",
+    "/tools/india/nps",
+    "NPS Corpus and Annuity Quote Scenario"
+  ],
+  "india/nps": [
+    "Check pension account transactions against employer payroll entries. Separate contributions, market value and the amount available for annuity purchase on the exit statement.",
+    "/tools/india/epf",
+    "EPF Actual-Credit Projection"
+  ],
+  "india/epf": [
+    "Match wage months on the payslip with credit months in the passbook. Separate employee, employer and pension allocations before reconciling the balance.",
+    "/tools/india/ppf",
+    "PPF Deposit Timing Projection"
+  ],
+  "india/nre-nro": [
+    "Identify the account type on the deposit advice. Separate gross interest from tax withheld and ask the bank for the documents required to remit the proceeds.",
+    "/tools/india/currency",
+    "Foreign Currency to INR Quote Budget"
+  ],
+  "india/currency": [
+    "Compare the rupees credited on the remittance advice with the actual foreign currency debited. Include separately billed transfer charges when working out the effective rate.",
+    "/tools/india/nri-loan",
+    "NRI Home-Loan INR Budget"
+  ],
+  "india/city-price": [
+    "Check whether the sale agreement quotes carpet or built-up area. Convert comparable transactions to the same area definition and remove separately priced parking.",
+    "/tools/india/stamp-duty",
+    "Stamp Duty and Registration Quote Budget"
+  ],
+  "india/pmay-screen": [
+    "Match the scheme component, household details and property records to the application acknowledgement. Check the lender’s written eligibility decision before budgeting support.",
+    "/tools/india/pmay-subsidy",
+    "Actual PMAY Credit and EMI Recast"
+  ],
+  "india/pmay-subsidy": [
+    "Reconcile the sanction letter with the credit actually posted to your loan. Check the revised outstanding principal and EMI schedule before assuming the subsidy has reduced your debit.",
+    "/tools/india/pmay-screen",
+    "PMAY-U 2.0 ISS Numerical Screen"
+  ]
+}

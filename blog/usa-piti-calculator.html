@@ -385,7 +385,7 @@
   </style>
 
   <!-- Structured Data: Article -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "US PITI Calculator: Separate the Mortgage Payment from the Housing Budget", "description": "Calculate principal, interest, property tax and homeowners insurance, with PMI and HOA shown separately. Understand escrow changes and omitted costs.", "image": "https://mortgageproglobal.com/images/og-home.jpg", "author": {"@type": "Organization", "name": "REO Technologies", "url": "https://mortgageproglobal.com/about"}, "publisher": {"@type": "Organization", "name": "REO Technologies", "logo": {"@type": "ImageObject", "url": "https://mortgageproglobal.com/images/logo.svg"}}, "dateModified": "2026-10-26", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mortgageproglobal.com/blog/usa-piti-calculator"}, "accountablePerson": {"@type": "Person", "name": "Abdul Raheem", "url": "https://mortgageproglobal.com/authors/abdul-raheem"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "US PITI Calculator: Separate the Mortgage Payment from the Housing Budget", "description": "Calculate principal, interest, property tax and homeowners insurance, with PMI and HOA shown separately. Understand escrow changes and omitted costs.", "image": "https://mortgageproglobal.com/images/og-home.jpg", "author": {"@type": "Organization", "name": "REO Technologies", "url": "https://mortgageproglobal.com/about"}, "publisher": {"@type": "Organization", "name": "REO Technologies", "logo": {"@type": "ImageObject", "url": "https://mortgageproglobal.com/images/logo.svg"}}, "dateModified": "2026-12-15", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mortgageproglobal.com/blog/usa-piti-calculator"}, "accountablePerson": {"@type": "Person", "name": "Abdul Raheem", "url": "https://mortgageproglobal.com/authors/abdul-raheem"}}</script>
 
   <!-- Structured Data: BreadcrumbList -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mortgageproglobal.com"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mortgageproglobal.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "US PITI Calculator: Separate the Mortgage Payment from the Housing Budget", "item": "https://mortgageproglobal.com/blog/usa-piti-calculator"}]}</script>
@@ -430,6 +430,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/us-blog-calculators.js?v=194bde48c11d" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 </head>
 
 <body>
@@ -511,10 +513,12 @@
         <div class="main-content">
 
           <article class="article-container">
-<header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-10-26">October 26, 2026</time></span></div></header>
+<header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-12-15">December 15, 2026</time></span></div></header>
 <div class="article-content">
 <p>A fixed mortgage rate does not freeze the whole cost of owning a home. The loan's principal-and-interest payment may stay steady while property taxes or insurance premiums rise. That is why it helps to keep the components separate before adding them back into a monthly budget.</p>
 <p>PITI means <strong>principal, interest, taxes and insurance</strong>. This calculator shows those four components first, then adds any mortgage insurance and HOA dues in a separate total. It avoids calling every housing charge escrow or PITI.</p>
+<h2>Find the payment collected by the servicer</h2>
+<p>Read the Projected Payments table on the Loan Estimate. Start with principal and interest. Separate mortgage insurance from the estimated escrow line. Then look at the list of taxes and assessments outside escrow. If you add the entire escrow debit and the bills it pays, the budget counts the same cost twice.</p>
 <section class="us-calc" data-us-calculator="piti" aria-labelledby="us-calculator-title">
 <h2 id="us-calculator-title">Build a monthly housing budget</h2>
 <p>Enter your current figures, then press Calculate estimate. These inputs are processed locally by this calculator and are not submitted by it. Estimates are not loan offers or approval decisions.</p>
@@ -543,35 +547,21 @@
 <label for="us-hoa">Monthly HOA dues (USD)
 <input id="us-hoa" name="hoa" type="number" required value="0" min="0" max="100000000" step="any">
 </label>
-</div><div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
-<div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript to calculate. The worked example below remains available without it.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive tool needs JavaScript. You can still read the assumptions, tables and sources below.</p></noscript>
+</div><div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
+<div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript to calculate. The guide below remains available without it.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
+<noscript><p>The interactive tool needs JavaScript. You can still read the guide and sources below.</p></noscript>
 </section>
-<h2>Work through the full monthly picture</h2>
-<p>Use a $412,500 price, $41,250 down, 7.32% fixed interest and a 30-year term. Here the loan is $371,250. The rate is an illustrative use of the dated benchmark in our <a href="/blog/usa-mortgage-calculator">mortgage guide</a>, not an individual quote.</p>
-<p>The tax assumption is 1.5% of price, or $6,187.50 annually. Homeowners insurance is assumed to be $1,740 annually. These are sample budget entries, not local tax data or coverage quotes. PMI is an assumed 0.45% of starting principal annually; replace it with a lender's quote.</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Component</th><th scope="col">Monthly amount</th></tr></thead><tbody><tr><td>Principal and interest</td><td>$2,550.23</td></tr><tr><td>Property tax, $6,187.50 ÷ 12</td><td>$515.63</td></tr><tr><td>Homeowners insurance, $1,740 ÷ 12</td><td>$145.00</td></tr><tr><td><strong>PITI subtotal, using unrounded inputs</strong></td><td><strong>$3,210.85</strong></td></tr><tr><td>Assumed monthly PMI</td><td>$139.22</td></tr><tr><td>HOA dues</td><td>$0.00</td></tr><tr><td><strong>Housing total including PMI and HOA</strong></td><td><strong>$3,350.07</strong></td></tr></tbody></table></div>
-<p>Individual rows are rounded for display, so adding displayed cents can differ by one cent from a total calculated before rounding. Enter an actual tax bill or assessor estimate and an insurance quote whenever possible. A national average cannot tell you what that particular property will cost to insure.</p>
-<h2>Escrow is a payment arrangement, not an extra tax</h2>
 <p>An escrow account lets a servicer collect money toward bills such as property tax and insurance and pay them when due. Those costs still belong in your budget if you pay them directly. HOA dues commonly go directly to the association rather than through mortgage escrow.</p>
 <p>Whether escrow is required or can be waived depends on the loan, lender and applicable rules. Do not assume every VA loan must have it or that every conventional loan with a particular deposit can avoid it. The <a href="https://www.consumerfinance.gov/owning-a-home/loan-estimate/">CFPB Loan Estimate explainer</a> tells you to check both the Estimated Total Monthly Payment and taxes, insurance or assessments that are not escrowed.</p>
-<h2>Why the payment can change after closing</h2>
-<p>A tax increase, a higher insurance renewal, an escrow shortage or an adjustment to an escrow cushion may change what you send to the servicer. A fixed note rate does not prevent those changes. Read the annual escrow analysis rather than assuming the increase is new loan interest.</p>
+<h2>What changed on the annual escrow statement?</h2>
+<p>Put the tax disbursement, insurance renewal and projected balance from the new analysis next to last year’s figures. Separate next year’s recurring collection from the temporary repayment of a past shortage. Ask the servicer when that temporary component ends.</p>
 <p>A seller's tax bill can also be a poor estimate for the buyer. Local reassessment rules, exemptions, assessment caps and new construction treatment vary. A sale does not trigger the same tax change everywhere. Ask the assessor what the tax estimate should be for your planned ownership and occupancy.</p>
-<p>Insurance needs similar care. Check coverage, deductible, flood or wind exposure, and any separately required policy. The calculator's insurance field should include the annual property-insurance costs you want in that budget; it cannot determine which policies the property needs.</p>
-<h2>What is still outside the total?</h2>
+<p>Insurance needs similar care. Check coverage, deductible, flood or wind exposure, and any separately required policy. The calculator's insurance field should include the annual property-insurance costs you want in that budget. It cannot determine which policies the property needs.</p>
 <p>Maintenance, utilities, repairs, moving costs and a reserve for special assessments are not included unless you budget them separately. Closing costs and initial escrow deposits are also not ongoing monthly PITI. The reserve you fund at closing and the bills it later pays must not be mistaken for two separate annual taxes.</p>
 <p>For an FHA loan, use the applicable MIP rather than a conventional PMI guess. For a VA loan, do not add PMI that the program does not require. Use the <a href="/blog/usa-fha-loan-calculator">FHA</a> and <a href="/blog/usa-va-loan-calculator">VA</a> guides to identify those loan-specific charges first.</p>
-<h2>Questions readers often ask</h2>
-<h3>Does PITI include PMI?</h3>
-<p>The four-letter subtotal here does not. Mortgage insurance is shown separately, then included in the broader housing total. Other lenders or tools may use a broader label, so inspect the components before comparing totals.</p>
-<h3>Should I enter an HOA amount even if it is not on my mortgage statement?</h3>
-<p>Yes, if you owe it and want the full housing budget. Paying a bill outside the mortgage statement does not make it optional.</p>
-<h3>Does a smaller total always mean a cheaper loan?</h3>
-<p>No. Compare rate structure, term, fees and the expected balance when you plan to sell or refinance. Tax and insurance assumptions must also match before the totals are comparable.</p>
-<h2>Related guides</h2>
-<p><a href="/blog/usa-mortgage-calculator">Mortgage payment</a> · <a href="/blog/usa-affordability-calculator">Affordability</a> · <a href="/blog/usa-dti-calculator">DTI</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Purchase prices, taxes, insurance and PMI examples are assumptions unless explicitly attributed. This educational guide is not a lender quote, approval, or personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/usa/piti">Open PITI Calculator</a></li><li><a href="/blog/usa-down-payment-calculator">US Down Payment Calculator: Compare Cash, PMI and Monthly Payments</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 

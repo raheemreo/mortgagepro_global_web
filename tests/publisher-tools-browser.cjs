@@ -16,9 +16,16 @@ const countries={usa:['us','USMortgageTools'],canada:['canada','CanadaMortgageTo
     const values={...fixtures[country][c.id],...(country==='usa'&&c.id==='tax-deduction'?{standard:16100,saltLimit:40400}:{})};
     for(const f of c.fields){const e=form.locator('[name="'+f.key+'"]');if(f.type==='select')await e.selectOption(String(values[f.key]));else await e.fill(String(values[f.key]));}
     assert.equal(await panel.isVisible(),false);assert.equal(await p.evaluate(()=>__calls),0,'typing calculation');await form.locator('[type=submit]').click();await out.locator('dl').waitFor();assert.equal(await p.evaluate(()=>__calls),1);assert.doesNotMatch(await out.innerText(),/NaN|Infinity/);
+    const compare=p.locator('.compare-results');
+    await compare.getByRole('button',{name:'Keep for comparison'}).click({timeout:5000});
+    const kept=await compare.locator('tbody td').first().textContent();
+    assert.equal(kept,await out.locator('dl dd').first().textContent());
+    await form.locator('[type=submit]').click();
+    assert.equal(await compare.locator('thead th').count(),3);
+    assert.equal(await compare.locator('tbody tr').first().locator('td').last().textContent(),kept);
     for(const d of await out.locator('details').all())await d.evaluate(e=>e.open=true);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,country+'/'+c.id+' overflow '+width);
-    await form.locator('input').first().fill('');assert.equal(await panel.isVisible(),false);await form.locator('[type=submit]').click();assert.equal(await p.evaluate(()=>__calls),1);assert.equal(await panel.isVisible(),false);
-    await form.locator('[type=reset]').click();assert.equal(await panel.isVisible(),false);assert.equal(await out.locator('dl').count(),0);for(const f of c.fields)assert.equal(await form.locator('[name="'+f.key+'"]').inputValue(),String(C.defaults(c.id)[f.key]));assert.deepEqual(errors,[],country+'/'+c.id);await p.close();count++;
+    await form.locator('input').first().fill('');assert.equal(await compare.locator('thead th').count(),2);assert.equal(await panel.isVisible(),false);await form.locator('[type=submit]').click();assert.equal(await p.evaluate(()=>__calls),2);assert.equal(await panel.isVisible(),false);
+    await form.locator('[type=reset]').click();assert.equal(await compare.locator('table').count(),0);assert.equal(await panel.isVisible(),false);assert.equal(await out.locator('dl').count(),0);for(const f of c.fields)assert.equal(await form.locator('[name="'+f.key+'"]').inputValue(),String(C.defaults(c.id)[f.key]));assert.deepEqual(errors,[],country+'/'+c.id);await p.close();count++;
    }console.log('Passed '+country+' at '+width+'px; cumulative '+count);
   }
   const p=await context.newPage();await p.goto(base+'/privacy-settings');assert.equal(await p.evaluate(()=>adsbygoogle.pauseAdRequests),1);assert.equal(await p.locator('meta[name=mpg-ad-eligible]').getAttribute('content'),'false');assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await p.close();await context.close();

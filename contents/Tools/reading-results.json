@@ -1,818 +1,546 @@
 {
   "usa/piti": [
     "Why is my lender’s monthly debit higher?",
-    "A payment notice may combine an escrow shortage with the amount needed for next year’s bills. Reconcile the regular tax and insurance amounts first. Check the shortage repayment separately so it does not become a permanent annual expense in your budget.",
-    "tax",
-    1.65
+    "A payment notice may combine an escrow shortage with the amount needed for next year’s bills. Reconcile the regular tax and insurance amounts first. Check the shortage repayment separately so it does not become a permanent annual expense in your budget."
   ],
   "usa/amortization": [
     "How can I tell if my extra payment reached principal?",
-    "Compare the balance immediately after the scheduled payment with the next statement. A later due date alone does not tell you where the money went. Ask the servicer how to designate the extra amount and verify the principal credit.",
-    "extra",
-    275
+    "Compare the balance immediately after the scheduled payment with the next statement. A later due date alone does not tell you where the money went. Ask the servicer how to designate the extra amount and verify the principal credit."
   ],
   "usa/term-comparison": [
     "Why compare at one rate first?",
-    "Using the same rate isolates the cost of stretching the term. Then price each term with its own written quote. If you expect to move, compare outstanding balances on your likely sale date instead of adding decades of payments you may never make.",
-    "rate",
-    6
+    "Using the same rate isolates the cost of stretching the term. Then price each term with its own written quote. If you expect to move, compare outstanding balances on your likely sale date instead of adding decades of payments you may never make."
   ],
   "usa/dti": [
     "Which monthly figure belongs here for a credit card?",
-    "Separate the documented required payment from the amount you voluntarily pay to clear the card faster. Confirm the qualifying amount with the lender. Keep the higher payment in the household budget if that is what you intend to send.",
-    "debts",
-    1250
+    "Separate the documented required payment from the amount you voluntarily pay to clear the card faster. Confirm the qualifying amount with the lender. Keep the higher payment in the household budget if that is what you intend to send."
   ],
   "usa/affordability": [
     "Why did paying off debt barely change the price range?",
-    "A housing-only constraint can still bind after a car payment disappears. Compare the housing allowance with the total-debt allowance. If taxes and insurance rise at a more expensive address, rerun the search with those updated costs.",
-    "debts",
-    1050
+    "A housing-only constraint can still bind after a car payment disappears. Compare the housing allowance with the total-debt allowance. If taxes and insurance rise at a more expensive address, rerun the search with those updated costs."
   ],
   "usa/down-payment": [
     "Should every dollar in savings count toward the deposit?",
-    "Start with cash you can actually transfer. Subtract the closing estimate, moving expenses and the reserve you want after receiving the keys. A shorter wait to reach a target can be misleading if the same money must cover all four.",
-    "saved",
-    40000
+    "Start with cash you can actually transfer. Subtract the closing estimate, moving expenses and the reserve you want after receiving the keys. A shorter wait to reach a target can be misleading if the same money must cover all four."
   ],
   "usa/auto-loan": [
     "How should I treat a trade with an outstanding loan?",
-    "Ask the dealer for separate lines showing the allowance and payoff. A large allowance can leave very little equity. If the old debt exceeds the offer, reconcile the extra amount financed on the contract before comparing monthly bills.",
-    "trade",
-    4500
+    "Ask the dealer for separate lines showing the allowance and payoff. A large allowance can leave very little equity. If the old debt exceeds the offer, reconcile the extra amount financed on the contract before comparing monthly bills."
   ],
   "usa/refinance": [
     "Does a lower payment mean the refinance pays for itself?",
-    "Extending the repayment period can cut the debit even when the new balance is higher. Compare both payoff figures at a realistic move date. Include fees paid in cash and avoid adding financed fees twice.",
-    "costs",
-    8500
+    "Extending the repayment period can cut the debit even when the new balance is higher. Compare both payoff figures at a realistic move date. Include fees paid in cash and avoid adding financed fees twice."
   ],
   "usa/fha": [
     "Why does the financed amount exceed the purchase price less cash down?",
-    "Look for the upfront insurance premium on the loan estimate. If it is financed, interest accrues on a larger opening balance. Check the separate recurring premium and its duration on the lender schedule before relying on a long-term total.",
-    "down",
-    10
+    "Look for the upfront insurance premium on the loan estimate. If it is financed, interest accrues on a larger opening balance. Check the separate recurring premium and its duration on the lender schedule before relying on a long-term total."
   ],
   "usa/va": [
     "How do I reconcile the funding fee with my quote?",
-    "Match the use category and any documented exemption to the lender worksheet before comparing payments. If the fee is included in the loan, it changes principal. If paid upfront, reserve the cash on the closing statement.",
-    "down",
-    5
+    "Match the use category and any documented exemption to the lender worksheet before comparing payments. If the fee is included in the loan, it changes principal. If paid upfront, reserve the cash on the closing statement."
   ],
   "usa/usda": [
     "Can the guarantee charge explain a payment mismatch?",
-    "Check whether the lender added an upfront charge to principal and how it calculated the recurring fee. A first-year estimate may differ from a later bill. Use the lender schedule for future periods and verify program eligibility separately.",
-    "rate",
-    5.9
+    "Check whether the lender added an upfront charge to principal and how it calculated the recurring fee. A first-year estimate may differ from a later bill. Use the lender schedule for future periods and verify program eligibility separately."
   ],
   "usa/jumbo": [
     "Which number should I compare with the local loan limit?",
-    "Start with the amount borrowed after the down payment. A costly property can still have a smaller loan. Confirm the applicable year, property location and number of units before choosing a limit for the comparison.",
-    "price",
-    1400000
+    "Start with the amount borrowed after the down payment. A costly property can still have a smaller loan. Confirm the applicable year, property location and number of units before choosing a limit for the comparison."
   ],
   "usa/arm": [
     "What happens if the index jumps before my first reset?",
-    "Read the first adjustment cap separately from the lifetime cap. Apply the contract’s index and margin at the stated observation date. A first payment that looks manageable does not tell you how far subsequent resets could go.",
-    "adjusted",
-    9
+    "Read the first adjustment cap separately from the lifetime cap. Apply the contract’s index and margin at the stated observation date. A first payment that looks manageable does not tell you how far subsequent resets could go."
   ],
   "usa/construction": [
     "Why does a draw schedule matter before move-in?",
-    "Interest depends on how much has actually been advanced. A large foundation invoice at the beginning changes carrying costs more than a final invoice of equal size. Request a month-by-month draw estimate alongside the permanent financing quote.",
-    "build",
-    350000
+    "Interest depends on how much has actually been advanced. A large foundation invoice at the beginning changes carrying costs more than a final invoice of equal size. Request a month-by-month draw estimate alongside the permanent financing quote."
   ],
   "usa/piggyback": [
     "What belongs in a fair comparison with mortgage insurance?",
-    "Add the payments on both liens and any separate closing expenses. Compare those costs through the date you expect insurance to end on the alternative loan. Check whether the second lien can reset or has a balloon balance.",
-    "secondRate",
-    10
+    "Add the payments on both liens and any separate closing expenses. Compare those costs through the date you expect insurance to end on the alternative loan. Check whether the second lien can reset or has a balloon balance."
   ],
   "usa/down-payment-assistance": [
     "Will the award still matter when I sell?",
-    "Read the repayment clause for sale, refinancing and moving out. Cash that reduces today’s closing bill could reduce your later proceeds. Put any amount still owed on a sale worksheet before comparing the offer with an outright grant.",
-    "assistance",
-    18000
+    "Read the repayment clause for sale, refinancing and moving out. Cash that reduces today’s closing bill could reduce your later proceeds. Put any amount still owed on a sale worksheet before comparing the offer with an outright grant."
   ],
   "usa/pmi": [
     "Why could an insurance estimate fall to zero?",
-    "Check the starting loan relative to property value and the product selected. A conventional low-balance scenario may need no monthly premium here. For a loan already in force, obtain the servicer’s cancellation requirements and date in writing.",
-    "down",
-    10
+    "Check the starting loan relative to property value and the product selected. A conventional low-balance scenario may need no monthly premium here. For a loan already in force, obtain the servicer’s cancellation requirements and date in writing."
   ],
   "usa/property-tax": [
     "Can I copy the seller’s last tax bill?",
-    "Check the assessed value and exemptions on the parcel record. A change in ownership can change those inputs. Use a post-purchase assessment estimate where available and confirm whether special assessments are billed separately.",
-    "exemption",
-    50000
+    "Check the assessed value and exemptions on the parcel record. A change in ownership can change those inputs. Use a post-purchase assessment estimate where available and confirm whether special assessments are billed separately."
   ],
   "usa/closing-costs": [
     "Why did a closing date change the amount due?",
-    "Prepaid interest can move with the funding date. Compare the per-day charge and number of days first, then reconcile escrow deposits and lender credits separately. An earlier transfer to the settlement agent should appear as a credit only once.",
-    "days",
-    25
+    "Prepaid interest can move with the funding date. Compare the per-day charge and number of days first, then reconcile escrow deposits and lender credits separately. An earlier transfer to the settlement agent should appear as a credit only once."
   ],
   "usa/hoa": [
     "How should I budget for a special assessment?",
-    "Keep the regular dues on their own line. Ask for the outstanding assessment and due dates, then add the installments to the months affected. Check the association budget for utilities already included in dues.",
-    "hoa",
-    650
+    "Keep the regular dues on their own line. Ask for the outstanding assessment and due dates, then add the installments to the months affected. Check the association budget for utilities already included in dues."
   ],
   "usa/homeowner-insurance": [
     "Is the insured amount the same as the purchase price?",
-    "A sale price includes land. Check the dwelling replacement estimate and the deductible on the declarations page. Compare quotes with similar limits and exclusions before treating the lower annual premium as a saving.",
-    "annualPremium",
-    2300
+    "A sale price includes land. Check the dwelling replacement estimate and the deductible on the declarations page. Compare quotes with similar limits and exclusions before treating the lower annual premium as a saving."
   ],
   "usa/ho6": [
     "Where does the condominium association’s insurance stop?",
-    "Read the master policy alongside the unit policy. Identify responsibility for interior finishes, personal belongings and any share of an association deductible. A contents limit alone cannot establish whether those gaps are covered.",
-    "contents",
-    75000
+    "Read the master policy alongside the unit policy. Identify responsibility for interior finishes, personal belongings and any share of an association deductible. A contents limit alone cannot establish whether those gaps are covered."
   ],
   "usa/hurricane": [
     "Why can a small percentage require a large cash reserve?",
-    "Find the exact insured amount that the policy uses as its deductible base. Check which named events trigger the percentage. Compare the resulting dollar exposure with accessible savings rather than the annual insurance premium.",
-    "deductible",
-    5
+    "Find the exact insured amount that the policy uses as its deductible base. Check which named events trigger the percentage. Compare the resulting dollar exposure with accessible savings rather than the annual insurance premium."
   ],
   "usa/flood": [
     "Can I combine building and contents cover in one figure?",
-    "Check their limits and deductibles separately on the quote. The cost of replacing possessions and repairing the structure can fall under different provisions. Ask for the effective date if coverage must be active at closing.",
-    "annualPremium",
-    1800
+    "Check their limits and deductibles separately on the quote. The cost of replacing possessions and repairing the structure can fall under different provisions. Ask for the effective date if coverage must be active at closing."
   ],
   "usa/credit-score": [
     "Does a better score guarantee the second quote?",
-    "Use two actual estimates with the same lock period, points and loan size. A difference between quotes can come from fees or timing as well as borrower information. This comparison prices the rates you supply.",
-    "comparisonRate",
-    7.3
+    "Use two actual estimates with the same lock period, points and loan size. A difference between quotes can come from fees or timing as well as borrower information. This comparison prices the rates you supply."
   ],
   "usa/debt-payoff": [
     "What if I cannot keep paying extra every month?",
-    "Run the plan again with only the amount left in a tight month. Check which balance remains when a promotional rate expires. A plan that needs a perfect month every month can understate both time and interest.",
-    "extra",
-    425
+    "Run the plan again with only the amount left in a tight month. Check which balance remains when a promotional rate expires. A plan that needs a perfect month every month can understate both time and interest."
   ],
   "usa/heloc": [
     "Which bill should I budget for after the draw period?",
-    "Compare the early debit with the amount due once principal repayment begins. Check the outstanding draw, remaining term and rate adjustment language on the agreement. Unused credit is different from money already borrowed.",
-    "rate",
-    10
+    "Compare the early debit with the amount due once principal repayment begins. Check the outstanding draw, remaining term and rate adjustment language on the agreement. Unused credit is different from money already borrowed."
   ],
   "usa/home-equity": [
     "Why is available borrowing smaller than my equity?",
-    "Subtracting the existing mortgage from the valuation measures equity. A combined loan limit leaves some of that equity untouched. Include other liens and confirm the appraisal before treating the modeled headroom as usable cash.",
-    "balance",
-    330000
+    "Subtracting the existing mortgage from the valuation measures equity. A combined loan limit leaves some of that equity untouched. Include other liens and confirm the appraisal before treating the modeled headroom as usable cash."
   ],
   "usa/student-dti": [
     "What if my student loan statement shows a temporary zero?",
-    "Ask the mortgage lender which monthly obligation it will use and keep the supporting document. Separately check the expected payment when the pause ends. Avoid including the student amount again within other debts.",
-    "student",
-    950
+    "Ask the mortgage lender which monthly obligation it will use and keep the supporting document. Separately check the expected payment when the pause ends. Avoid including the student amount again within other debts."
   ],
   "usa/rent-vs-buy": [
     "How soon would a move change the decision?",
-    "A shorter stay gives purchase and sale expenses fewer years to spread over. Rerun with flat home prices and check the funds a renter could have invested. Use comparable homes, including parking and maintenance.",
-    "hold",
-    3
+    "A shorter stay gives purchase and sale expenses fewer years to spread over. Rerun with flat home prices and check the funds a renter could have invested. Use comparable homes, including parking and maintenance."
   ],
   "usa/moving": [
     "How much could a delayed handover cost?",
-    "Get separate prices for temporary storage, a second delivery and any overnight stay. Put known charges into the estimate before adding a contingency. A percentage buffer alone may miss a minimum monthly storage charge.",
-    "storage",
-    625
+    "Get separate prices for temporary storage, a second delivery and any overnight stay. Put known charges into the estimate before adding a contingency. A percentage buffer alone may miss a minimum monthly storage charge."
   ],
   "usa/tax-deduction": [
     "Which deduction actually changes the comparison?",
-    "Compare total eligible itemized deductions with the alternative standard deduction. Only the excess drives this simplified incremental estimate. The example assumes a single filer using 2025 reference figures and qualifying debt. Replace the limits for your own filing year and circumstances.",
-    "charity",
-    5000
+    "Compare total eligible itemized deductions with the alternative standard deduction. Only the excess drives this simplified incremental estimate. The example assumes a single filer using 2025 reference figures and qualifying debt. Replace the limits for your own filing year and circumstances."
   ],
   "usa/rental-yield": [
     "Can a fully occupied property still need cash each month?",
-    "Reconcile rent collected with maintenance, management, tax and insurance before deducting loan payments. A positive operating return may disappear after financing. Reserve for irregular replacements outside the average monthly estimate.",
-    "rent",
-    3100
+    "Reconcile rent collected with maintenance, management, tax and insurance before deducting loan payments. A positive operating return may disappear after financing. Reserve for irregular replacements outside the average monthly estimate."
   ],
   "usa/cash-on-cash": [
     "Which cash belongs in the denominator?",
-    "Include the actual equity contribution, unreimbursed closing expenses and initial work funded from savings. Separate financing from cash invested. A higher resale valuation does not fund a current distribution to the investor.",
-    "cash",
-    130000
+    "Include the actual equity contribution, unreimbursed closing expenses and initial work funded from savings. Separate financing from cash invested. A higher resale valuation does not fund a current distribution to the investor."
   ],
   "usa/fix-flip": [
     "What would a delayed resale cost?",
-    "Extend the holding period while keeping the sale price steady. Check financing, utilities and carrying costs against the new closing date. Add any loan extension fee separately before calculating how much room remains for an unexpected repair.",
-    "months",
-    11
+    "Extend the holding period while keeping the sale price steady. Check financing, utilities and carrying costs against the new closing date. Add any loan extension fee separately before calculating how much room remains for an unexpected repair."
   ],
   "usa/exchange-1031": [
     "Why does the replacement price alone fail to settle the tax question?",
-    "Reconcile adjusted basis, cash received and net debt relief with the closing records. Recognized gain and deferred gain are different amounts. Ask a qualified intermediary and tax adviser to check the transaction structure and deadlines before closing.",
-    "replacement",
-    740000
+    "Reconcile adjusted basis, cash received and net debt relief with the closing records. Recognized gain and deferred gain are different amounts. Ask a qualified intermediary and tax adviser to check the transaction structure and deadlines before closing."
   ],
   "canada/cmhc": [
     "Can I pay the premium without adding it to the mortgage?",
-    "Ask for both funding choices on the commitment. Paying cash reduces the amount financed but raises the funds needed on closing day. Check applicable provincial tax separately before treating the entire charge as financeable.",
-    "down",
-    105000
+    "Ask for both funding choices on the commitment. Paying cash reduces the amount financed but raises the funds needed on closing day. Check applicable provincial tax separately before treating the entire charge as financeable."
   ],
   "canada/gds-tds": [
     "Why does a car loan change only one ratio?",
-    "Housing costs stay the same when a vehicle payment appears. Total debt service has to absorb it. For household budgeting put the full condo invoice on the cash worksheet even if the assessment uses a fraction.",
-    "debts",
-    1150
+    "Housing costs stay the same when a vehicle payment appears. Total debt service has to absorb it. For household budgeting put the full condo invoice on the cash worksheet even if the assessment uses a fraction."
   ],
   "canada/stress-test": [
     "Which payment should appear in my bank account?",
-    "Use the contract schedule to budget the debit. The qualifying payment tests the application at a different rate. Confirm that both calculations start with the same principal, including any financed insurance premium.",
-    "rate",
-    5.15
+    "Use the contract schedule to budget the debit. The qualifying payment tests the application at a different rate. Confirm that both calculations start with the same principal, including any financed insurance premium."
   ],
   "canada/affordability": [
     "Why can two equally priced homes support different budgets?",
-    "An older detached home may need more heat while a condo carries common expenses. Use the tax bill and recent utility history for each address. Compare both results before adjusting the offer price.",
-    "heat",
-    250
+    "An older detached home may need more heat while a condo carries common expenses. Use the tax bill and recent utility history for each address. Compare both results before adjusting the offer price."
   ],
   "canada/amortization": [
     "How should a lump sum appear on a statement?",
-    "Find the payment period in which it was credited to principal. Check the balance immediately afterwards. A prepayment privilege may reset on a contract anniversary, so verify the permitted amount for that date.",
-    "extra",
-    175
+    "Find the payment period in which it was credited to principal. Check the balance immediately afterwards. A prepayment privilege may reset on a contract anniversary, so verify the permitted amount for that date."
   ],
   "canada/payment-frequency": [
     "Why is an accelerated debit larger than an ordinary biweekly debit?",
-    "Compare a full year of withdrawals on both schedules. Dividing the monthly amount in half and paying every two weeks usually sends an extra monthly payment over 26 debits. Budget for months with three withdrawals.",
-    "loan",
-    430000
+    "Compare a full year of withdrawals on both schedules. Dividing the monthly amount in half and paying every two weeks usually sends an extra monthly payment over 26 debits. Budget for months with three withdrawals."
   ],
   "canada/renewal": [
     "Should I compare renewal offers over the entire amortization?",
-    "Choose a horizon both quotes cover. Include legal and discharge costs, any cashback repayment and the balance at that date. A longer amortization may improve monthly cash flow while leaving more principal to refinance.",
-    "fees",
-    2800
+    "Choose a horizon both quotes cover. Include legal and discharge costs, any cashback repayment and the balance at that date. A longer amortization may improve monthly cash flow while leaving more principal to refinance."
   ],
   "canada/compounding": [
     "How can the advertised rate match while payments differ?",
-    "Read the compounding convention and payment frequency as separate terms. Ask the lender for its periodic rate and first interest entry. Comparing those before rounding the payment often explains a small difference.",
-    "rate",
-    5.25
+    "Read the compounding convention and payment frequency as separate terms. Ask the lender for its periodic rate and first interest entry. Comparing those before rounding the payment often explains a small difference."
   ],
   "canada/first-home-buyer": [
     "What if my savings statement already includes the FHSA?",
-    "List each account once and distinguish available cash from a planned withdrawal. Confirm release dates and reserve the closing estimate first. A future refund cannot pay a deposit due before it arrives.",
-    "closing",
-    17500
+    "List each account once and distinguish available cash from a planned withdrawal. Confirm release dates and reserve the closing estimate first. A future refund cannot pay a deposit due before it arrives."
   ],
   "canada/land-transfer-tax": [
     "Why is the lawyer’s total higher than the provincial figure?",
-    "Look for a municipal amount, registration fees and the timing of any rebate. Confirm the property location and applicable value. A rebate paid after closing will not reduce the transfer needed on completion day.",
-    "value",
-    825000
+    "Look for a municipal amount, registration fees and the timing of any rebate. Confirm the property location and applicable value. A rebate paid after closing will not reduce the transfer needed on completion day."
   ],
   "uk/amortization": [
     "Is an annual bonus equivalent to monthly overpayments?",
-    "Compare the dates principal falls. An early lump sum affects more interest periods, but the product may restrict annual overpayments. Check when the allowance renews and whether the lender changes the payment or the term.",
-    "annualLump",
-    1800
+    "Compare the dates principal falls. An early lump sum affects more interest periods, but the product may restrict annual overpayments. Check when the allowance renews and whether the lender changes the payment or the term."
   ],
   "uk/interest-only": [
     "How much capital is due when interest-only payments stop?",
-    "If nothing has been repaid, the original balance still needs funding. Check the remaining repayment years and any separate investment plan. A shorter repayment window can make the first switched payment surprisingly high.",
-    "ioYears",
-    8
+    "If nothing has been repaid, the original balance still needs funding. Check the remaining repayment years and any separate investment plan. A shorter repayment window can make the first switched payment surprisingly high."
   ],
   "uk/affordability": [
     "Where should a nursery bill go?",
-    "Include the recurring amount you will actually pay after any confirmed support. Keep it out of credit commitments if already included in living expenses. Rerun with the cost expected after a change in working hours.",
-    "living",
-    2600
+    "Include the recurring amount you will actually pay after any confirmed support. Keep it out of credit commitments if already included in living expenses. Rerun with the cost expected after a change in working hours."
   ],
   "uk/income-multiples": [
     "Why might an agreement in principle show less?",
-    "The assumed multiple measures borrowing against income alone. A lender can treat commission and overtime differently and still assess committed spending. Ask which annual earnings it accepted before changing your deposit target.",
-    "multiple",
-    4
+    "The assumed multiple measures borrowing against income alone. A lender can treat commission and overtime differently and still assess committed spending. Ask which annual earnings it accepted before changing your deposit target."
   ],
   "uk/ltv": [
     "What can I do with a lower survey valuation?",
-    "Calculate the debt supported at the target band, then subtract it from the agreed price. That gives the buyer funds needed before fees. Check whether renegotiating the price or changing product would close the gap.",
-    "value",
-    325000
+    "Calculate the debt supported at the target band, then subtract it from the agreed price. That gives the buyer funds needed before fees. Check whether renegotiating the price or changing product would close the gap."
   ],
   "uk/remortgage": [
     "Should I wait for my early repayment charge to expire?",
-    "Get redemption quotes for both dates. Compare the cost of waiting at the current rate with the change in exit charges and any expiry on the new offer. Keep the remaining term fixed for the first comparison.",
-    "penalty",
-    2500
+    "Get redemption quotes for both dates. Compare the cost of waiting at the current rate with the change in exit charges and any expiry on the new offer. Keep the remaining term fixed for the first comparison."
   ],
   "uk/sdlt": [
     "What if another buyer has owned property before?",
-    "Check everyone’s history before selecting relief. A first purchase together does not establish each person’s eligibility. Confirm the applicable date and the property’s jurisdiction with the conveyancer before budgeting the tax.",
-    "price",
-    495000
+    "Check everyone’s history before selecting relief. A first purchase together does not establish each person’s eligibility. Confirm the applicable date and the property’s jurisdiction with the conveyancer before budgeting the tax."
   ],
   "uk/lbtt": [
     "Why does the Scottish figure differ from an English quote?",
-    "Use the Scottish transaction value and check the purchase date with Revenue Scotland. Ask about any additional dwelling liability separately. A sale planned after settlement may leave a larger upfront amount to fund.",
-    "price",
-    425000
+    "Use the Scottish transaction value and check the purchase date with Revenue Scotland. Ask about any additional dwelling liability separately. A sale planned after settlement may leave a larger upfront amount to fund."
   ],
   "uk/ltt": [
     "Should I use the buyer’s address to choose the tax?",
-    "Start with the location of the property being acquired. For a Welsh purchase, confirm the appropriate schedule with the Welsh Revenue Authority. Check whether the buyer’s other property interests change the treatment.",
-    "price",
-    390000
+    "Start with the location of the property being acquired. For a Welsh purchase, confirm the appropriate schedule with the Welsh Revenue Authority. Check whether the buyer’s other property interests change the treatment."
   ],
   "uk/buy-to-let": [
     "Can the rent pass a coverage test but leave a loss?",
-    "A lender may test monthly rent against stressed interest. Your cash account receives only rent actually collected. Deduct voids, management and property costs before comparing the remainder with the full mortgage debit.",
-    "weeks",
-    46
+    "A lender may test monthly rent against stressed interest. Your cash account receives only rent actually collected. Deduct voids, management and property costs before comparing the remainder with the full mortgage debit."
   ],
   "uk/shared-ownership": [
     "Does a larger share always reduce the monthly cost?",
-    "Rent on the unsold portion may fall while borrowing rises. Request the revised service charge and mortgage illustration together. Check how lease fees change, especially if you intend to buy a further share soon.",
-    "service",
-    280
+    "Rent on the unsold portion may fall while borrowing rises. Request the revised service charge and mortgage illustration together. Check how lease fees change, especially if you intend to buy a further share soon."
   ],
   "uk/help-to-buy": [
     "Why is the redemption estimate different from the original advance?",
-    "Check the equity percentage against the valuation accepted for repayment. Monthly interest and management payments do not necessarily buy back that share. Obtain the administrator’s formal figure before committing sale proceeds elsewhere.",
-    "currentValue",
-    255000
+    "Check the equity percentage against the valuation accepted for repayment. Monthly interest and management payments do not necessarily buy back that share. Obtain the administrator’s formal figure before committing sale proceeds elsewhere."
   ],
   "australia/amortization": [
     "What if I redraw the amount I paid ahead?",
-    "A schedule that leaves the additional payment in the loan will overstate future savings once money is withdrawn. Restart the projection with the post-redraw balance and the actual remaining term. Confirm access conditions with the lender.",
-    "extra",
-    250
+    "A schedule that leaves the additional payment in the loan will overstate future savings once money is withdrawn. Restart the projection with the post-redraw balance and the actual remaining term. Confirm access conditions with the lender."
   ],
   "australia/frequency": [
     "Will switching to fortnightly automatically shorten my loan?",
-    "Ask whether the lender divides annual payments into 26 parts or takes half a monthly payment every fortnight. The second method contributes more each year. Compare debit dates with the household pay cycle.",
-    "rate",
-    5.65
+    "Ask whether the lender divides annual payments into 26 parts or takes half a monthly payment every fortnight. The second method contributes more each year. Compare debit dates with the household pay cycle."
   ],
   "australia/interest-only": [
     "Could the switch coincide with the end of a fixed rate?",
-    "Find both dates in the offer. First measure the effect of principal repayments at a level rate. Then test a different rate for the years left. The two changes can arrive on the same statement.",
-    "ioYears",
-    7
+    "Find both dates in the offer. First measure the effect of principal repayments at a level rate. Then test a different rate for the years left. The two changes can arrive on the same statement."
   ],
   "australia/affordability": [
     "How much should I allow for an upcoming change in spending?",
-    "Use the budget after the move, including commuting and care costs. Keep a rate buffer separate from living expenses. Changing the buffer tests payment sensitivity and does not establish how a lender will assess the application.",
-    "buffer",
-    2
+    "Use the budget after the move, including commuting and care costs. Keep a rate buffer separate from living expenses. Changing the buffer tests payment sensitivity and does not establish how a lender will assess the application."
   ],
   "australia/dti": [
     "Why might a rate change leave DTI unchanged?",
-    "The debt multiple compares balances with income. A higher rate increases servicing costs without necessarily changing either of those numbers. Review the repayment result alongside the multiple and check how the lender counts credit limits.",
-    "other",
-    45000
+    "The debt multiple compares balances with income. A higher rate increases servicing costs without necessarily changing either of those numbers. Review the repayment result alongside the multiple and check how the lender counts credit limits."
   ],
   "australia/ltv": [
     "Which valuation should I use before refinancing?",
-    "Use the proposed lender’s valuation when available and the payout balance on the same date. A selling agent’s appraisal can be higher. Allow for any costs added to the new loan before checking a target LVR.",
-    "value",
-    640000
+    "Use the proposed lender’s valuation when available and the payout balance on the same date. A selling agent’s appraisal can be higher. Allow for any costs added to the new loan before checking a target LVR."
   ],
   "australia/lmi": [
     "What does financing the insurance change?",
-    "Compare the cash required today and the new starting debt. Ask the lender for a revised premium when the deposit changes. Holding a quote fixed is useful only to isolate its effect on the loan.",
-    "down",
-    70000
+    "Compare the cash required today and the new starting debt. Ask the lender for a revised premium when the deposit changes. Holding a quote fixed is useful only to isolate its effect on the loan."
   ],
   "australia/lmi-rate": [
     "Can I use a premium rate from another property?",
-    "Treat that rate as a sensitivity assumption until you have a property-specific quote. Compare the premium base and any separately charged duty. Check whether the quoted total already includes those charges.",
-    "premiumRate",
-    3
+    "Treat that rate as a sensitivity assumption until you have a property-specific quote. Compare the premium base and any separately charged duty. Check whether the quoted total already includes those charges."
   ],
   "australia/stamp-duty": [
     "What should I ask before bidding at auction?",
-    "Confirm the state, dutiable value, intended occupancy and any relief in writing. Run the highest planned bid as well as the guide price. Leave room for registration and settlement costs outside the duty figure.",
-    "value",
-    810000
+    "Confirm the state, dutiable value, intended occupancy and any relief in writing. Run the highest planned bid as well as the guide price. Leave room for registration and settlement costs outside the duty figure."
   ],
   "australia/first-home": [
     "Can a confirmed grant still leave a cash gap?",
-    "Check the release date against the contract deposit date. Funds available only at settlement cannot automatically meet an earlier deadline. Keep the net super release separate from cash already transferred to savings.",
-    "costs",
-    24500
+    "Check the release date against the contract deposit date. Funds available only at settlement cannot automatically meet an earlier deadline. Keep the net super release separate from cash already transferred to savings."
   ],
   "australia/offset": [
     "Which balance should I use if wages and bills share the account?",
-    "Use a representative balance across the pay cycle. A payday snapshot can overstate the reduction. Include package costs and any extra rate charged for the offset product when comparing with a basic loan.",
-    "offset",
-    75000
+    "Use a representative balance across the pay cycle. A payday snapshot can overstate the reduction. Include package costs and any extra rate charged for the offset product when comparing with a basic loan."
   ],
   "australia/refinance": [
     "Should I count a cashback offer immediately?",
-    "Record when the money arrives and what triggers repayment. A delayed credit cannot cover settlement day charges. Compare both loans at the date you expect to move and inspect any balance left at that point.",
-    "fees",
-    3500
+    "Record when the money arrives and what triggers repayment. A delayed credit cannot cover settlement day charges. Compare both loans at the date you expect to move and inspect any balance left at that point."
   ],
   "australia/construction": [
     "Why would an earlier progress invoice cost more?",
-    "The lender starts charging on advanced funds earlier. Ask the builder for expected milestone dates and reconcile the draws with the approved facility. Budget for rent during any gap between final inspection and handover.",
-    "initial",
-    65000
+    "The lender starts charging on advanced funds earlier. Ask the builder for expected milestone dates and reconcile the draws with the approved facility. Budget for rent during any gap between final inspection and handover."
   ],
   "newzealand/repayment": [
     "How can I prepare for principal repayments to restart?",
-    "Work out the difference between the current debit and the first repayment after the switch. Set aside that difference on a trial payday. Repeat the calculation using the rate expected at refix if the dates coincide.",
-    "ioYears",
-    3
+    "Work out the difference between the current debit and the first repayment after the switch. Set aside that difference on a trial payday. Repeat the calculation using the rate expected at refix if the dates coincide."
   ],
   "newzealand/amortization": [
     "What if I receive a lump sum during a fixed term?",
-    "Check your remaining allowance and get any break cost in writing. Compare paying on the permitted date with waiting until refix. Keep an emergency reserve before committing the money to a less accessible balance.",
-    "lump",
-    9000
+    "Check your remaining allowance and get any break cost in writing. Compare paying on the permitted date with waiting until refix. Keep an emergency reserve before committing the money to a less accessible balance."
   ],
   "newzealand/affordability": [
     "Can my household manage a mortgage on one income for a while?",
-    "Rerun the budget for the months of reduced earnings. Include the commitments that continue during leave. Compare the expected shortfall with liquid savings left after settlement and allow for the first rates bill.",
-    "debts",
-    700
+    "Rerun the budget for the months of reduced earnings. Include the commitments that continue during leave. Compare the expected shortfall with liquid savings left after settlement and allow for the first rates bill."
   ],
   "newzealand/budget": [
     "What should I do with annual bills?",
-    "Convert annual rates and insurance into monthly provisions and record them once. Keep the due dates as well. A positive monthly average may hide a cash shortage when several renewals fall in the same week.",
-    "food",
-    1150
+    "Convert annual rates and insurance into monthly provisions and record them once. Keep the due dates as well. A positive monthly average may hide a cash shortage when several renewals fall in the same week."
   ],
   "newzealand/dti": [
     "How do I include a loan being repaid at settlement?",
-    "Prepare separate totals before and after settlement. Include the debt once in each relevant scenario and keep the discharge evidence. Confirm how the proposed lender treats obligations that remain open after the transfer.",
-    "other",
-    60000
+    "Prepare separate totals before and after settlement. Include the debt once in each relevant scenario and keep the discharge evidence. Confirm how the proposed lender treats obligations that remain open after the transfer."
   ],
   "newzealand/ltv": [
     "Will an extra repayment remove my low-equity charge?",
-    "Estimate the principal needed at the lender’s accepted valuation. Then ask when the pricing band can be reassessed and whether a valuation fee applies. The displayed target does not change the contract.",
-    "loan",
-    585000
+    "Estimate the principal needed at the lender’s accepted valuation. Then ask when the pricing band can be reassessed and whether a valuation fee applies. The displayed target does not change the contract."
   ],
   "newzealand/low-equity": [
     "Should I compare a one-off fee with a rate margin?",
-    "Price both through the likely reassessment date. Ask whether removal is automatic or needs a fresh valuation. A recurring margin paid for several years can cost more than the initial quote suggests.",
-    "margin",
-    0.85
+    "Price both through the likely reassessment date. Ask whether removal is automatic or needs a fresh valuation. A recurring margin paid for several years can cost more than the initial quote suggests."
   ],
   "newzealand/first-home": [
     "Why might the bank ask for a larger contribution?",
-    "Some funds may be restricted to specific settlement costs. Split available cash, confirmed provider withdrawals and support into separate lines. Check that no transfer already in the bank account is counted again.",
-    "closing",
-    14500
+    "Some funds may be restricted to specific settlement costs. Split available cash, confirmed provider withdrawals and support into separate lines. Check that no transfer already in the bank account is counted again."
   ],
   "newzealand/deposit": [
     "What if prices change while I save?",
-    "Update the target using recent comparable sales before projecting the next few months. Keep closing costs and the emergency reserve outside the deposit. A higher savings return cannot guarantee that the target stays within reach.",
-    "monthly",
-    2100
+    "Update the target using recent comparable sales before projecting the next few months. Keep closing costs and the emergency reserve outside the deposit. A higher savings return cannot guarantee that the target stays within reach."
   ],
   "newzealand/kiwisaver-withdrawal": [
     "Is my online account balance the amount I can use?",
-    "Ask the provider for the eligible pool before retention and a separate net release figure. Enter the amount requested by the field. Check the solicitor’s deadline before relying on the transfer for the contract deposit.",
-    "eligibleBalance",
-    51000
+    "Ask the provider for the eligible pool before retention and a separate net release figure. Enter the amount requested by the field. Check the solicitor’s deadline before relying on the transfer for the contract deposit."
   ],
   "newzealand/employer": [
     "Why is the amount credited lower than the employer contribution?",
-    "Compare the gross contribution with the tax shown on the payslip. Check the actual employer superannuation contribution tax rate used by payroll. Do not deduct that tax again from a net statement entry.",
-    "esct",
-    30
+    "Compare the gross contribution with the tax shown on the payslip. Check the actual employer superannuation contribution tax rate used by payroll. Do not deduct that tax again from a net statement entry."
   ],
   "newzealand/government-contribution": [
     "Can the account balance tell me how much I contributed?",
-    "Use member payments within the applicable contribution period. Employer deposits, transfers and investment movements can change the balance without representing personal contributions. Confirm eligibility for the whole period with the provider.",
-    "ownContributions",
-    600
+    "Use member payments within the applicable contribution period. Employer deposits, transfers and investment movements can change the balance without representing personal contributions. Confirm eligibility for the whole period with the provider."
   ],
   "newzealand/kiwisaver-growth": [
     "How much of the projected balance depends on returns?",
-    "Compare the same contribution schedule at a lower net return. Check that the assumed return treats tax and fees consistently with your statement. Keep an intended first-home withdrawal separate from retirement funds expected to stay invested.",
-    "returnRate",
-    3.5
+    "Compare the same contribution schedule at a lower net return. Check that the assumed return treats tax and fees consistently with your statement. Keep an intended first-home withdrawal separate from retirement funds expected to stay invested."
   ],
   "newzealand/rental-yield": [
     "What happens between tenants?",
-    "Count only rent expected to be collected. Allow for cleaning, advertising and repairs in addition to the lost weeks. Compare operating income with actual debt service before relying on an advertised gross yield.",
-    "weeks",
-    47
+    "Count only rent expected to be collected. Allow for cleaning, advertising and repairs in addition to the lost weeks. Compare operating income with actual debt service before relying on an advertised gross yield."
   ],
   "newzealand/interest-deduction": [
     "What if the loan also funded private spending?",
-    "Trace each draw to its purpose and keep supporting records. A property used as security does not identify how borrowed money was spent. Confirm the eligible share and any restrictions before applying a tax rate.",
-    "businessUse",
-    75
+    "Trace each draw to its purpose and keep supporting records. A property used as security does not identify how borrowed money was spent. Confirm the eligible share and any restrictions before applying a tax rate."
   ],
   "newzealand/ring-fencing": [
     "Does a rental loss put cash back in my bank account?",
-    "Separate unpaid bills from the tax loss available to carry forward. Reconcile prior amounts with the return and check the applicable deduction rules. Keep a cash reserve even when the worksheet shows unused deductions.",
-    "carried",
-    4500
+    "Separate unpaid bills from the tax loss available to carry forward. Reconcile prior amounts with the return and check the applicable deduction rules. Keep a cash reserve even when the worksheet shows unused deductions."
   ],
   "newzealand/income-tax": [
     "Why might my fortnightly take-home pay differ?",
-    "Compare the tax year, pay period and payroll deductions with your payslip. Bonuses and irregular deductions can change individual deposits. Reconcile annual totals before using an average for a mortgage commitment.",
-    "gross",
-    126000
+    "Compare the tax year, pay period and payroll deductions with your payslip. Bonuses and irregular deductions can change individual deposits. Reconcile annual totals before using an average for a mortgage commitment."
   ],
   "newzealand/property-sale": [
     "Why are sale proceeds and investment gain different?",
-    "The mortgage payout affects the cash released at settlement. The cost of acquisition and sale affects the economic gain. Reconcile the agent and legal invoices once and reserve any confirmed tax before committing proceeds to another purchase.",
-    "loan",
-    420000
+    "The mortgage payout affects the cash released at settlement. The cost of acquisition and sale affects the economic gain. Reconcile the agent and legal invoices once and reserve any confirmed tax before committing proceeds to another purchase."
   ],
   "newzealand/investment-tax": [
     "What if the distribution statement includes a credit?",
-    "Read the taxable amount and cash paid as separate lines. Confirm the credit actually available for the period. Adding it to cash and also subtracting it from the tax estimate would overstate spendable income.",
-    "credit",
-    800
+    "Read the taxable amount and cash paid as separate lines. Confirm the credit actually available for the period. Adding it to cash and also subtracting it from the tax estimate would overstate spendable income."
   ],
   "newzealand/refinance": [
     "Why does the old lender want part of its cashback back?",
-    "Find the retention period and repayment clause in the original offer. Get a dated amount from the existing bank and compare it with the new lender’s payment date. Include both in the same switching horizon.",
-    "repayCashback",
-    2200
+    "Find the retention period and repayment clause in the original offer. Get a dated amount from the existing bank and compare it with the new lender’s payment date. Include both in the same switching horizon."
   ],
   "newzealand/refix": [
     "Does splitting the loan remove rate risk?",
-    "A split changes how much principal faces each rate. Check when each portion next expires and test the debit if only one portion becomes more expensive. A blended rate today cannot predict the next renewal.",
-    "share",
-    70
+    "A split changes how much principal faces each rate. Check when each portion next expires and test the debit if only one portion becomes more expensive. A blended rate today cannot predict the next renewal."
   ],
   "newzealand/revolving": [
     "Why does the account keep returning to its limit?",
-    "Follow net pay and spending across a full cycle. Money deposited just before a large bill may lower interest only briefly. Check whether the usual month reduces principal after interest and recurring withdrawals.",
-    "expenses",
-    4900
+    "Follow net pay and spending across a full cycle. Money deposited just before a large bill may lower interest only briefly. Check whether the usual month reduces principal after interest and recurring withdrawals."
   ],
   "newzealand/consolidation": [
     "What if a short debt becomes part of a long mortgage?",
-    "Compare the date each original debt would have ended with the new term. Estimate the balance at that earlier date under consolidation. A smaller combined debit can leave a car purchase accruing interest long after the car is sold.",
-    "newYears",
-    18
+    "Compare the date each original debt would have ended with the new term. Estimate the balance at that earlier date under consolidation. A smaller combined debit can leave a car purchase accruing interest long after the car is sold."
   ],
   "newzealand/car-loan": [
     "How should I budget for the final balloon?",
-    "Set a monthly savings target for the balance due at maturity alongside the regular instalment. Compare it with a cautious resale estimate and allow for selling costs. Request a payout quote if selling before maturity.",
-    "balloon",
-    6500
+    "Set a monthly savings target for the balance due at maturity alongside the regular instalment. Compare it with a cautious resale estimate and allow for selling costs. Request a payout quote if selling before maturity."
   ],
   "newzealand/construction": [
     "How much does a delayed final draw change the budget?",
-    "Keep earlier advances on the ledger and move the final invoice to its revised month. Add the extra rent and any extension fees outside the interest schedule. Delayed borrowing may reduce interest yet raise total carrying costs.",
-    "month5",
-    10
+    "Keep earlier advances on the ledger and move the final invoice to its revised month. Add the extra rent and any extension fees outside the interest schedule. Delayed borrowing may reduce interest yet raise total carrying costs."
   ],
   "newzealand/closing-costs": [
     "What if an inspection has already been paid?",
-    "Keep the invoice in total project costs but mark it paid when preparing the remaining settlement transfer. Compare the solicitor’s itemisation with the lender invoice to catch duplicated registration charges.",
-    "inspection",
-    950
+    "Keep the invoice in total project costs but mark it paid when preparing the remaining settlement transfer. Compare the solicitor’s itemisation with the lender invoice to catch duplicated registration charges."
   ],
   "newzealand/healthy-home": [
     "How can I compare two contractor quotes?",
-    "Match rooms, work scope and tax treatment line by line. Separate inspection and certification charges from installation. A budget total cannot establish compliance, so keep the assessor’s report and completion records alongside the invoices.",
-    "insulation",
-    3200
+    "Match rooms, work scope and tax treatment line by line. Separate inspection and certification charges from installation. A budget total cannot establish compliance, so keep the assessor’s report and completion records alongside the invoices."
   ],
   "europe/amortization": [
     "How do I compare a partial repayment with a shorter term?",
-    "Request the revised schedule and check whether the bank reduces the instalment or brings forward maturity. Model the same principal credit on the same date. Include any early repayment compensation separately.",
-    "extra",
-    180
+    "Request the revised schedule and check whether the bank reduces the instalment or brings forward maturity. Model the same principal credit on the same date. Include any early repayment compensation separately."
   ],
   "europe/affordability": [
     "How should I handle a move across borders?",
-    "Express take-home pay, debts and future household expenses in one currency. Use costs at the destination, including recurring building charges. Test a less favourable conversion rate if the salary stays in the original currency.",
-    "living",
-    2450
+    "Express take-home pay, debts and future household expenses in one currency. Use costs at the destination, including recurring building charges. Test a less favourable conversion rate if the salary stays in the original currency."
   ],
   "europe/dti": [
     "Which commitments are missing from the headline ratio?",
-    "Review the actual debits for both applicants. Distinguish recurring credit from day-to-day spending, and check the income basis used by the lender. Keep local taxes and building charges in a separate cash budget.",
-    "housing",
-    1920
+    "Review the actual debits for both applicants. Distinguish recurring credit from day-to-day spending, and check the income basis used by the lender. Keep local taxes and building charges in a separate cash budget."
   ],
   "europe/country-comparison": [
     "Can a lower rate abroad still cost more?",
-    "Compare offers in one currency over a common holding period. Include switching, translation and registration fees once. Compare balances at the end of the fixed periods and check how any currency conversion would be priced.",
-    "fees",
-    5400
+    "Compare offers in one currency over a common holding period. Include switching, translation and registration fees once. Compare balances at the end of the fixed periods and check how any currency conversion would be priced."
   ],
   "europe/nonresident": [
     "Will a larger deposit cover a lower lending limit?",
-    "Compare required equity with accessible cash after professional and transfer costs. Confirm which property valuation the bank uses. A larger deposit can meet the lending limit yet leave too little for completion.",
-    "maxLtv",
-    65
+    "Compare required equity with accessible cash after professional and transfer costs. Confirm which property valuation the bank uses. A larger deposit can meet the lending limit yet leave too little for completion."
   ],
   "europe/notary-costs": [
     "Are registry fees already in the notary estimate?",
-    "Ask for a breakdown of professional fees, taxes and sums paid on your behalf. Enter each item only once. Record when each amount is due since a professional may request funds before completion.",
-    "registry",
-    1400
+    "Ask for a breakdown of professional fees, taxes and sums paid on your behalf. Enter each item only once. Record when each amount is due since a professional may request funds before completion."
   ],
   "europe/property-tax": [
     "Which amounts recur after purchase?",
-    "Keep one-time transfer taxes separate from annual charges based on the local assessment. Check whether VAT or a transfer charge applies to the specific transaction before entering both. Future reassessments can change the annual bill.",
-    "holdingYears",
-    10
+    "Keep one-time transfer taxes separate from annual charges based on the local assessment. Check whether VAT or a transfer charge applies to the specific transaction before entering both. Future reassessments can change the annual bill."
   ],
   "europe/currency": [
     "Why does the recipient get less than the quoted exchange rate suggests?",
-    "Compare the actual delivered amount after charges in both currencies. Confirm whether the offered rate already includes a spread. Applying that same spread again would understate the amount available on settlement day.",
-    "sourceFee",
-    25
+    "Compare the actual delivered amount after charges in both currencies. Confirm whether the offered rate already includes a spread. Applying that same spread again would understate the amount available on settlement day."
   ],
   "europe/euribor": [
     "Why does my rate differ from today’s published index?",
-    "Check the reference tenor and the observation date specified by the contract. Add the agreed margin and apply the relevant floor. The most recent quotation may fall outside the window used for the next debit.",
-    "margin",
-    2.1
+    "Check the reference tenor and the observation date specified by the contract. Add the agreed margin and apply the relevant floor. The most recent quotation may fall outside the window used for the next debit."
   ],
   "india/emi": [
     "Why is the sanctioned amount higher than the transfer to the seller?",
-    "Read the disbursement statement for financed premiums or charges. Add only amounts included in principal to the financed line. Keep processing charges paid directly in the cash column so they are not charged interest twice.",
-    "financed",
-    65000
+    "Read the disbursement statement for financed premiums or charges. Add only amounts included in principal to the financed line. Keep processing charges paid directly in the cash column so they are not charged interest twice."
   ],
   "india/amortization": [
     "How should a part payment affect the next statement?",
-    "Match the date the bank credited principal to the scheduled instalment. Check whether it changed the EMI or the remaining tenure. Request the updated amortization table before adding another part payment.",
-    "lump",
-    300000
+    "Match the date the bank credited principal to the scheduled instalment. Check whether it changed the EMI or the remaining tenure. Request the updated amortization table before adding another part payment."
   ],
   "india/refinance": [
     "How do I compare a balance transfer with repricing at my bank?",
-    "Collect the conversion quote as well as the new lender’s processing, legal and valuation charges. Keep the remaining term identical initially. Check the outstanding principal on the date you expect to sell or prepay.",
-    "fees",
-    48000
+    "Collect the conversion quote as well as the new lender’s processing, legal and valuation charges. Keep the remaining term identical initially. Check the outstanding principal on the date you expect to sell or prepay."
   ],
   "india/floating-fixed": [
     "What happens if the reset comes earlier than expected?",
-    "Mark the benchmark observation date and the effective date of the next EMI separately. Compare the total outflow up to the end of the fixed offer. Include the conversion fee and check what happens when the fixed period ends.",
-    "resetRate",
-    10.25
+    "Mark the benchmark observation date and the effective date of the next EMI separately. Compare the total outflow up to the end of the fixed offer. Include the conversion fee and check what happens when the fixed period ends."
   ],
   "india/loan-eligibility": [
     "Why is the practical amount below the loan offer?",
-    "A lender’s obligation ratio can leave too little for the household’s actual spending. Compare the cash left after essentials with the permitted EMI. Set aside registration and moving costs before adding your down payment.",
-    "living",
-    93000
+    "A lender’s obligation ratio can leave too little for the household’s actual spending. Compare the cash left after essentials with the permitted EMI. Set aside registration and moving costs before adding your down payment."
   ],
   "india/joint-loan": [
     "How much does a second applicant really add?",
-    "Add the income the lender accepts and all commitments that come with it. Then rerun the household budget for a period on one salary. A larger sanction can still leave too little flexibility during a career break.",
-    "partnerDebts",
-    18000
+    "Add the income the lender accepts and all commitments that come with it. Then rerun the household budget for a period on one salary. A larger sanction can still leave too little flexibility during a career break."
   ],
   "india/foir": [
     "Should I enter credit card spending or the required obligation?",
-    "Obtain the lender’s treatment of revolving credit and confirm which monthly amount it uses. Record household card spending separately in the cash budget. Do not add a card EMI twice if already counted in existing obligations.",
-    "proposed",
-    52500
+    "Obtain the lender’s treatment of revolving credit and confirm which monthly amount it uses. Record household card spending separately in the cash budget. Do not add a card EMI twice if already counted in existing obligations."
   ],
   "india/lap": [
     "Why is the loan against property below the asking price?",
-    "Use the lender’s security valuation and the permitted advance percentage. Subtract any amount needed to release a prior charge and allow for fees. The net cash received may be much less than the sanctioned amount.",
-    "ltv",
-    50
+    "Use the lender’s security valuation and the permitted advance percentage. Subtract any amount needed to release a prior charge and allow for fees. The net cash received may be much less than the sanctioned amount."
   ],
   "india/nri-loan": [
     "Can an unchanged EMI become more expensive overseas?",
-    "Express the rupee instalment in salary currency after remittance charges. A weaker salary currency can raise that cost even when the debit in India stays fixed. Test a transfer delay and keep enough rupees available before the due date.",
-    "fx",
-    75
+    "Express the rupee instalment in salary currency after remittance charges. A weaker salary currency can raise that cost even when the debit in India stays fixed. Test a transfer delay and keep enough rupees available before the due date."
   ],
   "india/car-loan": [
     "What should I compare on the dealer’s finance sheet?",
-    "Reconcile the on-road price, cash contribution and financed add-ons. Ask for an instalment schedule on the same principal and tenure from both lenders. Compare cash fees separately from charges bundled into the loan.",
-    "down",
-    300000
+    "Reconcile the on-road price, cash contribution and financed add-ons. Ask for an instalment schedule on the same principal and tenure from both lenders. Compare cash fees separately from charges bundled into the loan."
   ],
   "india/education-loan": [
     "Does a payment holiday stop interest building up?",
-    "Check the sanction letter for how interest is treated during study and grace months. Compare the opening repayment balance under the available options. Account separately for interest the family pays during the course.",
-    "graceMonths",
-    9
+    "Check the sanction letter for how interest is treated during study and grace months. Compare the opening repayment balance under the available options. Account separately for interest the family pays during the course."
   ],
   "india/gold-loan": [
     "Why is the lender’s weight lower than the jewellery invoice?",
-    "Use the appraiser’s eligible metal weight and applicable price per gram. Stones and making charges can distort a comparison based on the retail bill. Check the amount needed on the release date including unpaid interest.",
-    "weight",
-    42
+    "Use the appraiser’s eligible metal weight and applicable price per gram. Stones and making charges can distort a comparison based on the retail bill. Check the amount needed on the release date including unpaid interest."
   ],
   "india/construction": [
     "Why might pre-EMI rise before the building is ready?",
-    "Track each disbursement against the builder’s demand letter. Interest can increase when a stage is funded even if possession is months away. Include rent and the first full EMI when planning for a delayed handover.",
-    "draw1",
-    650000
+    "Track each disbursement against the builder’s demand letter. Interest can increase when a stage is funded even if possession is months away. Include rent and the first full EMI when planning for a delayed handover."
   ],
   "india/stamp-duty": [
     "What if the official valuation exceeds the agreement price?",
-    "Obtain the value accepted by the registering authority and verify applicable concessions and limits. Enter the registration charge in the correct form. A fixed fee already embedded in a quote should appear only once.",
-    "assessed",
-    7500000
+    "Obtain the value accepted by the registering authority and verify applicable concessions and limits. Enter the registration charge in the correct form. A fixed fee already embedded in a quote should appear only once."
   ],
   "india/gst": [
     "What if the builder gives a tax-inclusive total?",
-    "Check the cost sheet before adding tax. Separate the taxable amount from deposits, registration and other charges. A different percentage here is a sensitivity check only. Confirm project classification and tax treatment before paying.",
-    "gstRate",
-    1
+    "Check the cost sheet before adding tax. Separate the taxable amount from deposits, registration and other charges. A different percentage here is a sensitivity check only. Confirm project classification and tax treatment before paying."
   ],
   "india/tds": [
     "How do joint buyers reconcile amounts withheld?",
-    "Agree the buyer shares and match each transfer with the seller statement. Check the transaction as a whole before allocating any withholding. Obtain advice on residency and filing requirements before relying on a split figure.",
-    "share",
-    50
+    "Agree the buyer shares and match each transfer with the seller statement. Check the transaction as a whole before allocating any withholding. Obtain advice on residency and filing requirements before relying on a split figure."
   ],
   "india/capital-gains": [
     "Does repaying a home loan reduce the taxable gain?",
-    "The payout reduces the cash you take away. Determine eligible costs and taxable gain separately with a professional. Enter the verified taxable amount and reconcile the lender’s settlement statement before allocating sale proceeds.",
-    "selling",
-    180000
+    "The payout reduces the cash you take away. Determine eligible costs and taxable gain separately with a professional. Enter the verified taxable amount and reconcile the lender’s settlement statement before allocating sale proceeds."
   ],
   "india/income-tax": [
     "Why enter two taxable incomes for one salary?",
-    "Prepare a separate computation for each regime from the same income records. Check deductions and exclusions before entering the two figures. Comparing identical inputs can hide the effect of expenses available under only one regime.",
-    "oldTaxable",
-    1150000
+    "Prepare a separate computation for each regime from the same income records. Check deductions and exclusions before entering the two figures. Comparing identical inputs can hide the effect of expenses available under only one regime."
   ],
   "india/section-80c": [
     "How much room is left after payroll contributions?",
-    "Reconcile eligible amounts already claimed through payroll with the available limit. Enter only the confirmed amount still available for the scenario. A principal repayment receipt alone does not establish the saving under your chosen regime.",
-    "limit",
-    75000
+    "Reconcile eligible amounts already claimed through payroll with the available limit. Enter only the confirmed amount still available for the scenario. A principal repayment receipt alone does not establish the saving under your chosen regime."
   ],
   "india/section-24b": [
     "Which amount belongs here from the interest certificate?",
-    "Separate the year’s interest from principal and confirm the eligible amount for your ownership share and property use. Check the applicable regime and limit before comparing tax results. Avoid claiming the same amount in both applicants’ budgets.",
-    "confirmedDeduction",
-    90000
+    "Separate the year’s interest from principal and confirm the eligible amount for your ownership share and property use. Check the applicable regime and limit before comparing tax results. Avoid claiming the same amount in both applicants’ budgets."
   ],
   "india/ppf": [
     "Why does deposit timing matter when the annual amount is unchanged?",
-    "Compare the assumed credit month with the actual passbook date. Confirm whether the deposit qualified for interest in that month. A constant-rate projection should be updated when the applicable rate or contribution schedule changes.",
-    "contribution",
-    85000
+    "Compare the assumed credit month with the actual passbook date. Confirm whether the deposit qualified for interest in that month. A constant-rate projection should be updated when the applicable rate or contribution schedule changes."
   ],
   "india/sip": [
     "Can I afford a rising contribution?",
-    "Project the instalment several years ahead before looking at the final value. Compare it with the expected monthly surplus. Contributions are a commitment you control while investment returns may vary sharply before a planned home purchase.",
-    "step",
-    10
+    "Project the instalment several years ahead before looking at the final value. Compare it with the expected monthly surplus. Contributions are a commitment you control while investment returns may vary sharply before a planned home purchase."
   ],
   "india/nps": [
     "Does a higher assumed annuity allocation create more wealth?",
-    "Separate the projected retirement balance from how it is divided. A larger share used for income leaves less available immediately. Obtain an actual annuity quote and confirm exit rules before assigning a monthly retirement budget.",
-    "annuityShare",
-    60
+    "Separate the projected retirement balance from how it is divided. A larger share used for income leaves less available immediately. Obtain an actual annuity quote and confirm exit rules before assigning a monthly retirement budget."
   ],
   "india/epf": [
     "Why does the passbook differ from the payroll total?",
-    "Check how employer contributions are allocated before entering the portion credited to the provident fund. Match month-end deposits and interest postings separately. A delayed entry can make a short comparison look like a permanent shortfall.",
-    "employee",
-    4200
+    "Check how employer contributions are allocated before entering the portion credited to the provident fund. Match month-end deposits and interest postings separately. A delayed entry can make a short comparison look like a permanent shortfall."
   ],
   "india/nre-nro": [
     "Is the maturity amount what I can remit?",
-    "Compare gross interest, any withholding and transfer costs separately. Use a verified tax assumption for your account and status. Check documentation and the executable conversion quote before earmarking proceeds for an overseas expense.",
-    "taxRate",
-    20
+    "Compare gross interest, any withholding and transfer costs separately. Use a verified tax assumption for your account and status. Check documentation and the executable conversion quote before earmarking proceeds for an overseas expense."
   ],
   "india/currency": [
     "How can I compare two remittance providers?",
-    "Ask each for the rupees delivered for the same amount debited abroad. Check the quote expiry and which fees are deducted after conversion. A better headline rate can still leave a smaller credit in the receiving account.",
-    "fx",
-    81
+    "Ask each for the rupees delivered for the same amount debited abroad. Check the quote expiry and which fees are deducted after conversion. A better headline rate can still leave a smaller credit in the receiving account."
   ],
   "india/city-price": [
     "How can two flats with the same quoted rate cost different amounts?",
-    "Confirm whether each price uses carpet area or another area definition. Recalculate on a comparable basis and include mandatory extras. Divide the final cost by usable area to compare what you are buying.",
-    "area",
-    825
+    "Confirm whether each price uses carpet area or another area definition. Recalculate on a comparable basis and include mandatory extras. Divide the final cost by usable area to compare what you are buying."
   ],
   "india/pmay-screen": [
     "Does meeting the numerical conditions confirm assistance?",
-    "The screen only compares the figures entered and the conditions you confirm. Ask the participating lender to verify household details, property records and scheme dates. Keep the full repayment in the budget while the application is unresolved.",
-    "income",
-    950000
+    "The screen only compares the figures entered and the conditions you confirm. Ask the participating lender to verify household details, property records and scheme dates. Keep the full repayment in the budget while the application is unresolved."
   ],
   "india/pmay-subsidy": [
     "When should I reduce the outstanding loan in my calculation?",
-    "Use a credit that appears on the loan statement and its effective date. An expected future benefit cannot reduce today’s debit. Ask for a revised schedule to see whether the lender changed tenure, instalment or both.",
-    "credited",
-    60000
+    "Use a credit that appears on the loan statement and its effective date. An expected future benefit cannot reduce today’s debit. Ask for a revised schedule to see whether the lender changed tenure, instalment or both."
   ]
 }

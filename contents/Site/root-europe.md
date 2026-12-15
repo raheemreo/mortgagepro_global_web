@@ -27,3 +27,7 @@ Maintenance, property charges, building insurance and ongoing association costs 
 ## Compare consistent scenarios
 
 Use the same remaining repayment timeline and cost categories when comparing offers. A smaller monthly amount achieved by extending repayment is different from a lower rate on the same remaining term. Our [methodology](/methodology) and [calculator guide](/blog/how-to-use-mortgage-calculator) describe that comparison without awarding approval.
+
+## Read an offer in another country
+
+Put the [European mortgage offer guide](/blog/europe-mortgage-offer) beside the lender’s information sheet. Compare the borrowing rate with the instalment and the annual percentage rate of charge with the disclosed total cost. For income in another currency, check the [currency conversion](/tools/europe/currency) at the time the transfer is priced.

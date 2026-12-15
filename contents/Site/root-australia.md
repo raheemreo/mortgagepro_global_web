@@ -6,7 +6,7 @@
 
 The loan starts with price minus deposit. If a premium is financed, principal is larger. The LMI field requires an actual all-in lender quote, including applicable charges once. Enter zero to explicitly exclude a charge. A quote is not a promise that a particular guarantee applies.
 
-A monthly P&I illustration divides the annual percentage by twelve. Actual Australian products commonly accrue interest daily, so payment dates, fees, offset balances and rounding matter. At AUD 520,000, an assumed 6.19% and 25 years, the monthly model gives AUD 3,411.02.
+Check the dates beside the interest charge on your statement. A monthly P&I model divides the annual rate by twelve. A daily calculation can vary with month length and the dates that salary and bills pass through an offset account. The [offset guide](/blog/australia-offset-account-calculator) explains what to reconcile before paying an account fee.
 
 ## Transfer duty needs the correct category
 

@@ -33,7 +33,7 @@ def target_exists(url):
     return not path or any(p.is_file() for p in [ROOT/path,ROOT/(path+'.html'),ROOT/path/'index.html'])
 
 index=(ROOT/'blog/index.html').read_text();sitemap=(ROOT/'sitemap.xml').read_text()
-authorities={'cmhc-schl.gc.ca','canada.ca','osfi-bsif.gc.ca','gov.uk','gov.wales','bankofengland.co.uk','moneyhelper.org.uk','apra.gov.au','moneysmart.gov.au','firsthomebuyers.gov.au','qro.qld.gov.au','sro.vic.gov.au','nsw.gov.au','rbnz.govt.nz','ird.govt.nz','kaingaora.govt.nz','sorted.org.nz','consumerfinance.gov','europa.eu','rbi.org.in'}
+authorities={'cmhc-schl.gc.ca','canada.ca','osfi-bsif.gc.ca','gov.uk','gov.wales','bankofengland.co.uk','moneyhelper.org.uk','apra.gov.au','moneysmart.gov.au','firsthomebuyers.gov.au','qro.qld.gov.au','sro.vic.gov.au','nsw.gov.au','revenue.nsw.gov.au','rbnz.govt.nz','ird.govt.nz','kaingaora.govt.nz','sorted.org.nz','consumerfinance.gov','europa.eu','rbi.org.in'}
 count=0;widgets=0;countries=collections.Counter()
 for slug,c in CONFIG.items():
     path=ROOT/f'blog/{slug}.html';raw=path.read_text();page=Page();page.feed(raw)
@@ -60,7 +60,7 @@ for slug,c in CONFIG.items():
     article=raw[raw.index('<article'):raw.index('</article>')]
     assert any(urlparse(link).hostname and urlparse(link).hostname.removeprefix('www.') in authorities for link in re.findall(r'href="(https://[^"]+)"',article)),(slug,'no public/primary authority')
     assert 'href="/tools/' in article and '<!-- comparison -->' not in article,slug
-    if c['model']:assert 'Scenario A' in article and 'Scenario B' in article,slug
+    if c['model']:assert 'Scenario A' not in article and '/js/compare-results.js' in raw and 'data-results' in article,slug
     assert 'No independent licensed financial review is claimed.' in article
     assert not re.search(r'<!-- calculator -->|\{\{|Lead Financial Systems Engineer|Math\.pow|data-rate-',article),(slug,'stale body')
     assert "adsbygoogle.js" not in raw and "noindex" not in page.metas.get("robots",""),(slug,"indexable guide, no ad loader")

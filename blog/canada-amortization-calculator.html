@@ -236,6 +236,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/global-blog-calculators.js?v=712bf186bf22" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 <link rel="stylesheet" href="/css/canada-calculators.css?v=7c2f7f6c9e9c">
 </head>
 <body>
@@ -316,8 +318,9 @@
 <article class="article-container">
 <header><div class="article-meta"><span class="publisher-contact">Publisher contact: <a href="/authors/abdul-raheem">Abdul Raheem</a></span><span><strong>Publisher:</strong> <a href="/about">REO Technologies</a></span><span><strong>Updated:</strong> <time datetime="2026-12-15">December 15, 2026</time></span></div></header>
 <div class="article-content">
-<p>Paying half a monthly payment every two weeks can shorten a mortgage, but it is not free. Twenty-six half-payments equal thirteen monthly payments a year. Compared with twelve monthly payments, the scheduled annual cash commitment increases by <strong>8.33%</strong>.</p>
-<p>On CAD 520,000 at an assumed 3.99%, semiannual compounding and 25-year amortization, the monthly baseline is <strong>CAD 2,732.49</strong>. Half is about CAD 1,366.24 before payment rounding. The accelerated plan commits approximately one extra baseline payment each year.</p>
+<p>A biweekly withdrawal can mean two different things in a Canadian mortgage agreement. The distinction is visible in the annual payment total, even before you calculate interest.</p>
+<h2>Compare the debit instructions</h2>
+<p>An accelerated schedule takes half a monthly payment every two weeks. Across 26 withdrawals that is 13 monthly payments. Two payments per calendar month give 24 half-payments, or 12 monthly payments. Count the dates on the actual schedule because a calendar year can include an extra debit.</p>
 <section class="us-calc" data-global-calculator="frequency" data-currency="CAD" data-compounding="semiannual" aria-labelledby="global-calc-title">
 <h2 id="global-calc-title">Try the assumptions</h2>
 <p>Amounts are CAD. Enter your current figures, then press Calculate estimate. The tool does not establish approval.</p>
@@ -332,28 +335,19 @@
 <input id="global-years" name="years" type="number" required value="25" min="1" max="40" step="1">
 </label>
 </div>
-<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
+<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
 <div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>
+<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>
 </section>
-<h2>Know which biweekly option you are offered</h2>
-<p>A non-accelerated biweekly amount may be set to keep the annual payment total close to the monthly arrangement. Earlier principal reduction can still affect interest slightly; the large acceleration effect comes from paying more during the year. Do not treat every option labeled biweekly as identical.</p>
+<p>A non-accelerated biweekly amount may be set to keep the annual payment total close to the monthly arrangement. Earlier principal reduction can still affect interest slightly. The large acceleration effect comes from paying more during the year. Do not treat every option labeled biweekly as identical.</p>
 <p>The <a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages/pay-mortgage-faster.html">FCAC guidance on paying a mortgage faster</a> explains payment-frequency and prepayment choices. Confirm the actual amount and dates with your lender, including rounding and any allowance restrictions.</p>
-<h2>What this comparison calculates</h2>
+<h2>Read the balance at renewal</h2>
+<p>Compare balances on the same renewal date. The lender can confirm how early payments are applied and whether the change counts against a prepayment privilege. Check the months with a third debit against your pay dates before authorising the switch.</p>
 <p>The model converts the semiannual quoted rate into equivalent monthly and 26-period annual rates. It uses the unrounded half-monthly amount for the accelerated simulation, reduces the balance each period, and makes a smaller final payment. The displayed number of two-week periods is a model result, not a promised discharge date.</p>
-<p>A calendar year is not exactly 26 two-week periods. Real payment dates, leap years, lender accrual conventions and changes at renewal can produce differences. Both scenarios hold the starting rate unchanged so you can isolate the payment-pattern effect.</p>
-<h2>Fit the extra commitment into your budget</h2>
-<p>Check annual cash, not only whether the fortnightly debit looks smaller. Payroll frequency can help you organize the transfer, but receiving pay fortnightly does not create another month's income relative to the same annual salary.</p>
-<p>Use the <a href="/blog/canada-prepayment-calculator">prepayment tool</a> if you prefer a permitted lump sum instead of a permanently larger annual commitment. Keep an emergency reserve and ask how to change frequency without fees.</p>
-<h3>Does accelerating change my renewal date?</h3>
-<p>It does not automatically rewrite the contract term. The balance at renewal can be smaller while the current rate still expires on the agreed date. Future total interest depends on subsequent rates and payments.</p>
-<h2>What does the shorter schedule cost on payday?</h2>
-<p>A borrower paid every other Friday can choose a shorter amortization or keep a longer schedule with accelerated payments. The bank quotes a monthly figure for each. Converting both into the same pay cycle makes the trade-off easier to see.</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Illustrative inputs (CAD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Starting principal</td><td>520,000</td><td>520,000</td></tr><tr><td>Annual rate (%)</td><td>3.99</td><td>3.99</td></tr><tr><td><strong>Remaining repayment years</strong></td><td><strong>25</strong></td><td><strong>20</strong></td></tr></tbody></table></div>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Results (CAD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Modeled payoff</td><td>569 two-week periods</td><td>462 two-week periods</td></tr><tr><td>Monthly baseline</td><td>2,732.49</td><td>3,139.39</td></tr><tr><td>Half-month payment every two weeks</td><td>1,366.24</td><td>1,569.70</td></tr><tr><td>Extra annual scheduled cash (13 vs 12 payments)</td><td>2,732.49</td><td>3,139.39</td></tr><tr><td>Modeled accelerated interest</td><td>257,377.56</td><td>203,832.19</td></tr></tbody></table></div>
-<p>Twice a month gives 24 withdrawals a year. Every other Friday usually gives 26. Two months may therefore have three withdrawals even if your salary arrives just twice. Mark the actual dates on a calendar and check the lowest account balance before committing to the shorter schedule. Confirm whether your lender permits a switch back without a fee.</p>
-<p><a href="/tools/canada/payment-frequency">Open the Canada payment frequency tool</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<p>Use the <a href="/blog/canada-prepayment-calculator">prepayment</a> if you prefer a permitted lump sum instead of a permanently larger annual commitment. Keep an emergency reserve and ask how to change frequency without fees.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/canada/payment-frequency">Open Payment Frequency Comparison</a></li><li><a href="/blog/canada-prepayment-calculator">Canada Prepayments: Model a Lump Sum Without Guessing the Penalty</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 </div><!-- .main-content -->

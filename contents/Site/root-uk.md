@@ -6,7 +6,7 @@
 
 Enter the financed principal, the rate you want to test and the repayment years. A short fixed-rate deal can expire before the mortgage is repaid. Constant-rate lifetime interest is an illustration, not a prediction of every future refix.
 
-At GBP 262,500, an assumed 4.48% and 25 years, the monthly repayment model gives GBP 1,456.08. Actual daily accrual, dates, financed product fees and lender rounding can change the disclosure figures. Keep council tax, insurance, service charges and maintenance outside the P&I number.
+Compare the first full repayment on the lender’s illustration with this monthly figure. A completion date partway through a month can make the first debit unusual. Check whether the product fee was added to the balance. Keep council tax, insurance and service charges in your separate budget. See [how to read the repayment schedule](/blog/uk-amortization-calculator).
 
 ## SDLT has a limited scope here
 

@@ -27,3 +27,7 @@ Use current [Income Tax Department guidance](https://www.incometax.gov.in/) and 
 ## Before accepting an offer
 
 Check the lender's key facts, annual percentage cost where disclosed, reset terms, permitted prepayments and charges. The calculator does not assess income, credit, valuation or approval. See the [general calculator guide](/blog/how-to-use-mortgage-calculator) and [methodology](/methodology) for the assumptions that need checking.
+
+## When your next debit changes
+
+Match the effective date on the reset notice to the first affected EMI. Check whether the lender kept the debit unchanged and extended the schedule instead. The [EMI reset guide](/blog/india-emi-reset) shows where to look, and the [amortization table](/tools/india/amortization) helps reconcile principal after a part-payment.

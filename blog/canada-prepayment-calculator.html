@@ -244,6 +244,8 @@
   <meta name="theme-color" content="#0B1D3A">
 <link rel="stylesheet" href="/css/us-blog.css?v=8de0ab0f445c">
 <script src="/js/global-blog-calculators.js?v=712bf186bf22" defer></script>
+<link rel="stylesheet" href="/css/compare-results.css">
+<script src="/js/compare-results.js" defer></script>
 <link rel="stylesheet" href="/css/canada-calculators.css?v=7c2f7f6c9e9c">
 </head>
 
@@ -330,6 +332,8 @@
 <div class="article-content">
 <p>Extra principal reduces future interest when the loan terms permit it, but an attractive interest-saving estimate is not permission to send a large payment. A closed mortgage can limit the size, timing or frequency of penalty-free prepayments.</p>
 <p>Use this tool after checking the allowance in the contract. It models a lump sum paid alongside a selected monthly payment and compares it with the same loan without the lump sum.</p>
+<h2>Find the privilege reset date</h2>
+<p>A statement can show both an annual lump-sum limit and a separate right to increase each regular instalment. Read the anniversary clause and subtract payments already applied against the relevant limit. Check whether any unused room expires.</p>
 <section class="us-calc" data-global-calculator="prepay" data-currency="CAD" data-compounding="semiannual" aria-labelledby="global-calc-title">
 <h2 id="global-calc-title">Try the assumptions</h2>
 <p>Amounts are CAD. Enter your current figures, then press Calculate estimate. The tool does not establish approval.</p>
@@ -350,30 +354,19 @@
 <input id="global-month" name="month" type="number" required value="" min="1" max="480" step="1">
 </label>
 </div>
-<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset example</button></div></form>
+<div class="us-actions"><button type="submit" hidden>Calculate estimate</button><button type="reset">Reset inputs</button></div></form>
 <div hidden tabindex="-1" data-results role="status" aria-live="polite" aria-atomic="true"><p>Enable JavaScript for the interactive estimate. The worked explanations and sources remain available below.</p></div><p class="result-education">Educational estimate, not financial advice. <a href="/disclaimer">Disclaimer</a> · <a href="/methodology">Methodology</a> · <a href="/corrections-policy">Corrections</a>.</p>
-<noscript><p>The interactive estimate requires JavaScript. Read the worked examples and sources below.</p></noscript>
+<noscript><p>The interactive estimate requires JavaScript. Read the guide and sources below.</p></noscript>
 </section>
-<h2>Establish the allowance first</h2>
 <p>The <a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages/pay-mortgage-faster.html">FCAC prepayment guidance</a> explains that lump-sum and regular-payment privileges vary. Ask which principal amount the allowance uses, when it resets, whether unused allowance carries over, and whether payment increases have a separate limit.</p>
-<p>For example, <strong>if</strong> a contract permits 15% of CAD 520,000 per allowance year, the nominal allowance is CAD 78,000. A proposed CAD 30,000 payment does not necessarily fit if earlier prepayments have already used most of that allowance. Calendar-year and anniversary-year arrangements should not be treated as interchangeable.</p>
-<h2>What the result includes</h2>
 <p>The baseline is a monthly semiannual-compounding fixed-rate model. The lump sum reduces the balance after that month's interest and alongside the scheduled payment. The simulation retains the scheduled monthly payment and adjusts the final payment when the loan is cleared.</p>
-<p>The savings apply across the modeled amortization with the entered rate held constant. They are not savings guaranteed during only the remaining contract term. Future renewals, rate changes, fees and the value of cash kept elsewhere can alter the outcome.</p>
-<h2>Get a written charge before breaking a mortgage</h2>
+<h2>Match the saving to the time you will keep the loan</h2>
+<p>Compare the unpaid balance at renewal with and without the extra payment using the bank’s schedule. Part of the difference is simply your extra cash. Deduct that cash before treating the rest as interest saved. For an early discharge obtain the penalty for the actual payout date.</p>
 <p>An interest-rate differential, three-month-interest charge, discharge fee or cashback condition cannot be inferred reliably from principal and note rate alone. A general calculator should not invent your lender's comparison rate or decide which balance an allowance applies to.</p>
 <p>Ask for an itemized payout or prepayment statement and its validity date. If the decision involves refinancing rather than simply paying permitted extra principal, also compare closing costs and the new repayment timeline.</p>
-<h3>Does the model tell me the best use of my cash?</h3>
-<p>No. It does not compare emergency reserves, higher-cost debt, investment risk or tax effects. It shows one loan-path difference under stated assumptions.</p>
-<h3>Can I use it for recurring extra payments?</h3>
-<p>Use the <a href="https://itools-ioutils.fcac-acfc.gc.ca/MC-CH/MortgageCalculator.aspx">FCAC calculator</a> or your Canadian lender's tool with the appropriate rate convention for the precise product. This page intentionally models a single Canadian lump sum.</p>
-<h2>Pay the bonus now or wait for renewal?</h2>
-<p>The money for a CAD 30,000 principal payment arrives in month 36. An upcoming renewal offers another possible payment date two years later. The regular monthly payment stays unchanged in this comparison.</p>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Illustrative inputs (CAD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Starting principal</td><td>520,000</td><td>520,000</td></tr><tr><td>Annual rate (%)</td><td>3.99</td><td>3.99</td></tr><tr><td>Remaining repayment years</td><td>25</td><td>25</td></tr><tr><td>Permitted lump sum</td><td>30,000</td><td>30,000</td></tr><tr><td><strong>Apply alongside payment month</strong></td><td><strong>36</strong></td><td><strong>60</strong></td></tr></tbody></table></div>
-<div class="us-table-scroll" tabindex="0" role="region" aria-label="Scrollable example table"><table><thead><tr><th scope="col">Results (CAD)</th><th scope="col">Scenario A</th><th scope="col">Scenario B</th></tr></thead><tbody><tr><td>Months saved</td><td>25</td><td>23</td></tr><tr><td>Monthly baseline payment</td><td>2,732.49</td><td>2,732.49</td></tr><tr><td>Modeled interest saving</td><td>38,737.73</td><td>33,710.27</td></tr></tbody></table></div>
-<p>The difference in interest savings measures the advantage of paying earlier under one constant rate. It is an upper bound on what you might spend in penalties to make that timing worthwhile if the cash earns nothing elsewhere. Ask for a dated prepayment quote and the unused penalty-free allowance. A smaller payment now and the balance at renewal may be possible.</p>
-<p><a href="/tools/canada/amortization">Open the Canada amortization tool</a></p>
-<p class="disclaimer-text"><strong>Sources and scope:</strong> References below describe the relevant framework; confirm the source date and the rules for your own transaction. Rates, prices, costs and future scenarios are assumptions unless explicitly attributed. This is educational information, not a loan offer, approval, personal financial or tax advice. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
+<h2>Related tools and reading</h2>
+<ul><li><a href="/tools/canada/amortization">Open Canadian Amortization Schedule</a></li><li><a href="/blog/canada-amortization-calculator">Canada Amortization: Monthly and Accelerated Biweekly Payments</a></li></ul>
+<p class="disclaimer-text"><strong>Sources and scope:</strong> Check the effective date in the linked guidance and the terms in your own documents. This guide is educational. <a href="/authors/abdul-raheem">Publisher contact</a>. No independent licensed financial review is claimed. Read our <a href="/editorial-policy">editorial policy</a>, <a href="/corrections-policy">corrections policy</a> and <a href="/privacy-policy">privacy policy</a>.</p>
 </div>
 </article>
 

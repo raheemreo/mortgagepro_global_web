@@ -1,11 +1,20 @@
 'use strict';
+// A dated observation for teaching rate spreads, independent of the live feed.
 const fs=require('node:fs'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),example=require('../data/homepage-example.json');
-const {calculate}=require('../js/us-tools-models.js');
-const values=calculate('mortgage',example).values;
-const money=x=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(x);
-const file=path.join(root,'index.html');let s=fs.readFileSync(file,'utf8');
-const fields={price:money(example.price),down:money(example.price*example.down/100)+' ('+example.down+'%)',rate:example.rate+'% ('+example.years+'-yr fixed assumption)',payment:money(values.pi),interest:money(values.interest)};
-for(const [key,value]of Object.entries(fields))s=s.replace(new RegExp('(<[^>]+data-home-example="'+key+'"[^>]*>)[^<]*(<\\/[^>]+>)'),(_,a,b)=>a+value+b);
+const survey=require('../data/homepage-example.json');
+const fields={
+  observed:new Date(survey.observed+'T00:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'}),
+  fixed30:survey.fixed30.toFixed(2)+'%',
+  fixed15:survey.fixed15.toFixed(2)+'%',
+  spread:Math.round((survey.fixed30-survey.fixed15)*100)+' basis points'
+};
+const file=path.join(__dirname,'../index.html');
+let s=fs.readFileSync(file,'utf8');
+for(const [key,value] of Object.entries(fields)){
+ const field=new RegExp('(<[^>]+data-survey="'+key+'"[^>]*>)[^<]*(<\\/[^>]+>)');
+ if(!field.test(s))throw Error('Missing survey field '+key);
+ s=s.replace(field,(_,a,b)=>a+value+b);
+}
+if(!s.includes('href="'+survey.source+'"'))throw Error('Survey citation missing');
 fs.writeFileSync(file,s);
-module.exports={fields};
+

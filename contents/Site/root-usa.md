@@ -4,7 +4,7 @@
 
 ## Read the payment components
 
-The base repayment spreads financed principal over monthly periods at the entered annual rate. Property tax, homeowners insurance and assumed monthly PMI are shown separately. HOA, maintenance and closing expenses are outside this root tool's payment.
+Find Estimated Total Monthly Payment on the first page of your Loan Estimate. Compare principal and interest first, then mortgage insurance and estimated escrow. An item marked as outside escrow still needs a place in your budget. The [detailed housing payment calculator](/tools/usa/piti) also separates HOA dues.
 
 PITI means principal, interest, property taxes and homeowners insurance. Mortgage insurance is an additional item; it should not be confused with homeowners insurance. Use the [PITI guide](/blog/usa-piti-calculator) to compare the categories with a lender disclosure.
 

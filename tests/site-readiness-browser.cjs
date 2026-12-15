@@ -36,10 +36,17 @@ async function checkGuide(page,id,width){
   return text;
  }
  const before=await scenario(samples[id]);
+ const comparison=article.locator('.compare-results');
+ await comparison.getByRole('button',{name:'Keep for comparison'}).click({timeout:5000});
+ assert.equal(await comparison.locator('thead th').count(),2,id);
  if(alternatives[id]){
   const after=await scenario(alternatives[id]);
   assert.notEqual(before,after,id+' alternative did not change');
+  assert.equal(await comparison.locator('thead th').count(),3,id);
+  assert.match(await comparison.innerText(),/Changed input/,id);
  }
+ await comparison.getByRole('button',{name:'Clear comparison'}).click();
+ assert.equal(await comparison.locator('table').count(),0,id);
 }
 (async()=>{
  const server=http.createServer((req,res)=>{let f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,base).pathname));if(!f.startsWith(root+'/')){res.writeHead(403).end();return;}if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){res.writeHead(404).end();return;}res.setHeader('Content-Type',f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.json')?'application/json':'text/html');fs.createReadStream(f).pipe(res);});await new Promise(r=>server.listen(8875,'127.0.0.1',r));

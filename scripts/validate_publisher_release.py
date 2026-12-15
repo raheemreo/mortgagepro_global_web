@@ -36,16 +36,16 @@ def validate():
    assert 'data-rate="usa.fed"'in s and not re.search(r'<div class="mrc-val">[0-9.]+%',s)
   if name.startswith('tools/'):
    assert '/authors/abdul-raheem'in s and'data-result-notice'in s,(name,'attribution/notice')
-   assert 'Worked 'in s,(name,'example')
+   assert 'class="worked-example"' not in s,(name,'sample data')
    assert noindex==(route in redirects),(name,'tool indexing')
    if not noindex and not route.endswith('/mortgage'):
     released_tools.add(route.removeprefix('/tools/'))
-    assert 'aria-label="Alternative calculation"' in s and 'NaN' not in s.split('<!-- EDITORIAL CONTENT -->')[-1].split('<!-- END EDITORIAL CONTENT -->')[0],name
-   if not noindex:assert s.count('<details>')>=3 and'tool-explanation'in s,(name,'editorial gate')
+    assert 'class="document-check"' in s and 'NaN' not in s.split('<!-- EDITORIAL CONTENT -->')[-1].split('<!-- END EDITORIAL CONTENT -->')[0],name
+   if not noindex:assert '/js/compare-results.js' in s and 'tool-explanation' in s and 'class="document-check"' in s and (not route.endswith('/mortgage') or s.count('<details>')>=3),(name,'editorial gate')
  assert not{d:p for d,p in descs.items()if len(p)>1},'Duplicate descriptions'
  urls=[e.text for e in ET.parse(ROOT/'sitemap.xml').findall('.//{*}loc')]
  assert len(urls)==len(set(urls))and set(urls)==indexed,('sitemap',set(urls)^indexed)
- assert released_tools==set(json.loads((ROOT/'contents/Tools/reading-results.json').read_text())), 'Unmatched example'
+ assert released_tools==set(json.loads((ROOT/'contents/Tools/reading-results.json').read_text())), 'Unmatched results guide'
  reachable=set();queue=['/']
  while queue:
   current=queue.pop()
