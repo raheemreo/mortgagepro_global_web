@@ -36,3 +36,16 @@ test('guides keep source attribution and support comparison exactly where calcul
  assert.equal(guides.length,45);assert.equal(calculators,38);
  assert.doesNotMatch(read('js/compare-results.js'),/localStorage|sessionStorage|fetch\(|XMLHttpRequest|innerHTML|sendBeacon/);
 });
+
+test('public navigation reflects the published inventory and the visible instructions',()=>{
+ const home=read('index.html'), ca=read('canada-mortgage-calculator.html');
+ const listed=new Set(Array.from(read('blog/index.html').matchAll(/href="(\/blog\/[a-z0-9-]+)" class="blog-card"/g),m=>m[1]));
+ assert.equal(listed.size,45);
+ assert.ok(home.includes('data-guide-count>'+listed.size+' guides<'));
+ assert.doesNotMatch(ca,/\d+\+ calculators/);
+ const tools=new Set(Array.from(ca.matchAll(/href="\/tools\/canada\/([a-z0-9-]+)"/g),m=>m[1]));
+ assert.deepEqual(tools,new Set(Object.keys(checks).filter(k=>k.startsWith('canada/')).map(k=>k.split('/')[1])));
+ const how=Array.from(home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),m=>JSON.parse(m[1])).find(x=>x['@type']==='HowTo');
+ for(const step of how.step)assert.ok(home.includes('<h2>'+step.position+'. '+step.name+'</h2>')&&home.includes('<p>'+step.text+'</p>'),step.name);
+ assert.ok(home.includes('At zero interest, EMI = P / n.'));
+});

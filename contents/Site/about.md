@@ -6,7 +6,7 @@ MortgagePro Global is a mortgage-planning website published by REO Technologies.
 
 ## What the site can help you do
 
-A monthly repayment is only one part of a home-buying budget. Our guides explain how principal, interest, deposit, insurance, taxes and fees fit together. Worked examples make the assumptions visible so you can change them for your own planning.
+A monthly repayment is only one part of a home-buying budget. Our guides explain how principal, interest, deposit, insurance, taxes and fees fit together. Our [guides](/blog/) show where to find the figures in a lender’s paperwork. In the [US term comparison](/tools/usa/term-comparison), for instance, you can hold the borrowing rate steady and see how a shorter term affects each payment. Use [our comparison instructions](/methodology) to check two sets of figures.
 
 Country pages use different currencies and product assumptions. A Canadian fixed-rate illustration can use a semiannual rate convention, for example, while a simple monthly repayment model elsewhere may divide the annual percentage by twelve. Actual lenders can use daily accrual, different payment dates and product-specific rules.
 

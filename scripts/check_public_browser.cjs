@@ -1,10 +1,41 @@
 'use strict';
-// Independent browser smoke test of public HTML. Never interact with a challenge,
-// send credentials or contact ad, measurement or third-party endpoints.
-const {chromium} = require('playwright');
+// This independent smoke test never solves a challenge, sends credentials,
+// or contacts ad, measurement or third-party endpoints.
 const {verifyPages} = require('./verify_rate_publication.cjs');
 
+async function checkDocument(page, url) {
+  // Capture the initial document status before any browser redirect. A
+  // challenge must stay a failed check even if a later page renders normally.
+  let challenge;
+  const observe = response => {
+    if (response.request().resourceType() !== 'document') return;
+    const headers = response.headers();
+    if (headers['cf-mitigated'] !== 'challenge') return;
+    const ray = headers['cf-ray'] || '';
+    const id = /^[-a-zA-Z0-9]{1,48}$/.test(ray) ? ' cf-ray=' + ray : '';
+    challenge = new Error('Cloudflare challenge on public document. HTTP ' + response.status() + id, {cause:'access'});
+  };
+  page.on('response', observe);
+  try {
+    const response = await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
+    if (challenge) throw challenge;
+    if (!response) throw Error('No public document response');
+    const headers = await response.allHeaders();
+    if (headers['cf-mitigated']==='challenge') throw new Error('Cloudflare challenge on public document', {cause:'access'});
+    if (response.url()!==url || response.request().redirectedFrom() || page.url()!==url) {
+      throw Error('Unexpected public URL or redirect. Final HTTP ' + response.status());
+    }
+    if (response.status()===200 && await page.locator('h1').count()!==1) throw Error('Expected a single page heading');
+    return {headers:new Headers(headers),status:response.status(),text:()=>response.text()};
+  } catch (error) {
+    throw challenge || error;
+  } finally {
+    page.off('response',observe);
+  }
+}
+
 async function main() {
+  const {chromium} = require('playwright');
   const browser = await chromium.launch();
   try {
     const context = await browser.newContext({serviceWorkers:'block'});
@@ -15,18 +46,11 @@ async function main() {
       return route.continue();
     });
     const page = await context.newPage();
-    await verifyPages(async url=>{
-      const response = await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
-      if (!response || response.url() !== url || response.request().redirectedFrom()) throw Error('Unexpected public URL or redirect');
-      const headers=await response.allHeaders();
-      if (response.status()===200 && !headers['cf-mitigated'] && await page.locator('h1').count()!==1) {
-        throw Error('Expected a single page heading');
-      }
-      return {headers:new Headers(headers),status:response.status(),text:()=>response.text()};
-    });
+    await verifyPages(url=>checkDocument(page,url));
     console.log('Public browser verified the sitemap pages on mortgageproglobal.com. No ad requests were made.');
   } finally {
     await browser.close();
   }
 }
-main().catch(error=>{console.error(error.message);process.exitCode=1;});
+if (require.main===module) main().catch(error=>{console.error(error.message);process.exitCode=1;});
+module.exports={checkDocument};
