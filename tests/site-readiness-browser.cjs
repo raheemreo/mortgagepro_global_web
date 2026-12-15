@@ -43,7 +43,12 @@ async function checkGuide(page,id,width){
   const after=await scenario(alternatives[id]);
   assert.notEqual(before,after,id+' alternative did not change');
   assert.equal(await comparison.locator('thead th').count(),3,id);
-  assert.match(await comparison.innerText(),/Changed input/,id);
+  // CSS can capitalize table headings. Check the semantic label and both actual values.
+  const changed=comparison.locator('tbody tr').first();
+  assert.match(await changed.locator('th').textContent(),/^Changed input · .+/,id);
+  const cells=await changed.locator('td').allTextContents();
+  assert.equal(cells.length,2,id);
+  assert.notEqual(cells[0],cells[1],id);
  }
  await comparison.getByRole('button',{name:'Clear comparison'}).click();
  assert.equal(await comparison.locator('table').count(),0,id);
