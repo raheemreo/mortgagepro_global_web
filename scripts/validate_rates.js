@@ -1,80 +1,52 @@
-/**
- * scripts/validate_rates.js
- * 
- * Verifies that data/rates.json satisfies all production requirements:
- *   - Schema validity (v2)
- *   - Numeric rates & non-empty strings
- *   - Valid ISO dates
- *   - Valid source URLs
- *   - No NaN or negative numbers
- *   - Proper status taxonomy ('live', 'reference', 'stale')
- */
-
-const fs = require('fs');
-const path = require('path');
-
-const ratesPath = path.resolve(__dirname, '..', 'data', 'rates.json');
-if (!fs.existsSync(ratesPath)) {
-  console.error('❌ data/rates.json does not exist!');
-  process.exit(1);
-}
-
-const data = JSON.parse(fs.readFileSync(ratesPath, 'utf8'));
-
-if (data.version !== 2) {
-  console.error('❌ Expected version: 2, got:', data.version);
-  process.exit(1);
-}
-
-const requiredJurisdictions = ['usa', 'canada', 'uk', 'australia', 'newzealand', 'india', 'europe'];
-const errors = [];
-
-requiredJurisdictions.forEach(j => {
-  if (!data.rates[j]) {
-    errors.push(`Missing jurisdiction: ${j}`);
-    return;
-  }
-  const instruments = Object.keys(data.rates[j]);
-  if (instruments.length === 0) {
-    errors.push(`No instruments configured for: ${j}`);
-  }
-
-  instruments.forEach(inst => {
-    const item = data.rates[j][inst];
-    const key = `${j}.${inst}`;
-
-    // Rate validation
-    if (typeof item.rate === 'number') {
-      if (isNaN(item.rate) || !isFinite(item.rate) || item.rate < 0) {
-        errors.push(`${key}: invalid numeric rate (${item.rate})`);
+'use strict';
+const assert = require('node:assert/strict');
+const {validDate, validObservation, freshness, day} = require('../lib/rate-data.cjs');
+const expected = {
+  usa:{fed:'policy',fixed30:'weekly',fixed15:'weekly',prime:'daily',fedEffective:'daily'},
+  canada:{boc:'daily',fixed5:'weekly',prime:'weekly'}, uk:{boe:'policy'},
+  australia:{rba:'policy'},newzealand:{ocr:'policy'},india:{repo:'policy'},europe:{ecb:'policy'}
+};
+const hosts = {
+  usa:'www.federalreserve.gov',uk:'www.bankofengland.co.uk',australia:'www.rba.gov.au',
+  newzealand:'www.rbnz.govt.nz',india:'www.rbi.org.in',europe:'www.ecb.europa.eu',canada:'www.bankofcanada.ca'
+};
+function validate(data) {
+  const at = new Date(data.generatedAt);
+  assert.equal(at.toISOString(),data.generatedAt);
+  assert.equal(data.version,2);
+  assert.deepEqual(Object.keys(data.rates).sort(),Object.keys(expected).sort());
+  for (const [market,keys] of Object.entries(expected)) {
+    const group = data.rates[market];
+    assert.deepEqual(Object.keys(group).sort(),Object.keys(keys).sort(),market);
+    for (const [k,cadence] of Object.entries(keys)) {
+      const a = group[k],id = market+'.'+k;
+      const policy = cadence === 'policy';
+      assert.equal(a.kind,policy?'policy':'observation',id);
+      assert.equal(a.unit,'%',id);
+      assert.ok(a.source?.trim() && a.instrument?.trim(),id);
+      const url = new URL(a.sourceUrl);
+      const host = market==='usa' && !policy ? 'fred.stlouisfed.org' : hosts[market];
+      assert.ok(url.origin==='https://'+host && !url.username && !url.password && !url.searchParams.has('api_key'),id);
+      assert.ok(validDate(a.effectiveDate) && validDate(a.lastVerified) &&
+        a.effectiveDate<=a.lastVerified && a.lastVerified<=day(at),id);
+      if (policy) {
+        assert.ok(validDate(a.reviewAfter) && a.reviewAfter>a.lastVerified,id);
+        if (a.needsReview!==undefined) assert.equal(typeof a.needsReview,'boolean',id);
+      } else assert.equal(a.cadence,cadence,id);
+      if (id==='usa.fed') {
+        const parts = /^(\d+\.\d{2})% – (\d+\.\d{2})%$/.exec(a.rate);
+        assert.ok(parts && +parts[1]<+parts[2] && +parts[2]<=50,id);
+        assert.equal(a.formatted,a.rate,id);
+      } else {
+        assert.ok(typeof a.rate==='number' && validObservation(a.rate,a.effectiveDate,at),id);
+        assert.equal(a.formatted,a.rate.toFixed(2)+'%',id);
       }
-    } else if (typeof item.rate !== 'string' || item.rate.trim() === '') {
-      errors.push(`${key}: invalid rate format`);
+      assert.deepEqual({status:a.status,isLive:a.isLive},freshness(a,at),id);
     }
-
-    // Source & URL
-    if (!item.source || item.source.trim() === '') errors.push(`${key}: missing source`);
-    if (!item.sourceUrl || !item.sourceUrl.startsWith('http')) errors.push(`${key}: invalid sourceUrl (${item.sourceUrl})`);
-
-    // Dates
-    if (!item.effectiveDate || isNaN(new Date(item.effectiveDate).getTime())) errors.push(`${key}: invalid effectiveDate (${item.effectiveDate})`);
-    if (!item.lastVerified || isNaN(new Date(item.lastVerified).getTime())) errors.push(`${key}: invalid lastVerified (${item.lastVerified})`);
-
-    // Status
-    if (!['live', 'reference', 'stale'].includes(item.status)) errors.push(`${key}: invalid status (${item.status})`);
-    if (typeof item.isLive !== 'boolean') errors.push(`${key}: isLive must be boolean`);
-
-    // Truth in labeling: reference items must not be marked isLive = true
-    if (item.status === 'reference' && item.isLive === true) {
-      errors.push(`${key}: reference rate cannot be marked isLive = true!`);
-    }
-  });
-});
-
-if (errors.length > 0) {
-  console.error('❌ Validation failed with errors:');
-  errors.forEach(e => console.error('  -', e));
-  process.exit(1);
-} else {
-  console.log('✅ ALL VALIDATION CHECKS PASSED: rate snapshot schema is valid (not a policy-compliance certification).');
+  }
 }
+if (require.main === module) {
+  validate(require('../data/rates.json'));
+  console.log('PASS: 13 rate records, sources, dates, display values and snapshot statuses across seven markets.');
+}
+module.exports = {validate};

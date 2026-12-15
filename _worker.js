@@ -174,7 +174,10 @@ Sitemap: https://mortgageproglobal.com/sitemap.xml
         });
       }
       const cache = caches.default;
+      const now = Date.now();
+      const today = new Date(now).toISOString().slice(0, 10);
       const cacheUrl = new URL('/api/rates', url);
+      cacheUrl.searchParams.set('day', today);
       cacheUrl.searchParams.set('snapshot', snapshot.generatedAt);
       const cacheKey = new Request(cacheUrl);
       const cachedResponse = await cache.match(cacheKey);
@@ -182,23 +185,21 @@ Sitemap: https://mortgageproglobal.com/sitemap.xml
       // Reassess stored observations even when an upstream service is unavailable.
       for (const items of Object.values(snapshot.rates)) for (const item of Object.values(items)) {
         if (item.kind === 'historical') { item.status = 'stale'; item.isLive = false; }
-        else if (item.kind === 'policy') { item.status = Date.parse(item.reviewAfter) >= Date.now() ? 'reference' : 'stale'; item.isLive = false; }
+        else if (item.kind === 'policy') { item.status = !item.needsReview && today < item.reviewAfter ? 'reference' : 'stale'; item.isLive = false; }
         else {
-          const days = (Date.now() - Date.parse(item.effectiveDate)) / 86400000;
-          const limit = item.cadence === 'weekly' || /Mortgage|5-Year/.test(item.instrument) ? 10 : 4;
-          item.isLive = Number.isFinite(days) && days >= -1 && days <= limit;
+          const days = (Date.parse(today) - Date.parse(item.effectiveDate)) / 86400000;
+          const limit = item.cadence === 'weekly' ? 10 : 4;
+          item.isLive = Number.isFinite(days) && days >= 0 && days <= limit;
           item.status = item.isLive ? 'live' : 'stale';
         }
       }
 
       // Public-source refresh. Never expose credentials in JSON or logs.
-      const now = Date.now();
-      const today = new Date(now).toISOString().slice(0, 10);
       const valid = (value, date) => {
-        if (!['string', 'number'].includes(typeof value) || String(value).trim() === '' || !/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return false;
+        if (!['string', 'number'].includes(typeof value) || !/^\d+(?:\.\d+)?$/.test(String(value)) || !/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return false;
         const number = Number(value), time = Date.parse(date);
         return Number.isFinite(number) && number >= 0 && number <= 50 && Number.isFinite(time)
-          && new Date(time).toISOString().slice(0, 10) === date && time <= now + 86400000;
+          && new Date(time).toISOString().slice(0, 10) === date && date <= today;
       };
       const specs = [
         {country: 'canada', name: 'boc', series: 'V39079', cadence: 'daily'},
@@ -221,7 +222,7 @@ Sitemap: https://mortgageproglobal.com/sitemap.xml
             sourceUrl = 'https://www.bankofcanada.ca/valet/observations/' + spec.series + '/json';
             upstream = sourceUrl + '?recent=5';
           }
-          const response = await fetch(upstream, {signal: controller.signal});
+          const response = await fetch(upstream, {signal: controller.signal, redirect: 'error'});
           if (!response.ok) return;
           const json = await response.json();
           const obs = (json.observations || [])
@@ -230,9 +231,9 @@ Sitemap: https://mortgageproglobal.com/sitemap.xml
           if (!obs || !snapshot.rates[spec.country]?.[spec.name]) return;
           const rate = Number(spec.country === 'usa' ? obs.value : obs[spec.series].v), date = obs.date || obs.d;
           const item = snapshot.rates[spec.country][spec.name];
-          if (item.effectiveDate && date < item.effectiveDate) return;
-          const days = (now - Date.parse(date)) / 86400000, fresh = days <= (spec.cadence === 'weekly' ? 10 : 4);
-          Object.assign(item, {rate, formatted: rate.toFixed(2) + '%', effectiveDate: date, lastVerified: today, sourceUrl, source: spec.country === 'usa' ? (spec.name.startsWith('fixed') ? 'Freddie Mac PMMS via FRED' : 'Federal Reserve Board H.15 via FRED') : 'Bank of Canada Valet API', kind: 'observation', cadence: spec.cadence, status: fresh ? 'live' : 'stale', isLive: fresh});
+          if (date < item.effectiveDate || today < item.lastVerified) return;
+          const days = (Date.parse(today) - Date.parse(date)) / 86400000, fresh = days <= (spec.cadence === 'weekly' ? 10 : 4);
+          Object.assign(item, {rate, formatted: rate.toFixed(2) + '%', effectiveDate: date, lastVerified: today, sourceUrl, kind: 'observation', cadence: spec.cadence, status: fresh ? 'live' : 'stale', isLive: fresh});
         } catch (_) {
           // Keep the original value and its actual last-verified date on failure.
         } finally { clearTimeout(timer); }
@@ -245,7 +246,7 @@ Sitemap: https://mortgageproglobal.com/sitemap.xml
         status: 200,
         headers: {
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": "public, max-age=21600, s-maxage=21600",
+          "Cache-Control": "public, max-age=" + Math.min(21600, Math.floor((86400000 - now % 86400000) / 1000)),
           "Access-Control-Allow-Origin": "*",
           "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
         },

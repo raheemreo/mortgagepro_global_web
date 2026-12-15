@@ -52,7 +52,20 @@ async function checkGuide(page,id,width){
    const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'/'+slug+'.html',{waitUntil:articles.includes(slug)?'load':'networkidle'});
    assert.equal(await p.locator('h1').count(),1,slug+' H1');
    if(articles.includes(slug))await checkGuide(p,slug.slice(5),width);
+   if(slug==='data-sources'){
+    const rows=await p.locator('[data-source-row]').evaluateAll(rows=>rows.map(row=>{
+     const [country,key]=row.dataset.sourceRow.split('.');
+     const item=window.RATES_DETAIL.rates[country][key];
+     return row.cells[1].textContent===item.formatted && row.cells[2].textContent.endsWith(item.effectiveDate)
+       && row.cells[3].textContent===item.lastVerified && row.cells[5].querySelector('a').getAttribute('href')===item.sourceUrl;
+    }));
+    assert.equal(rows.length,13);assert.ok(rows.every(Boolean),'source table mismatch');
+   }
    if(calculators[slug]){
+    const references=p.locator('.benchmark-reference [data-rate-meta] .rate-badge');
+    assert.equal(await references.count(),1,slug+' missing benchmark');
+    assert.match(await references.innerText(),/Source checked \d{4}-\d{2}-\d{2}/);
+
     const[id,field,cache]=calculators[slug];const form=p.locator('#'+id+'-calc-form');
     if(id==='canada'){for(const [k,v]of Object.entries({price:700000,down:10,rate:3.99,income:150000,tax:3000,heat:120}))await form.locator('#can-'+k).fill(String(v));}
     if(id==='uk'){for(const[k,v]of Object.entries({price:380000,down:15,rate:4.75}))await form.locator('#uk-'+k).fill(String(v));}

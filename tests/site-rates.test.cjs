@@ -2,8 +2,8 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const {validObservation,freshness,applyObservation,latestObservation}=require('../lib/rate-data.cjs');
 const snapshot=JSON.parse(fs.readFileSync(__dirname+'/../data/rates.json','utf8'));
 const now=new Date('2026-10-25T12:00:00Z');
-test('dated October policy reference fixtures and primary links',()=>{
- for(const[c,k,expected,date]of [['usa','fed','3.75% – 4.00%','2026-09-17'],['australia','rba',4.6,'2026-09-30'],['india','repo',5.5,'2026-10-07'],['europe','ecb',2.65,'2026-09-16'],['uk','boe',3.75,'2025-12-18'],['newzealand','ocr',2.75,'2026-09-02']]){const a=snapshot.rates[c][k];assert.equal(a.rate,expected);assert.equal(a.effectiveDate,date);assert.match(a.lastVerified,/^\d{4}-\d{2}-\d{2}$/);assert.match(a.sourceUrl,/^https:\/\//);assert.equal(a.kind,'policy');assert.equal(a.isLive,false);}
+test('dated December policy reference fixtures and primary links',()=>{
+ for(const[c,k,expected,date]of [['usa','fed','4.00% – 4.25%','2026-12-10'],['australia','rba',4.85,'2026-11-04'],['india','repo',6,'2026-12-04'],['europe','ecb',2.65,'2026-09-16'],['uk','boe',4,'2026-11-05'],['newzealand','ocr',3,'2026-12-09']]){const a=snapshot.rates[c][k];assert.equal(a.rate,expected);assert.equal(a.effectiveDate,date);assert.match(a.lastVerified,/^\d{4}-\d{2}-\d{2}$/);assert.match(a.sourceUrl,/^https:\/\//);assert.equal(a.kind,'policy');assert.equal(a.isLive,false);}
 });
 test('observation validation rejects placeholders, malformed dates, infinity and future observations',()=>{
  for(const v of [null,'',' ','.','null',Infinity,NaN,-1,99,[],{}])assert.equal(validObservation(v,'2026-10-22',now),false,String(v));
@@ -37,7 +37,7 @@ test('missing snapshot gives 503 instead of inventing current fallback rates',as
 });
 test('upstream outage preserves snapshot generation and verification dates',async()=>{
  const data=structuredClone(snapshot);data.rates.usa.fixed30.lastVerified='2026-01-01';data.rates.usa.fixed30.effectiveDate='2026-01-01';
- const r=await worker().fetch(new Request('https://example.com/api/rates'),{ASSETS:{fetch:async()=>Response.json(data)}}),d=await r.json();assert.equal(d.generatedAt,snapshot.generatedAt);assert.equal(d.rates.usa.fixed30.lastVerified,'2026-01-01');assert.equal(d.rates.usa.fixed30.status,'stale');assert.equal(d.rates.usa.fed.rate,'3.75% – 4.00%');assert.ok(d.servedAt);
+ const r=await worker().fetch(new Request('https://example.com/api/rates'),{ASSETS:{fetch:async()=>Response.json(data)}}),d=await r.json();assert.equal(d.generatedAt,snapshot.generatedAt);assert.equal(d.rates.usa.fixed30.lastVerified,'2026-01-01');assert.equal(d.rates.usa.fixed30.status,'stale');assert.equal(d.rates.usa.fed.rate,'4.00% – 4.25%');assert.ok(d.servedAt);
 });
 test('edge cache identity contains the deployed snapshot generation',async()=>{
  let key;const w=worker(undefined,{match:async r=>{key=r.url;return null;},put:async()=>{}});await w.fetch(new Request('https://example.com/api/rates'),{ASSETS:{fetch:async()=>Response.json(snapshot)}});assert.equal(new URL(key).searchParams.get('snapshot'),snapshot.generatedAt);
@@ -50,6 +50,8 @@ test('worker rejects malformed observations and permits real zero observations',
 test('edge selects newest Canadian value from either observation ordering',async()=>{
  for(const reverse of[false,true]){
   const upstream=async uri=>{const series=new URL(uri).pathname.split('/observations/')[1].split('/')[0];let rows=[{d:'2026-10-21',[series]:{v:'6.19'}},{d:'2026-09-23',[series]:{v:'6.09'}}];if(reverse)rows.reverse();return Response.json({observations:rows});};
-  const r=await worker(upstream).fetch(new Request('https://example.com/api/rates'),{ASSETS:{fetch:async()=>Response.json(snapshot)}});assert.equal((await r.json()).rates.canada.fixed5.rate,6.19);
+  const fixture=structuredClone(snapshot);
+  Object.assign(fixture.rates.canada.fixed5,{effectiveDate:'2026-09-01',lastVerified:'2026-09-01',rate:5.1});
+  const r=await worker(upstream).fetch(new Request('https://example.com/api/rates'),{ASSETS:{fetch:async()=>Response.json(fixture)}});assert.equal((await r.json()).rates.canada.fixed5.rate,6.19);
  }
 });

@@ -6,17 +6,25 @@ A central bank's policy rate, a published mortgage survey and a personal lender 
 
 ## Policy references and source dates
 
+If your lender quotes 5.4% and a central bank lists 4%, which figure belongs in the calculator? Use the lender's rate for the matching loan period. A central bank sets policy for the financial system. Your contract determines how a change reaches your payment, if it reaches it at all.
+
 POLICY_RATE_TABLE
 
-For a policy decision, the effective date is when the recorded rate took effect. For a daily or weekly series, the date is the source's observation date; it is not necessarily the date of a rate change. The source-checked date records retrieval or review, not a new market observation. An unchanged policy rate can have an older effective date; a fresh page-load timestamp does not make an old figure newly verified. Policy references are flagged for review after their recorded review date.
+An **effective** date marks the start of a policy setting. An **observed** date identifies one reading in a series, such as Canada's overnight target. A central bank can leave a rate unchanged for months. The date we checked the source can therefore be much later than the date the setting took effect.
+
+A review date is our deadline for checking a decision. It is not a forecast. A **Review due** label means you should confirm the figure at the linked source before using it. The US target range has two limits. The effective federal funds rate below is a separate observation of overnight trading. For the euro area we show the main refinancing rate, which differs from the ECB deposit facility rate and from Euribor.
 
 ## Published mortgage and banking observations
 
-US mortgage survey observations come from [Freddie Mac PMMS](https://www.freddiemac.com/pmms), accessed through [FRED](https://fred.stlouisfed.org/). The survey is a dated benchmark, not a live quote for each borrower. Other FRED series, such as prime or an effective policy rate, measure different instruments.
+MARKET_RATE_TABLE
 
-Canadian observations use the [Bank of Canada Valet API](https://www.bankofcanada.ca/valet/docs). A conventional mortgage benchmark or chartered-bank prime series is not automatically the best retail offer for a particular applicant.
+The US 15-year and 30-year figures come from [Freddie Mac's weekly mortgage survey](https://www.freddiemac.com/pmms) via FRED. Compare like terms and ask how points and fees affect the offer. In Canada, the [five-year posted rate](https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/) can differ from a negotiated rate. Five years describes the term, while the amortization period can be much longer.
 
-Automated retrieval preserves the observation date. If a source fails, we retain the actual verification date and mark old observations accordingly. Unverified historical lender and market figures are labeled historical rather than represented as current quotes.
+## When a source changes or goes offline
+
+We check the US and Canadian series on a schedule. Each series keeps its own date. If a feed is unavailable, we keep its last accepted reading. After four UTC calendar days for daily data or ten for weekly data, we flag the figure for review. Opening the page does not renew an observation.
+
+For the six separately reviewed policy decisions, we check for discrepancies against official publications, including the [lower limit](https://fred.stlouisfed.org/series/DFEDTARL) and [upper limit](https://fred.stlouisfed.org/series/DFEDTARU) of the US range. If the New Zealand decision page is unavailable, we can cross-check the OCR against the [Bank for International Settlements policy series](https://data.bis.org/topics/CBPOL). We skip readings that predate the recorded decision. An automated comparison cannot change the decision date or renew a review. If a value differs, we flag the saved figure until the dated decision is checked. You can [report a discrepancy](/corrections-policy).
 
 ## Rules, taxes and insurance
 
