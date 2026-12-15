@@ -33,3 +33,13 @@ It can change the balance used, but allowance and redemption clauses can interac
 ### What if the new payment is higher?
 
 The calculator reports no break-even from monthly savings when there is no positive saving. A transaction may have other purposes, but this arithmetic does not establish that those purposes justify its cost.
+
+## Will the product fee pay for itself before a move?
+
+A household may move in 18 months but could also stay for three years. A lower rate looks attractive until the £1,500 switching cost is spread over the time they expect to keep the new loan.
+
+<!-- comparison -->
+
+The monthly saving is identical. The cash difference changes sign because the fee is paid only once. For a sale decision, also compare redemption balances and obtain an early repayment charge for both dates. A fee rolled into the mortgage changes the starting balance, so treating it as cash here would miss the interest charged on it.
+
+[Open the UK remortgage tool](/tools/uk/remortgage)

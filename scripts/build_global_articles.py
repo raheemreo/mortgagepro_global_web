@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the 35 non-US articles. Run alongside build_us_articles.py; stdlib only."""
+"""Build the 37 non-US articles. Run alongside build_us_articles.py; uses Node for reproducible examples."""
 from pathlib import Path
 import re, html, json, hashlib
 import build_us_articles as shared
 ROOT=Path(__file__).resolve().parents[1]
-DATE='2026-10-25'; DISPLAY='October 25, 2026'; BASE='https://mortgageproglobal.com'
+DATE='2026-12-15'; DISPLAY='December 15, 2026'; BASE='https://mortgageproglobal.com'
 def n(key,label,value,low=0,high=100000000,step='any'):return(key,label,value,low,high,step)
 def choice(key,label,items):return(key,label,items)
 RATE=n('rate','Annual rate (%) — assumed, not a quote',3.99,0,30)
@@ -42,7 +42,7 @@ for key in json.loads((ROOT/'data/country-tools-config.json').read_text())['enab
  MANUAL_COUNTRIES.update(name for name,value in COUNTRY_KEYS.items()if value==key)
 CONFIG={}
 def add(country,currency,slug,model=None,defaults=None):
- folder={'Canada':'Canada','UK':'UK','Australia':'Australia','New Zealand':'New Zealand','General':'General'}[country]
+ folder={'Canada':'Canada','UK':'UK','Australia':'Australia','New Zealand':'New Zealand','General':'General','India':'India','Europe':'Europe'}[country]
  CONFIG[slug]={'country':country,'currency':currency,'source':f'contents/{folder}/{slug}.md','model':model,'defaults':defaults or {},'comp':'semiannual' if country=='Canada' else 'monthly'}
 for suffix,model in [('mortgage-calculator','payment'),('affordability-calculator','ca-budget'),('amortization-calculator','frequency'),('cmhc-insurance-calculator','cmhc'),('gds-tds-calculator','ca-ratios'),('prepayment-calculator','prepay'),('renewal-planner','renewal'),('stress-test-calculator','ca-stress')]:add('Canada','CAD','canada-'+suffix,model)
 add('Canada','CAD','cmhc-insurance-canada-guide')
@@ -50,6 +50,9 @@ for suffix,model in [('mortgage-calculator','payment'),('affordability-calculato
 for suffix,model in [('mortgage-calculator','payment'),('affordability-calculator','budget'),('amortization-calculator','frequency'),('dti-ratio-calculator','dti'),('lmi-calculator','lmi'),('offset-account-calculator','offset'),('refinance-tool','refinance'),('stamp-duty-calculator','duty')]:add('Australia','AUD','australia-'+suffix,model,{'rate':5.85 if model=='refinance' else 6.19,'oldRate':6.19,'buffer':3,'income':95000,'budget':5000,'debts':0,'loan':520000,'years':25})
 for suffix,model in [('mortgage-calculator','payment'),('dti-calculator','dti'),('car-loan-calculator','car'),('first-home-buyer',None),('kiwisaver-calculator','kiwi'),('lvr-calculator','ltv'),('rental-yield-calculator','yield'),('repayment-calculator','io')]:add('New Zealand','NZD','nz-'+suffix,model,{'rate':9 if model=='car' else 5.99,'years':5 if model=='car' else 30,'value':650000 if model=='yield' else 700000,'loan':35000 if model=='car' else 630000 if model=='ltv' else 520000,'target':80})
 add('General','USD','how-to-use-mortgage-calculator')
+
+add('India','INR','india-emi-reset')
+add('Europe','EUR','europe-mortgage-offer')
 
 def fields(slug):
  c=CONFIG[slug];result=[]
@@ -80,11 +83,17 @@ def widget(slug):
  return '\n'.join(out)
 
 def build():
+ import subprocess
  shared.widget=widget
+ models={s:[c['model'],c['comp'],c['currency'],{f[0]:f[1] for f in fields(s)}] for s,c in CONFIG.items() if c['model']}
+ comparisons=json.loads(subprocess.check_output(['node',str(ROOT/'scripts/blog_comparisons.cjs')],input=json.dumps(models),text=True))
+ assert comparisons.keys()==models.keys()
  index_path=ROOT/'blog/index.html';index=index_path.read_text(encoding='utf-8-sig')
  for slug,c in CONFIG.items():
   source=(ROOT/c['source']).read_text();title=re.search(r'^# (.+)',source)[1];desc=re.search(r'^\*\*Meta description:\*\* (.+)',source,re.M)[1]
   assert source.count('<!-- calculator -->')==(1 if c['model'] else 0),slug
+  assert source.count('<!-- comparison -->')==int(bool(c['model'])),slug
+  source=source.replace('<!-- comparison -->',comparisons.get(slug,''))
   p=ROOT/f'blog/{slug}.html';page=p.read_text(encoding='utf-8-sig')
   schemas=re.findall(r'<script[^>]+type=[\"\x27]application/ld\+json[\"\x27][^>]*>([\s\S]*?)</script>',page)
   original=next(json.loads(s).get('datePublished','') for s in schemas if json.loads(s).get('@type')=='Article')
@@ -121,14 +130,19 @@ def build():
   def card_replace(m):
    card=m[0];card=re.sub(r'aria-label="[^"]*"',lambda _:'aria-label="Read: '+html.escape(title,quote=True)+'"',card,count=1)
    card=re.sub(r'<h2>[\s\S]*?</h2>',lambda _:'<h2>'+html.escape(title)+'</h2>',card,count=1);card=re.sub(r'<p>[\s\S]*?</p>',lambda _:'<p>'+html.escape(desc)+'</p>',card,count=1)
-   card=re.sub(r'<span>[^<]*2026</span>','<span>Updated October 2026</span>',card,count=1);minutes=max(1,round(len(source.split())/200));card=re.sub(r'<span>(?:About )?\d+ Min Read</span>',f'<span>About {minutes} Min Read</span>',card,count=1);return card
+   card=re.sub(r'<span>[^<]*2026</span>','<span>Updated December 2026</span>',card,count=1);minutes=max(1,round(len(source.split())/200));card=re.sub(r'<span>(?:About )?\d+ Min Read</span>',f'<span>About {minutes} Min Read</span>',card,count=1);return card
   pattern=r'<a href="/blog/'+re.escape(slug)+r'" class="blog-card"[\s\S]*?</a>';index,count=re.subn(pattern,card_replace,index,count=1);assert count==1,slug
  index_path.write_text(index)
  smpath=ROOT/'sitemap.xml';sm=smpath.read_text()
- for slug in CONFIG:
-  pattern=r'(<url>\s*<loc>'+re.escape(BASE+'/blog/'+slug)+r'</loc>[\s\S]*?<lastmod>)[^<]*(</lastmod>)';sm,count=re.subn(pattern,lambda m:m[1]+DATE+m[2],sm,count=1);assert count==1 or 'noindex,follow' in p.read_text(),slug
+ for slug in ['',*CONFIG]:
+  url=BASE+'/blog/'+slug
+  pattern=r'(<url>\s*<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]*(</lastmod>)'
+  sm,count=re.subn(pattern,lambda m:m[1]+DATE+m[2],sm)
+  if count==0:
+   sm=sm.replace('</urlset>',f'  <url><loc>{url}</loc><lastmod>{DATE}</lastmod></url>\n</urlset>')
+  elif count>1:raise ValueError('Duplicate sitemap entry '+url)
  smpath.write_text(sm)
- print('Built 35 non-US articles: Canada 9, UK 9, Australia 8, New Zealand 8, general 1.')
+ print('Built 37 non-US articles: Canada 9, UK 9, Australia 8, New Zealand 8, India 1, Europe 1, general 1.')
 if __name__=='__main__':
  build()
  from publish_editorial_policy import build as apply_publication

@@ -38,3 +38,13 @@ Use purchase price for a purchase-price yield or a documented current value for 
 ### Does higher yield mean the better property?
 
 Not automatically. Building condition, tenancy risk, capital work, location, liquidity and borrowing costs remain outside this ratio. The tool compares entered figures rather than recommending an investment.
+
+## How much does a four-week vacancy really cost?
+
+An advertised yield assumes the property is let all year. Allow two weeks for repainting and two more to find the next tenant. Hold rates, insurance and maintenance constant, and charge management only on rent collected.
+
+<!-- comparison -->
+
+Four lost weeks remove NZD 2,600 of rent. The management charge falls by NZD 208, so the net operating shortfall is NZD 2,392 before any painting invoice. Add that invoice once if it is outside the maintenance allowance. Compare the remaining income with debt payments separately to judge the cash needed during the vacancy.
+
+[Open the New Zealand rental yield tool](/tools/newzealand/rental-yield)

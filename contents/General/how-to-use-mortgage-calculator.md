@@ -31,3 +31,11 @@ Check whether an amortization balance is before or after a payment and whether a
 Compare the relevant [Canada](/blog/canada-mortgage-calculator), [UK](/blog/uk-mortgage-calculator), [Australia](/blog/australia-mortgage-calculator), [New Zealand](/blog/nz-mortgage-calculator) or [US](/blog/usa-mortgage-calculator) guide with the lender's written figures. The [FCAC calculator](https://itools-ioutils.fcac-acfc.gc.ca/MC-CH/MortgageCalculator.aspx), [Moneysmart calculator](https://moneysmart.gov.au/home-loans/mortgage-calculator) and [Sorted calculator](https://sorted.org.nz/tools/mortgage-calculator/) offer independent planning references for their respective contexts.
 
 A calculator does not verify credit, income, property, tax relief or government-scheme eligibility. Use it to test alternatives and prepare questions, then confirm the actual costs and conditions with the appropriate professional before signing.
+
+## Reconcile a lender quote one line at a time
+
+Two quotes can show different payments on the same loan. Imagine one shows USD 2,100 of principal and interest. The other shows USD 2,650 including USD 4,800 a year for tax and USD 1,800 for insurance. Those two annual bills add USD 550 a month, which accounts for the entire gap.
+
+Use the [US PITI worksheet](/tools/usa/piti) to separate the components. If a difference remains, check the financed balance, repayment period and rate convention against the lender document. For a floating-rate loan in [India](/blog/india-emi-reset) keep a copy of the revised schedule. For an [EU offer](/blog/europe-mortgage-offer) compare fees and the end of any fixed period as well as the debit amount.
+
+[Open the US mortgage tool](/tools/usa/mortgage)

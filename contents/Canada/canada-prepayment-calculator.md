@@ -33,3 +33,13 @@ No. It does not compare emergency reserves, higher-cost debt, investment risk or
 ### Can I use it for recurring extra payments?
 
 Use the [FCAC calculator](https://itools-ioutils.fcac-acfc.gc.ca/MC-CH/MortgageCalculator.aspx) or your Canadian lender's tool with the appropriate rate convention for the precise product. This page intentionally models a single Canadian lump sum.
+
+## Pay the bonus now or wait for renewal?
+
+The money for a CAD 30,000 principal payment arrives in month 36. An upcoming renewal offers another possible payment date two years later. The regular monthly payment stays unchanged in this comparison.
+
+<!-- comparison -->
+
+The difference in interest savings measures the advantage of paying earlier under one constant rate. It is an upper bound on what you might spend in penalties to make that timing worthwhile if the cash earns nothing elsewhere. Ask for a dated prepayment quote and the unused penalty-free allowance. A smaller payment now and the balance at renewal may be possible.
+
+[Open the Canada amortization tool](/tools/canada/amortization)

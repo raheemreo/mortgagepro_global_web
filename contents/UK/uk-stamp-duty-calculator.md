@@ -29,3 +29,13 @@ No. It excludes linked transactions, companies, trusts, mixed use, lease-rent NP
 ### Where do filing and refund deadlines fit?
 
 Use the [completion checklist](/blog/uk-stamp-duty-guide). The return deadline and a later surcharge-refund claim are different deadlines, and refunds are not automatic.
+
+## What difference does first-time relief make at the boundary?
+
+Two purchasers are considering the same £500,000 home in England. One uses the standard residential schedule. The other has confirmed that everyone on the purchase qualifies for first-time buyer relief. Neither has a non-resident surcharge in this example.
+
+<!-- comparison -->
+
+The comparison isolates relief at exactly £500,000. Now type £500,001 under the relief scenario and check the eligibility message or standard calculation. Losing relief can cost considerably more than the extra pound offered. Confirm the transaction date, joint buyers’ histories and any other consideration with the conveyancer before exchanging contracts.
+
+[Open the UK SDLT tool](/tools/uk/sdlt)

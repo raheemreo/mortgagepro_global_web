@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate all 35 non-US articles and the complete 43-article inventory."""
+"""Validate all 37 non-US articles and the complete 45-article inventory."""
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse
@@ -33,7 +33,7 @@ def target_exists(url):
     return not path or any(p.is_file() for p in [ROOT/path,ROOT/(path+'.html'),ROOT/path/'index.html'])
 
 index=(ROOT/'blog/index.html').read_text();sitemap=(ROOT/'sitemap.xml').read_text()
-authorities={'cmhc-schl.gc.ca','canada.ca','osfi-bsif.gc.ca','gov.uk','gov.wales','bankofengland.co.uk','moneyhelper.org.uk','apra.gov.au','moneysmart.gov.au','firsthomebuyers.gov.au','qro.qld.gov.au','sro.vic.gov.au','nsw.gov.au','rbnz.govt.nz','ird.govt.nz','kaingaora.govt.nz','sorted.org.nz','consumerfinance.gov'}
+authorities={'cmhc-schl.gc.ca','canada.ca','osfi-bsif.gc.ca','gov.uk','gov.wales','bankofengland.co.uk','moneyhelper.org.uk','apra.gov.au','moneysmart.gov.au','firsthomebuyers.gov.au','qro.qld.gov.au','sro.vic.gov.au','nsw.gov.au','rbnz.govt.nz','ird.govt.nz','kaingaora.govt.nz','sorted.org.nz','consumerfinance.gov','europa.eu','rbi.org.in'}
 count=0;widgets=0;countries=collections.Counter()
 for slug,c in CONFIG.items():
     path=ROOT/f'blog/{slug}.html';raw=path.read_text();page=Page();page.feed(raw)
@@ -45,7 +45,7 @@ for slug,c in CONFIG.items():
     assert page.canonical=='https://mortgageproglobal.com/blog/'+slug,(slug,'canonical')
     schemas=[s for s in page.scripts if s.get('@type')=='Article'];assert len(schemas)==1
     a=schemas[0]
-    assert a['headline']==heading and a['description']==desc and a['dateModified']=='2026-10-25',(slug,'Article schema')
+    assert a['headline']==heading and a['description']==desc and a['dateModified']=='2026-12-15',(slug,'Article schema')
     assert 'datePublished' not in a,(slug,'original date')
     assert a['author']=={'@type':'Organization','name':'REO Technologies','url':'https://mortgageproglobal.com/about'},slug
     assert len(page.ids)==len(set(page.ids)),(slug,'duplicate IDs')
@@ -59,16 +59,18 @@ for slug,c in CONFIG.items():
         if link.startswith('#') and link!='#':assert link[1:] in page.ids,(slug,'missing fragment',link)
     article=raw[raw.index('<article'):raw.index('</article>')]
     assert any(urlparse(link).hostname and urlparse(link).hostname.removeprefix('www.') in authorities for link in re.findall(r'href="(https://[^"]+)"',article)),(slug,'no public/primary authority')
+    assert 'href="/tools/' in article and '<!-- comparison -->' not in article,slug
+    if c['model']:assert 'Scenario A' in article and 'Scenario B' in article,slug
     assert 'No independent licensed financial review is claimed.' in article
     assert not re.search(r'<!-- calculator -->|\{\{|Lead Financial Systems Engineer|Math\.pow|data-rate-',article),(slug,'stale body')
-    assert "adsbygoogle.js" not in raw and page.metas.get("robots")=="noindex,follow",(slug,"editorial exclusion")
+    assert "adsbygoogle.js" not in raw and "noindex" not in page.metas.get("robots",""),(slug,"indexable guide, no ad loader")
     card=re.search(r'<a href="/blog/'+slug+r'" class="blog-card"[\s\S]*?</a>',index)[0]
-    assert html.escape(heading) in card and html.escape(desc) in card and 'Updated October 2026' in card,(slug,'index card')
-    assert sitemap.count('https://mortgageproglobal.com/blog/'+slug+'<')==0,(slug,'excluded sitemap')
+    assert html.escape(heading) in card and html.escape(desc) in card and 'Updated December 2026' in card,(slug,'index card')
+    assert sitemap.count('https://mortgageproglobal.com/blog/'+slug+'<')==1,(slug,'missing or duplicate sitemap entry')
     count+=1
-assert countries=={'Canada':9,'UK':9,'Australia':8,'New Zealand':8,'General':1},countries
-assert count==35 and widgets==30,(count,widgets)
+assert countries=={'Canada':9,'UK':9,'Australia':8,'New Zealand':8,'General':1,'India':1,'Europe':1},countries
+assert count==37 and widgets==30,(count,widgets)
 slugs={p.stem for p in (ROOT/'blog').glob('*.html') if p.stem!='index'}
-assert slugs==set(CONFIG)|{p.stem for p in (ROOT/'blog').glob('usa-*.html')} and len(slugs)==43
-assert len(re.findall(r'class="blog-card"',index))==43
-print('PASS: 35 non-US articles, 30 widgets; complete 43-article inventory, sources, metadata, links, labels and consent order.')
+assert slugs==set(CONFIG)|{p.stem for p in (ROOT/'blog').glob('usa-*.html')} and len(slugs)==45
+assert len(re.findall(r'class="blog-card"',index))==45
+print('PASS: 37 non-US articles, 30 widgets; complete 45-article inventory, sources, metadata, links, labels and consent order.')

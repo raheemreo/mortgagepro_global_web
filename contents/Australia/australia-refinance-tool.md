@@ -33,3 +33,13 @@ Calculate the effect separately. A lower debit caused by repaying more slowly is
 ### Can the calculator quote a fixed-rate break cost?
 
 No. Obtain a dated quote from the lender. A percentage guess is not a reliable substitute for the product's actual calculation.
+
+## Is it worth waiting for a fixed period to finish?
+
+An initial switching estimate includes AUD 1,500 in fees. A written discharge quote adds AUD 3,200 to break the fixed loan now. Compare the same three-year holding period with and without that extra cost.
+
+<!-- comparison -->
+
+The repayment saving survives in both cases. Recovering the full cost inside three years is a different question. Get a second quote close to the fixed expiry and check any cashback clawback. Waiting also means making more payments at the current rate, so a zero break cost today is only a comparison point.
+
+[Open the Australia refinance tool](/tools/australia/refinance)

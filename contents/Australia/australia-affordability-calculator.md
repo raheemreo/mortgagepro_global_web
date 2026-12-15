@@ -33,3 +33,13 @@ It can reduce the loan that needs servicing, but it does not remove the rest of 
 ### Is this the same as DTI?
 
 No. [DTI](/blog/australia-dti-ratio-calculator) compares debt balances with annual income. Serviceability considers repayment capacity. Passing one model does not establish the other.
+
+## A car payment ends six months after settlement
+
+A couple expects to have AUD 5,000 available each month for debt payments once a car is paid off. For the first six months AUD 850 still goes to the car. Which amount should they use for a purchase today?
+
+<!-- comparison -->
+
+Run both budgets with the same assumed rate buffer. The six-month overlap costs AUD 5,100 in cash even before moving expenses. A lender may require evidence that the car finance has ended before excluding it. Ask whether a dated payout statement would change the assessment and check the savings left after any early payout.
+
+[Open the Australia affordability tool](/tools/australia/affordability)

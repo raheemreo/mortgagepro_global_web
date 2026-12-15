@@ -29,3 +29,13 @@ The [stress-test tool](/blog/canada-stress-test-calculator) compares a contract-
 ### What if income is zero?
 
 The ratio is undefined. Blank, zero-income or invalid entries clear the output. A previous result should never remain visible as if it applied to the changed inputs.
+
+## The condo with heat included
+
+One building charges CAD 300 a month and another charges CAD 700. The second includes services you now pay for separately. Keep heat unchanged for this first pass to see exactly what the condo fee does to each ratio.
+
+<!-- comparison -->
+
+The CAD 400 increase adds CAD 200 to assessed housing costs at the half-fee setting. Both ratios rise by 1.60 percentage points. Your bank account sees the entire increase before any utility savings. Ask the lender how included heating is treated, and use the building’s actual fee statement when you work out your own monthly cash needs.
+
+[Open the Canada GDS and TDS tool](/tools/canada/gds-tds)

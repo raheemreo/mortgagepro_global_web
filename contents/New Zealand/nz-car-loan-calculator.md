@@ -29,3 +29,13 @@ Paying the car loan off can release a monthly obligation but uses cash. Paying c
 ### Does ordinary refixing always require the same review as new borrowing?
 
 No blanket treatment is assumed here. A simple rate refix, a lender switch and borrowing more can be assessed differently. Confirm the actual proposed transaction with the bank.
+
+## What would waiting a year change before applying for a home loan?
+
+A driver is two years into a five-year car loan and could delay buying a home by twelve months. Compare balances immediately after payment 24 and payment 36. Assume each instalment was paid on time.
+
+<!-- comparison -->
+
+The balance falls by less than twelve full payments because part of each payment covers interest. The scheduled monthly commitment stays the same while the loan remains open. Ask for a settlement figure including any fees before taking money out of a house deposit. Compare the remaining deposit with what the mortgage lender requires.
+
+[Open the New Zealand car loan tool](/tools/newzealand/car-loan)

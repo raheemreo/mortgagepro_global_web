@@ -29,3 +29,13 @@ The [MoneyHelper mortgage overview](https://www.moneyhelper.org.uk/en/homes/buyi
 ### Does a bigger deposit guarantee a larger multiple?
 
 No. It reduces the required loan and changes LTV, but affordability and lender policy remain separate. A deposit taken from all your reserves can improve one ratio while weakening the cash buffer you need after moving.
+
+## A budget after the fixed deal ends
+
+A household can set aside £2,000 a month for credit commitments. Existing repayments use £350. Run the £1,650 left for the mortgage first at the assumed deal rate and then with two percentage points added.
+
+<!-- comparison -->
+
+The second figure shows how much principal the same payment could service at a higher rate today. It is a personal stress test. A lender can assess spending and income differently. If childcare is about to start, deduct it from the monthly pot before either run, taking care not to deduct the £350 twice.
+
+[Open the UK affordability tool](/tools/uk/affordability)

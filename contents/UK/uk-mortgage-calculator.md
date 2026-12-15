@@ -34,3 +34,13 @@ No. A longer repayment term can lower the debit while leaving more principal out
 ### Where does purchase tax fit?
 
 It is normally a separate purchase cost. Use the [SDLT calculator](/blog/uk-stamp-duty-calculator) for its supported England/Northern Ireland scenario; Scotland and Wales use different taxes.
+
+## What the extra ten years buy today
+
+A buyer has set a monthly repayment ceiling of £1,350. Keeping the deposit unchanged, the borrower asks whether extending the term would leave enough room to cover service charges.
+
+<!-- comparison -->
+
+Multiply each monthly figure by its own number of payments, 300 or 420, to estimate total cash paid at an unchanged rate. Subtract the starting balance to isolate interest. A lower instalment can still mean a much larger lifetime bill. For a short fixed deal, ask for the balance at the end of the fix as well as the first monthly payment.
+
+[Open the UK mortgage tool](/tools/uk/mortgage)

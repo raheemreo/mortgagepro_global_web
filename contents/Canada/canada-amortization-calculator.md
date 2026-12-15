@@ -29,3 +29,13 @@ Use the [prepayment tool](/blog/canada-prepayment-calculator) if you prefer a pe
 ### Does accelerating change my renewal date?
 
 It does not automatically rewrite the contract term. The balance at renewal can be smaller while the current rate still expires on the agreed date. Future total interest depends on subsequent rates and payments.
+
+## What does the shorter schedule cost on payday?
+
+A borrower paid every other Friday can choose a shorter amortization or keep a longer schedule with accelerated payments. The bank quotes a monthly figure for each. Converting both into the same pay cycle makes the trade-off easier to see.
+
+<!-- comparison -->
+
+Twice a month gives 24 withdrawals a year. Every other Friday usually gives 26. Two months may therefore have three withdrawals even if your salary arrives just twice. Mark the actual dates on a calendar and check the lowest account balance before committing to the shorter schedule. Confirm whether your lender permits a switch back without a fee.
+
+[Open the Canada payment frequency tool](/tools/canada/payment-frequency)

@@ -31,3 +31,13 @@ No. Splitting can change repricing exposure, but may affect flexibility, fees an
 ### Does this check LVR or DTI eligibility?
 
 No. Use the separate [LVR](/blog/nz-lvr-calculator) and [DTI](/blog/nz-dti-calculator) guides for the policy distinction, then obtain a bank assessment.
+
+## Should a refix restart the clock?
+
+A homeowner with 25 years left is shown a repayment based on a fresh 30-year term. Compare both schedules at a single rate on the balance outstanding today. This separates the effect of time from the effect of a new rate.
+
+<!-- comparison -->
+
+The monthly difference is useful if cash is tight. The longer schedule also adds 60 instalments. Ask the bank for the balance at the end of the proposed fixed period under each term. That figure shows how much more debt you might carry into the next negotiation even if both rates look identical.
+
+[Open the New Zealand mortgage tool](/tools/newzealand/mortgage)

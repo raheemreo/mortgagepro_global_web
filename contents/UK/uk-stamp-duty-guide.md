@@ -33,3 +33,11 @@ Where replacing a main residence qualifies for repayment of additional-property 
 ### Does this cover every relief?
 
 No. Bring unusual facts to the conveyancer rather than forcing them into a standard online buyer-type selection. Check the rules at the transaction date, not only when you first viewed the property.
+
+## Separate the money for tax before setting a deposit
+
+Suppose you have £80,000 ready for a £400,000 residential purchase in England. Under the ordinary bands used in the [SDLT example](/blog/uk-stamp-duty-calculator), the first £125,000 adds nothing, the next £125,000 adds £2,500 and the remaining £150,000 adds £7,500. Assume no relief or surcharge.
+
+Reserving £10,000 for duty leaves only £70,000 for the deposit before legal fees. That implies a £330,000 loan and 82.5% LTV. Someone budgeting the whole £80,000 as a deposit would have expected 80%. Recheck the product band with your lender and confirm the tax with your conveyancer. For a property in Wales or Scotland start with that jurisdiction’s calculator instead.
+
+[Open the UK SDLT tool](/tools/uk/sdlt)

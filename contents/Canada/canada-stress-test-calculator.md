@@ -36,3 +36,13 @@ No. It is a regulatory assessment parameter, not a forecast, retail offer or cap
 ### Does a longer amortization always solve qualification?
 
 It can lower the mathematical payment but requires product eligibility and increases the time principal remains outstanding. It does not waive other underwriting requirements.
+
+## When a rate cut stops helping qualification
+
+A second quote reduces the contract rate below the point at which adding two percentage points reaches the model’s floor. Compare the payment leaving your account with the one used for the qualification exercise.
+
+<!-- comparison -->
+
+At 3.10%, adding two points gives 5.10%. The model instead uses 5.25%. Another small cut can lower the bill without moving that qualifying payment. Keep both numbers on the worksheet and ask which rule applies to your particular transaction, especially when switching lenders on renewal.
+
+[Open the Canada stress test tool](/tools/canada/stress-test)

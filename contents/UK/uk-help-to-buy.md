@@ -29,3 +29,11 @@ Obtain written confirmation of eligibility, application deadlines, participating
 ### Is support automatically the cheaper route?
 
 No. Lower upfront cash can come with other obligations, restrictions and future costs. The right comparison includes the full ownership arrangement and an independent affordability review.
+
+## Which funds will actually arrive in time for exchange?
+
+A household has £18,000 in accessible savings and expects another £12,000 from an account with withdrawal conditions. On a £300,000 purchase the combined figure suggests a 10% deposit. If only the first pot can be used by the required date, just 6% is available then.
+
+Ask the conveyancer to list the exchange deposit and completion balance separately. Obtain the release timetable from the provider and check the scheme rules for the property and buyers. The difference of £12,000 is a timing gap even if the application ultimately succeeds. Never count an unconfirmed scheme payment as cash. An existing equity loan on a property being sold needs its own redemption statement.
+
+[Open the UK Help to Buy tool](/tools/uk/help-to-buy)

@@ -1,0 +1,92 @@
+{
+  "canada-mortgage-calculator": {
+    "rate": 4.99
+  },
+  "canada-affordability-calculator": {
+    "debts": 1100
+  },
+  "canada-amortization-calculator": {
+    "years": 20
+  },
+  "canada-cmhc-insurance-calculator": {
+    "down": 105000
+  },
+  "canada-gds-tds-calculator": {
+    "condo": 700
+  },
+  "canada-prepayment-calculator": {
+    "month": 60
+  },
+  "canada-renewal-planner": {
+    "rate": 5.25
+  },
+  "canada-stress-test-calculator": {
+    "rate": 3.1
+  },
+  "uk-mortgage-calculator": {
+    "years": 35
+  },
+  "uk-affordability-calculator": {
+    "buffer": 2
+  },
+  "uk-amortization-calculator": {
+    "ioYears": 10
+  },
+  "uk-buy-to-let-calculator": {
+    "rent": 2000
+  },
+  "uk-ltv-calculator": {
+    "value": 330000
+  },
+  "uk-remortgage-tool": {
+    "horizon": 18
+  },
+  "uk-stamp-duty-calculator": {
+    "buyer": "first"
+  },
+  "australia-mortgage-calculator": {
+    "rate": 7.19
+  },
+  "australia-affordability-calculator": {
+    "debts": 850
+  },
+  "australia-amortization-calculator": {
+    "loan": 490000
+  },
+  "australia-dti-ratio-calculator": {
+    "other": 50000
+  },
+  "australia-lmi-calculator": {
+    "premiumRate": 3
+  },
+  "australia-offset-account-calculator": {
+    "offset": 5000
+  },
+  "australia-refinance-tool": {
+    "penalty": 3200
+  },
+  "australia-stamp-duty-calculator": {
+    "price": 710000
+  },
+  "nz-mortgage-calculator": {
+    "years": 25
+  },
+  "nz-dti-calculator": {
+    "income": 120000
+  },
+  "nz-car-loan-calculator": {
+    "elapsed": 36
+  },
+  "nz-kiwisaver-calculator": {
+    "eligibleBalance": 54000
+  },
+  "nz-lvr-calculator": {
+    "value": 675000
+  },
+  "nz-rental-yield-calculator": {
+    "weeks": 48
+  },
+  "nz-repayment-calculator": {
+    "ioYears": 2
+  }
+}
