@@ -43,15 +43,18 @@ function amortization(x){
  const accelerated=x.accelerated==='yes',period=x.lumpPeriod??1;
  if(!Number.isInteger(period)||period<1||period>n)throw Error('Lump-sum period must fall within the schedule.');
  if(accelerated&&![26,52].includes(f))throw Error('Accelerated payments require weekly or biweekly frequency.');
+ for(const value of [x.extra,x.lump,x.annualLump])C.check(value??0,'Extra principal');
  const scheduled=accelerated?payment(x.loan,x.rate,x.years)/(f===26?2:4):regular;
  function run(extra,lump,annual){
   const rows=[];
   let balance=x.loan,interest=0,credit=0;
   for(let k=1;k<=n&&balance>0;k++){
    const charge=balance*r;
-   credit+=credit*r+(scheduled-regular)+extra+(k===period?lump:0)+(k%f===0?annual:0);
-   const owed=balanceAt(k)-credit;
-   const next=owed<1e-7?0:owed,principal=balance-next;
+   if(r)credit+=credit*r+(scheduled-regular)+extra+(k===period?lump:0)+(k%f===0?annual:0);
+   // At zero interest use total principal paid, avoiding repeated additions
+   // of fractional weekly payments that could create a phantom final row.
+   const owed=r?balanceAt(k)-credit:x.loan-k*(scheduled+extra)-(k>=period?lump:0)-Math.floor(k/f)*annual;
+   const next=owed<=Math.max(1e-7,8*Number.EPSILON*x.loan)?0:owed,principal=balance-next;
    rows.push({period:k,paid:principal+charge,principal,interest:charge,balance:next});
    interest+=charge;
    balance=next;

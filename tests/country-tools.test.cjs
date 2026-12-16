@@ -34,6 +34,12 @@ for(const frequency of [12,26,52])test('UK final schedule and annual summary rec
  const actual=M.calculate('overpayment',normal).values,expected=Core.schedule(normal.loan,normal.rate,normal.years,{...normal,frequency,accelerated:frequency!==12});
  near(actual.interest,expected.interest);assert.equal(actual.periods,expected.periods);
 });
+test('UK accelerated zero-rate weeks end without a fractional extra payment',()=>{
+ const x={...F.uk.amortization,frequency:'52',accelerated:'yes',loan:1e9,rate:0,years:50};
+ const r=M.calculate('amortization',C.validate('amortization',x));
+ assert.equal(r.values.periods,2400);assert.equal(r.tables[1].rows.length,2400);
+ near(r.tables[1].rows.at(-1)[1],x.loan/2400);assert.equal(r.values.balance,0);
+});
 test('UK overpayments cap the final payment even at zero interest',()=>{
  const x={...F.uk.amortization,loan:1200,years:1,rate:0,extra:25,lump:5000,lumpPeriod:2};
  const r=M.calculate('amortization',x);
