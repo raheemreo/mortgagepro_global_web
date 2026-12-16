@@ -9,6 +9,56 @@ for(const f of [12,26,52])test('common '+f+'-period schedule conserves principal
 test('base payment matches independent mortgage fixture and extras cap the final payment',()=>{near(Core.payment(262500,4.48,25),1456.0819400904245);const a=Core.schedule(262500,4.48,25),b=Core.schedule(262500,4.48,25,{extra:200,lump:30000,lumpPeriod:12,annualLump:5000});assert.ok(b.interest<a.interest&&b.periods<a.periods);near(b.rows.reduce((s,r)=>s+r.principal,0),262500);const z=Core.schedule(1000,0,25,{lump:2000,lumpPeriod:1});near(z.rows[0].paid,1000);assert.throws(()=>Core.schedule(1,5,25,{accelerated:true}));assert.throws(()=>Core.schedule(1,5,25,{lumpPeriod:301}));});
 if(config.enabled.includes('uk')){const M=require('../js/uk-tools-models'),C=require('../js/uk-tools-catalog');
 for(const[price,region,buyer,nr,tax]of[[295000,'england','standard','no',4750],[500000,'england','first','no',10000],[500001,'england','first','no',15000.05],[500000,'england','additional','yes',50000],[39999,'england','additional','no',0],[40000,'england','additional','no',2000],[235000,'scotland','standard','no',1800],[235000,'scotland','first','no',1200],[875000,'scotland','standard','no',63350],[40000,'scotland','additional','no',3200],[280000,'wales','standard','no',3300],[260000,'wales','additional','no',15950],[39999,'wales','additional','no',0],[40000,'wales','additional','no',2000]])test('UK '+region+' '+price+' '+buyer+' tax fixture',()=>near(M.tax(price,region,buyer,nr),tax));
+test('UK household shortfall blocks a purchase quote and exact equality leaves only the deposit',()=>{
+ const x={...F.uk.affordability,net:5000.30,living:4000.10,debts:1000.20};
+ assert.throws(()=>M.calculate('affordability',{...x,debts:1000.21}),/exceed.*£0.01/);
+ const r=M.calculate('affordability',x);
+ near(r.values.loan,0);near(r.values.price,x.down);assert.match(r.notices[0],/cash deposit/);
+});
+test('UK fee recovery stops at the selected month, including fees and cashback',()=>{
+ const quote={...F.uk.remortgage,loan:120000,years:10,newYears:20,oldRate:0,rate:0,horizon:12,fees:5000,penalty:1000,repayCashback:200,cashback:200};
+ const r=M.calculate('remortgage',quote).values;
+ near(r.breakEven,12);near(r.cashSaving,0);near(r.economic,-6000);
+ assert.equal(M.calculate('rate-comparison',{...quote,horizon:11}).values.breakEven,null);
+ assert.equal(M.calculate('remortgage',{...quote,fees:5000.01}).values.breakEven,null);
+ assert.equal(M.calculate('remortgage',{...quote,cashback:6200}).values.breakEven,0);
+ assert.equal(M.calculate('remortgage',{...quote,newYears:10}).values.breakEven,null);
+});
+for(const frequency of [12,26,52])test('UK final schedule and annual summary reconcile at '+frequency+' payments per year',()=>{
+ const x={...F.uk.amortization,frequency:String(frequency),loan:1e9,years:50,rate:40};
+ const r=M.calculate('amortization',C.validate('amortization',x)),[annual,full]=r.tables;
+ assert.equal(full.rows.length,50*frequency);assert.equal(full.rows.at(-1)[4],0);assert.equal(annual.rows.at(-1)[3],0);
+ near(full.rows.at(-1)[1],r.values.payment);near(r.values.interest,r.values.payment*50*frequency-x.loan);
+ near(full.rows.reduce((s,row)=>s+row[2],0),x.loan);
+ const normal={...F.uk.amortization,frequency:String(frequency),extra:75,lump:7000,lumpPeriod:17,annualLump:2500,accelerated:frequency===12?'no':'yes'};
+ const actual=M.calculate('overpayment',normal).values,expected=Core.schedule(normal.loan,normal.rate,normal.years,{...normal,frequency,accelerated:frequency!==12});
+ near(actual.interest,expected.interest);assert.equal(actual.periods,expected.periods);
+});
+test('UK overpayments cap the final payment even at zero interest',()=>{
+ const x={...F.uk.amortization,loan:1200,years:1,rate:0,extra:25,lump:5000,lumpPeriod:2};
+ const r=M.calculate('amortization',x);
+ assert.deepEqual(r.tables[1].rows,[[1,125,125,0,1075],[2,1075,1075,0,0]]);
+ assert.throws(()=>M.calculate('amortization',{...x,lumpPeriod:13}));
+ assert.throws(()=>M.calculate('amortization',{...x,accelerated:'yes'}));
+});
+test('UK tax breakdown distinguishes separate surcharges and Welsh higher bands',()=>{
+ for(const [id,price,buyer,nonresident,total,count] of [
+  ['sdlt',500000,'additional','yes',50000,5],['sdlt',500001,'first','no',15000.05,3],
+  ['lbtt',235000,'additional','no',20600,3],['ltt',260000,'additional','no',15950,3]
+ ]){
+  const r=M.calculate(id,{price,buyer,nonresident}),rows=r.tables[0].rows;
+  assert.equal(rows.length,count);near(rows.reduce((sum,row)=>sum+row[3],0),total);near(r.values.cash,price+total);
+  if(buyer==='first')assert.match(r.notices[0],/exceeds £500,000/);
+ }
+});
+test('England Help to Buy accounts for the remaining share and higher sale price',()=>{
+ const x={...F.uk['help-to-buy'],repaid:10,sale:320000,management:1};
+ const r=M.calculate('help-to-buy',C.validate('help-to-buy',x)).values;
+ near(r.original,40000);near(r.remaining,10);near(r.redemption,32000);near(r.monthly,350/12+1);
+ near(M.calculate('help-to-buy',{...x,sale:290000}).values.redemption,30000);
+ assert.throws(()=>M.calculate('help-to-buy',{...x,repaid:20}),/outstanding share/);
+ assert.throws(()=>M.calculate('help-to-buy',{...x,repaid:0,equity:0}));
+});
 test('UK jurisdiction-specific tax categories reject unsupported combinations',()=>{assert.throws(()=>M.tax(300000,'wales','first'));assert.throws(()=>M.tax(300000,'scotland','standard','yes'));});
 test('UK shared ownership uses confirmed tax and actual rent/charges rather than invented relief',()=>{const x={...F.uk['shared-ownership'],price:280000,share:25,down:14000,rentRate:2.75,service:200,tax:3000,fees:1000},r=M.calculate('shared-ownership',C.validate('shared-ownership',x)).values;near(r.loan,56000);near(r.rent,481.25);near(r.upfront,18000);assert.throws(()=>M.calculate('shared-ownership',{...x,down:70001}));});
 test('existing equity loan charges use original loan, redemption uses current valuation',()=>{const x={originalPrice:200000,currentValue:300000,equity:20,feeRate:1.75,management:1},r=M.calculate('help-to-buy',x).values;near(r.original,40000);near(r.redemption,60000);near(r.fee,40000*.0175/12);});
