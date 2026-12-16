@@ -135,7 +135,9 @@
     "help-to-buy": {
       "originalPrice": 200000,
       "equity": 20,
+      "repaid": 0,
       "currentValue": 300000,
+      "sale": 0,
       "feeRate": 1.75,
       "management": 0
     }

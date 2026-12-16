@@ -36,7 +36,7 @@ async function checkImmediateActions(browser){
  try{await checkImmediateActions(browser);for(const width of[320,390,1280]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});await context.route('**/*',r=>{assert.equal(r.request().method(),'GET');return new URL(r.request().url()).origin===base?r.continue():r.abort();});
   for(const[country,[file,model]]of Object.entries(countries)){
-   const C=require('../js/'+file+'-tools-catalog');for(const c of C.catalog.filter(x=>!aliases[country]?.[x.id]&&(width===320||x.id==='mortgage'||country==='canada'))){
+   const C=require('../js/'+file+'-tools-catalog');for(const c of C.catalog.filter(x=>!aliases[country]?.[x.id]&&(width===320||x.id==='mortgage'||country==='canada'||country==='uk'))){
     const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'/tools/'+country+'/'+c.id,{waitUntil:'domcontentloaded'});await p.addStyleTag({content:'*{scroll-behavior:auto!important;transition:none!important;animation:none!important}'});
     const form=p.locator('main form'),panel=p.locator('[data-result-panel]'),out=p.locator('[data-results]');await form.locator('[type=submit]').waitFor();assert.equal(await panel.isVisible(),false);
     await p.evaluate(m=>{window.__calls=0;const f=window[m].calculate;window[m].calculate=(...args)=>{window.__calls++;return f(...args);};},model);
@@ -66,12 +66,12 @@ async function checkImmediateActions(browser){
       assert.equal(await row.count(),1);
      }
     }
-    if(country==='canada'&&c.id==='amortization'){
+    if(['canada','uk'].includes(country)&&c.id==='amortization'){
      await out.getByText('Full payment schedule (300 rows)',{exact:true}).click();
      const download=p.waitForEvent('download',{timeout:10000});
      await out.getByRole('button',{name:'Download payment schedule (CSV)'}).click();
      const file=await download;
-     assert.equal(file.suggestedFilename(),'canada-amortization-schedule.csv');
+     assert.equal(file.suggestedFilename(),country+'-amortization-schedule.csv');
      const csv=fs.readFileSync(await file.path(),'utf8').trim().split(/\r?\n/);
      assert.equal(csv.length,301);
      assert.equal(Number(csv.at(-1).split(',')[4]),0);
@@ -100,9 +100,35 @@ async function checkImmediateActions(browser){
      await form.locator('[type=reset]').click();
      await panel.waitFor({state:'hidden',timeout:2500});
     }
+    if(country==='uk'&&['affordability','remortgage','help-to-buy','sdlt','lbtt','ltt'].includes(c.id)){
+     const cases={
+      'affordability':{net:5000,living:5150,down:87500,rate:4.48},
+      'remortgage':{loan:262500,oldRate:4.75,rate:4.48,fees:50000},
+      'help-to-buy':{originalPrice:200000,equity:20,repaid:10,currentValue:300000,sale:320000,feeRate:1.75,management:1},
+      'sdlt':{price:295000},'lbtt':{price:235000},'ltt':{price:280000}
+     };
+     for(const [key,value] of Object.entries(cases[c.id]))await form.locator('[name="'+key+'"]').fill(String(value));
+     await form.locator('[type=submit]').click();
+     const metric=key=>out.locator('[data-metric="'+key+'"] dd').innerText({timeout:3000});
+     if(c.id==='affordability'){
+      assert.equal(await panel.isVisible(),false);
+      assert.match(await form.locator('[data-error]').innerText(),/exceed.*£150.00/);
+     }else if(c.id==='remortgage')assert.match(await metric('breakEven'),/Not reached/);
+     else if(c.id==='help-to-buy'){
+      assert.equal(await metric('redemption'),'£32,000.00');
+      assert.equal(await metric('monthly'),'£30.17');
+     }else{
+      assert.equal(await metric('tax'),{sdlt:'£4,750.00',lbtt:'£1,800.00',ltt:'£3,300.00'}[c.id]);
+      await out.locator('summary').click();
+      assert.ok(await out.locator('tbody tr').count()>=2);
+     }
+     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+     await form.locator('[type=reset]').click();
+     await panel.waitFor({state:'hidden',timeout:2500});
+    }
     assert.deepEqual(errors,[],country+'/'+c.id);await p.close();count++;
    }console.log('Passed '+country+' at '+width+'px; cumulative '+count);
   }
   const p=await context.newPage();await p.goto(base+'/privacy-settings');assert.equal(await p.evaluate(()=>adsbygoogle.pauseAdRequests),1);assert.equal(await p.locator('meta[name=mpg-ad-eligible]').getAttribute('content'),'false');assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await p.close();await context.close();
- }console.log('PASS: '+count+' tool/viewport checks; all 143 surviving tools at 320px and seven principal tools and every Canadian tool also at 390px/1280px; submit-only, invalidation/reset, no overflow/JS errors; permanently paused privacy settings. External network blocked.');}finally{await browser.close();await new Promise(r=>server.close(r));}
+ }console.log('PASS: '+count+' tool/viewport checks; all 143 surviving tools at 320px and seven principal tools and every Canadian and UK tool also at 390px/1280px; submit-only, invalidation/reset, no overflow/JS errors; permanently paused privacy settings. External network blocked.');}finally{await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});
