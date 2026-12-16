@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-16T01:43:29.857Z",
+  "generatedAt": "2026-12-16T16:28:30.643Z",
   "rates": {
     "usa": {
       "fixed30": {
@@ -82,7 +82,7 @@
         "instrument": "Target for the Overnight Rate",
         "source": "Bank of Canada Valet API",
         "sourceUrl": "https://www.bankofcanada.ca/valet/observations/V39079/json",
-        "effectiveDate": "2026-12-14",
+        "effectiveDate": "2026-12-15",
         "lastVerified": "2026-12-16",
         "status": "live",
         "isLive": true,
