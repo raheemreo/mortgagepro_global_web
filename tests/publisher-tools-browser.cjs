@@ -36,7 +36,7 @@ async function checkImmediateActions(browser){
  try{await checkImmediateActions(browser);for(const width of[320,390,1280]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});await context.route('**/*',r=>{assert.equal(r.request().method(),'GET');return new URL(r.request().url()).origin===base?r.continue():r.abort();});
   for(const[country,[file,model]]of Object.entries(countries)){
-   const C=require('../js/'+file+'-tools-catalog');for(const c of C.catalog.filter(x=>!aliases[country]?.[x.id]&&(width===320||x.id==='mortgage'))){
+   const C=require('../js/'+file+'-tools-catalog');for(const c of C.catalog.filter(x=>!aliases[country]?.[x.id]&&(width===320||x.id==='mortgage'||country==='canada'))){
     const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'/tools/'+country+'/'+c.id,{waitUntil:'domcontentloaded'});await p.addStyleTag({content:'*{scroll-behavior:auto!important;transition:none!important;animation:none!important}'});
     const form=p.locator('main form'),panel=p.locator('[data-result-panel]'),out=p.locator('[data-results]');await form.locator('[type=submit]').waitFor();assert.equal(await panel.isVisible(),false);
     await p.evaluate(m=>{window.__calls=0;const f=window[m].calculate;window[m].calculate=(...args)=>{window.__calls++;return f(...args);};},model);
@@ -60,11 +60,49 @@ async function checkImmediateActions(browser){
     await form.locator('[type=submit]').click();
     assert.equal(await compare.locator('thead th').count(),3);
     assert.equal(await compare.locator('tbody tr').first().locator('td').last().textContent(),kept);
+    if(country==='canada'&&c.id==='payment-frequency'){
+     for(const plan of ['Monthly plan','Biweekly','Weekly','Accelerated biweekly','Accelerated weekly']){
+      const row=compare.getByRole('rowheader',{name:plan+' total interest',exact:true});
+      assert.equal(await row.count(),1);
+     }
+    }
+    if(country==='canada'&&c.id==='amortization'){
+     await out.getByText('Full payment schedule (300 rows)',{exact:true}).click();
+     const download=p.waitForEvent('download',{timeout:10000});
+     await out.getByRole('button',{name:'Download payment schedule (CSV)'}).click();
+     const file=await download;
+     assert.equal(file.suggestedFilename(),'canada-amortization-schedule.csv');
+     const csv=fs.readFileSync(await file.path(),'utf8').trim().split(/\r?\n/);
+     assert.equal(csv.length,301);
+     assert.equal(Number(csv.at(-1).split(',')[4]),0);
+     assert.ok(Math.abs(csv.slice(1).reduce((sum,r)=>sum+Number(r.split(',')[2]),0)-values.loan)<.005);
+    }
     for(const d of await out.locator('details').all())await d.evaluate(e=>e.open=true);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,country+'/'+c.id+' overflow '+width);
     await form.locator('input').first().fill('');assert.equal(await compare.locator('thead th').count(),2);assert.equal(await panel.isVisible(),false);await form.locator('[type=submit]').click();assert.equal(await p.evaluate(()=>__calls),2);assert.equal(await panel.isVisible(),false);
-    await form.locator('[type=reset]').click();assert.equal(await compare.locator('table').count(),0);assert.equal(await panel.isVisible(),false);assert.equal(await out.locator('dl').count(),0);for(const f of c.fields)assert.equal(await form.locator('[name="'+f.key+'"]').inputValue(),String(C.defaults(c.id)[f.key]));assert.deepEqual(errors,[],country+'/'+c.id);await p.close();count++;
+    await form.locator('[type=reset]').click();assert.equal(await compare.locator('table').count(),0);assert.equal(await panel.isVisible(),false);assert.equal(await out.locator('dl').count(),0);for(const f of c.fields)assert.equal(await form.locator('[name="'+f.key+'"]').inputValue(),String(C.defaults(c.id)[f.key]));
+    if(country==='canada'&&['affordability','first-home-buyer','renewal'].includes(c.id)){
+     const cases={
+      'affordability':{income:60000,down:70000,tax:6000,heat:150,debts:3000,rate:3.99},
+      'first-home-buyer':{price:500000,savings:5000,closing:12000},
+      'renewal':{loan:520000,oldRate:3.99,rate:3.49,fees:100000,horizon:60}
+     };
+     for(const [key,value] of Object.entries(cases[c.id]))await form.locator('[name="'+key+'"]').fill(String(value));
+     await form.locator('[type=submit]').click();
+     const metric=key=>out.locator('[data-metric="'+key+'"] dd').innerText({timeout:3000});
+     if(c.id==='affordability'){
+      assert.equal(await panel.isVisible(),false);
+      assert.match(await form.locator('[data-error]').innerText(),/No purchase price fits/);
+     }else if(c.id==='first-home-buyer'){
+      assert.match(await metric('closingGap'),/7,000\.00$/);
+      assert.match(await metric('totalGap'),/32,000\.00$/);
+     }else assert.match(await metric('breakEven'),/Not reached/);
+     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+     await form.locator('[type=reset]').click();
+     await panel.waitFor({state:'hidden',timeout:2500});
+    }
+    assert.deepEqual(errors,[],country+'/'+c.id);await p.close();count++;
    }console.log('Passed '+country+' at '+width+'px; cumulative '+count);
   }
   const p=await context.newPage();await p.goto(base+'/privacy-settings');assert.equal(await p.evaluate(()=>adsbygoogle.pauseAdRequests),1);assert.equal(await p.locator('meta[name=mpg-ad-eligible]').getAttribute('content'),'false');assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await p.close();await context.close();
- }console.log('PASS: '+count+' tool/viewport checks; all 143 surviving tools at 320px and seven principal tools also at 390px/1280px; submit-only, invalidation/reset, no overflow/JS errors; permanently paused privacy settings. External network blocked.');}finally{await browser.close();await new Promise(r=>server.close(r));}
+ }console.log('PASS: '+count+' tool/viewport checks; all 143 surviving tools at 320px and seven principal tools and every Canadian tool also at 390px/1280px; submit-only, invalidation/reset, no overflow/JS errors; permanently paused privacy settings. External network blocked.');}finally{await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});
